@@ -2060,6 +2060,8 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
 
 /* ---- Modo turma ---- */
 .turma-seg { margin-bottom: 12px; }
+.turma-abas { max-width: 440px; margin: 0 auto 14px; }
+.turma-abas button { flex: 1; font-size: var(--md-type-label-large); }
 .turma-seg button { flex: 1; min-height: 44px; }
 .turma-eyebrow { color: var(--md-sys-color-primary); margin-bottom: 4px; }
 .turma-lista { margin: 10px 0; }
@@ -2168,6 +2170,8 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
       </div>
       <p class="home-foot">
         <button type="button" class="btn-text" onclick="showPage('turma')">Modo turma</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="btn-text" onclick="showPage('teacher')">Área do professor</button>
         <span aria-hidden="true">·</span>
         <button type="button" class="btn-text" onclick="openWelcome(true)">Rever a apresentação</button>
         <span aria-hidden="true">·</span>
@@ -3034,6 +3038,10 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
     <!-- ===== ABA MODO TURMA ===== -->
     <div id="turma" class="tab-content">
       <h2 class="section-title">Modo turma</h2>
+      <div class="seg-mini turma-abas" role="group" aria-label="Perfil no modo turma">
+        <button type="button" aria-pressed="true" onclick="showPage('turma', { historico:'replace' })">Estudante</button>
+        <button type="button" aria-pressed="false" onclick="showPage('teacher', { historico:'replace' })">Professor</button>
+      </div>
       <div id="turma-aluno">
         <section class="m3-card" id="turma-ativ" aria-live="polite"></section>
         <section class="m3-card" aria-labelledby="turma-cod-t">
@@ -3048,9 +3056,13 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
 
     </div>
 
-    <!-- ===== ABA PROFESSOR (endereço #professor, protegida por senha) ===== -->
+    <!-- ===== ABA PROFESSOR (Modo turma › Professor ou #professor, protegida por senha) ===== -->
     <div id="teacher" class="tab-content">
       <h2 class="section-title">Painel do professor</h2>
+      <div class="seg-mini turma-abas" role="group" aria-label="Perfil no modo turma">
+        <button type="button" aria-pressed="false" onclick="showPage('turma', { historico:'replace' })">Estudante</button>
+        <button type="button" aria-pressed="true" onclick="showPage('teacher', { historico:'replace' })">Professor</button>
+      </div>
       <section class="m3-card prof-gate" id="prof-gate" aria-labelledby="prof-gate-t">
         <div class="prof-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div>
         <div class="m3-card-title" id="prof-gate-t">Acesso do professor</div>
@@ -7135,7 +7147,7 @@ document.getElementById('term-open-glossary').addEventListener('click', () => {
 // ---------- Busca unificada ----------
 // Palavras-chave extras de cada tela, para a busca encontrar o assunto mesmo sem estar no título
 const SL_CHAVES = {
-  trail:'progresso relatório professor módulos níveis', learning:'previsões certeza calibração metacognição desempenho revisão', turma:'atividade da turma link qr code relatório enviar',
+  trail:'progresso relatório professor módulos níveis', learning:'previsões certeza calibração metacognição desempenho revisão', turma:'atividade da turma link qr code relatório enviar', teacher:'painel do professor criar atividade planilha consolidar relatórios respostas senha',
   fieldpts:'verdade de campo pontos gps foto classe validação geojson csv qgis', spectrum:'onda frequência visível infravermelho micro-ondas planck wien janela atmosférica',
   signatures:'reflectância vegetação solo água palhada estresse hídrico red edge swir', lab:'rayleigh mie fumaça queimada névoa dos pixel escuro correção',
   quantities:'número digital dn radiância reflectância irradiância calibração', indices:'ndvi ndwi evi savi ndmi sentinel-2 bandas cor falsa composição',
@@ -7147,7 +7159,7 @@ const SL_CHAVES = {
 const SL_BUSCA = (() => {
   const itens = [];
   Object.keys(TAB_META).forEach(t => {
-    if (t === 'home' || t === 'teacher') return;   // o painel do professor não aparece na busca
+    if (t === 'home') return;
     const m = MODULES.find(x => x.tab === t), g = GROUPS.find(x => x.id === TAB_GROUP[t]);
     itens.push({ tipo:'tela', id:t, nome:TAB_META[t].titulo, sub:(g ? (g.id === 'inicio' ? 'Início' : g.titulo) : '') + (m ? ` · módulo ${MODULES.indexOf(m) + 1}` : ''),
       busca:slNorm([TAB_META[t].titulo, TAB_META[t].label, m ? m.titulo + ' ' + m.obj : '', SL_CHAVES[t] || ''].join(' ')) });
@@ -8110,7 +8122,7 @@ window.addEventListener('hashchange', () => {
   if (m && turmaEntrar(m[1], true)) showPage('turma', { historico:'replace' });
 });
 // ================================================================
-//  PAINEL DO PROFESSOR — endereço #professor, protegido por senha
+//  PAINEL DO PROFESSOR — Modo turma › Professor (ou #professor), protegido por senha
 //  O app guarda só o hash PBKDF2-SHA256 da senha (config/professor.json,
 //  gerado por ferramentas/definir_senha_professor.py). A verificação
 //  roda no aparelho: é uma barreira contra acesso casual, não um
