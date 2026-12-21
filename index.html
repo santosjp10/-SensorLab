@@ -2075,6 +2075,10 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
 .turma-link-box { width: 100%; padding: 8px 10px; border-radius: 10px; background: var(--md-sys-color-surface-container-high); font-size: var(--md-type-label-medium); overflow-wrap: anywhere; }
 .turma-colar { min-height: 120px; resize: vertical; font-family: 'Roboto Mono', monospace; font-size: 0.8125rem; }
 .turma-acts label.btn-outlined { cursor: pointer; }
+.turma-obs { border-top: 1px solid var(--md-sys-color-outline-variant); }
+.turma-obs summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+.turma-obs ul { list-style: none; padding: 0 0 10px; }
+.turma-obs li { padding: 6px 0; font-size: var(--md-type-body-medium); overflow-wrap: anywhere; }
 
 @media (min-width: 900px) {
   .lrn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
@@ -2082,6 +2086,25 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
   #fieldpts.active, #turma-prof:not(.hidden) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; align-items: start; }
   #turma.active { max-width: 1180px; }
 }
+
+.poe-nmed { display: flex; align-items: center; gap: 8px; min-height: 40px; font-size: var(--md-type-label-large); }
+.poe-nmed input { width: 20px; height: 20px; }
+/* ---- Classificação: zoom, polígono e sorteio ---- */
+.cls-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.cls-zoom { display: flex; align-items: center; gap: 2px; font-weight: 700; font-size: var(--md-type-label-large); }
+.cls-zoom .icon-btn { font-size: 1.5rem; font-weight: 700; line-height: 1; }
+#cls-z { min-width: 2.6em; text-align: center; }
+#cls-view { position: relative; overflow: hidden; width: 100%; aspect-ratio: 320 / 195; border-radius: var(--md-shape-md); outline: 2px solid var(--md-sys-color-outline-variant); cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#cls-view:focus-visible { outline: 3px solid var(--md-sys-color-primary); outline-offset: 2px; }
+#cls-view.mover { cursor: grab; }
+#classifyCanvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; display: block; }
+#classifyOverlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.cls-read { min-height: 2.6em; margin-top: 6px; font-size: var(--md-type-label-medium); font-variant-numeric: tabular-nums; }
+.cls-bar { display: flex; gap: 8px; margin-top: 8px; }
+.cls-bar > * { flex: 1; }
+.cls-sorteio { margin-top: 10px; padding: 12px; border-radius: var(--md-shape-md); background: var(--md-sys-color-surface-container-high); }
+.cls-sorteio p { font-size: var(--md-type-body-small); margin-bottom: 8px; }
+.cls-sorteio .chip-row { margin-bottom: 8px; }
 
 /* ---- Painel do professor: acesso por senha ---- */
 .prof-gate { max-width: 440px; margin: 8px auto; text-align: center; }
@@ -2148,7 +2171,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
         <span aria-hidden="true">·</span>
         <button type="button" class="btn-text" onclick="openWelcome(true)">Rever a apresentação</button>
         <span aria-hidden="true">·</span>
-        <button type="button" class="btn-text" onclick="openAboutSheet()">Sobre o SensorLab · versão 1.4.2</button>
+        <button type="button" class="btn-text" onclick="openAboutSheet()">Sobre o SensorLab · versão 1.5.0</button>
       </p>
     </div>
 
@@ -2185,7 +2208,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
           <input id="copia-arq" type="file" accept=".json,application/json" class="hidden" aria-label="Arquivo da cópia de segurança">
         </div>
       </div>
-      <p class="trail-about"><button type="button" class="btn-text" onclick="openAboutSheet()">Sobre o SensorLab · versão 1.4.2</button></p>
+      <p class="trail-about"><button type="button" class="btn-text" onclick="openAboutSheet()">Sobre o SensorLab · versão 1.5.0</button></p>
     </div>
 
     <!-- ===== ABA ESPECTRO ===== -->
@@ -2460,7 +2483,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
       <h2 class="section-title">🗺️ Classificação Supervisionada</h2>
 
       <div class="info-panel" style="margin-bottom:12px;">
-        <strong>Como usar:</strong> (1) no modo <strong>Treinamento</strong>, escolha uma classe e toque em pixels da cena; (2) clique em <strong>Classificar</strong>; (3) passe ao modo <strong>Validação</strong>, marque outros pixels de cada classe e veja a acurácia do mapa.
+        <strong>Como usar:</strong> (1) no modo <strong>Treinamento</strong>, escolha uma classe, amplie a cena e marque pixels ou desenhe polígonos; (2) toque em <strong>Classificar</strong>; (3) no modo <strong>Validação</strong>, sorteie pontos, diga o que vê em cada um e confira a acurácia do mapa.
       </div>
 
       <!-- Seletor de classe -->
@@ -2498,13 +2521,29 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
           </div>
         </div>
         <p id="composite-legend" style="font-size:var(--md-type-label-small);color:var(--md-sys-color-on-surface-variant);margin-bottom:8px;">🔴 B8 (NIR) · 🟢 B4 (Red) · 🔵 B3 (Green) — vegetação = vermelho vivo</p>
-        <p style="font-size:var(--md-type-label-small);color:var(--md-sys-color-on-surface-variant);margin-bottom:8px;">Toque nos pixels para marcar amostras da classe selecionada.</p>
-        <div style="position:relative;display:inline-block;width:100%;">
-          <canvas id="classifyCanvas" width="320" height="195"
-            style="width:100%;border-radius:var(--md-shape-md);cursor:crosshair;touch-action:none;border:2px solid var(--md-sys-color-outline-variant);display:block;image-rendering:auto;"></canvas>
-          <canvas id="classifyOverlay" width="320" height="195"
-            style="position:absolute;top:0;left:0;width:100%;height:100%;border-radius:var(--md-shape-md);pointer-events:none;"></canvas>
+        <div class="cls-tools">
+          <div class="seg-mini" role="group" aria-label="Ferramenta">
+            <button type="button" id="tool-ponto" aria-pressed="true" onclick="setClassifyTool('ponto')">Ponto</button>
+            <button type="button" id="tool-poligono" aria-pressed="false" onclick="setClassifyTool('poligono')">Polígono</button>
+            <button type="button" id="tool-mover" aria-pressed="false" onclick="setClassifyTool('mover')">Mover</button>
+          </div>
+          <div class="cls-zoom" role="group" aria-label="Zoom da cena">
+            <button type="button" class="icon-btn" onclick="classifyZoom(1/1.6)" aria-label="Diminuir o zoom">−</button>
+            <span id="cls-z">1×</span>
+            <button type="button" class="icon-btn" onclick="classifyZoom(1.6)" aria-label="Aumentar o zoom">+</button>
+          </div>
         </div>
+        <p id="tool-hint" style="font-size:var(--md-type-label-medium);color:var(--md-sys-color-on-surface-variant);margin-bottom:8px;">Toque num pixel para marcar uma amostra da classe ativa. Use dois dedos ou os botões para ampliar.</p>
+        <div id="cls-view" tabindex="0" role="application" aria-label="Cena Sentinel-2. Setas movem o cursor; com Shift, dez pixels. Enter marca o pixel. Mais e menos mudam o zoom." aria-describedby="cls-read">
+          <canvas id="classifyCanvas" width="320" height="195"></canvas>
+          <canvas id="classifyOverlay"></canvas>
+        </div>
+        <p id="cls-read" class="cls-read" aria-live="polite">Toque na cena para ler a reflectância do pixel.</p>
+        <div id="poly-bar" class="cls-bar hidden">
+          <button type="button" class="btn-filled" id="poly-ok" onclick="polyFechar()" disabled>Fechar polígono</button>
+          <button type="button" class="btn-outlined" onclick="polyCancelar()">Cancelar</button>
+        </div>
+        <div id="val-draw" class="cls-sorteio hidden" aria-live="polite"></div>
         <div style="margin-top:5px;font-size:0.75rem;color:var(--md-sys-color-on-surface-variant);text-align:right;">Sentinel-2 MSI · EPSG:32722 · 10 m/pixel · ficha completa na aba Índices</div>
       </div>
 
@@ -3102,7 +3141,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
       <img src="icons/icon-192.png" alt="" width="56" height="56" class="about-logo" onerror="this.style.display='none'">
       <div>
         <h2 id="about-title">SensorLab – UFT</h2>
-        <p class="about-sub">Laboratório digital de Sensoriamento Remoto e SIG · versão 1.4.2 · dezembro de 2026</p>
+        <p class="about-sub">Laboratório digital de Sensoriamento Remoto e SIG · versão 1.5.0 · dezembro de 2026</p>
       </div>
       <button type="button" class="icon-btn about-close" data-close-about aria-label="Fechar">✕</button>
     </div>
@@ -3147,7 +3186,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
 
     <section class="about-sec">
       <h3>Como citar</h3>
-      <p class="about-cite">SANTOS, Jacinto Pereira. <strong>SensorLab – UFT</strong>: laboratório digital de sensoriamento remoto e SIG. Versão 1.4.2. Gurupi: Universidade Federal do Tocantins, 2026. Aplicativo educacional.</p>
+      <p class="about-cite">SANTOS, Jacinto Pereira. <strong>SensorLab – UFT</strong>: laboratório digital de sensoriamento remoto e SIG. Versão 1.5.0. Gurupi: Universidade Federal do Tocantins, 2026. Aplicativo educacional.</p>
       <p><button type="button" class="btn-text about-link" onclick="copyCitation()">Copiar referência</button></p>
     </section>
 
@@ -3213,7 +3252,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
       <label class="theme-opt"><input type="radio" name="tema" value="contraste"><span><strong>Alto contraste</strong><small>Preto sobre branco, bordas reforçadas</small></span><span class="theme-swatch" style="background:linear-gradient(135deg,#FFFFFF 50%,#000000 50%);"></span></label>
     </div>
     <button type="button" class="btn-filled btn-full" style="margin-top:6px;" data-close>Fechar</button>
-    <p style="margin-top:12px;font-size:var(--md-type-body-small);color:var(--md-sys-color-on-surface-variant);text-align:center;">SensorLab versão 1.4.2 · dezembro de 2026</p>
+    <p style="margin-top:12px;font-size:var(--md-type-body-small);color:var(--md-sys-color-on-surface-variant);text-align:center;">SensorLab versão 1.5.0 · dezembro de 2026</p>
   </div>
 </div>
 
@@ -3286,7 +3325,7 @@ const MODULES = [
         dica:'Qual grandeza elimina o efeito de diferentes condições de iluminação e de atmosfera entre as datas?',
         exp:'A reflectância de superfície é uma razão (refletida/incidente), corrigida dos efeitos atmosféricos. Ela é comparável entre datas e sensores; o DN e a radiância mudam com a iluminação e a calibração.' } },
   { id:'quiz', tab:'quiz', nivel:1, icon:'❓', titulo:'Quiz de sensoriamento remoto', auto:true,
-    obj:'Verificar a compreensão dos fundamentos físicos, dos sensores, das imagens e índices e do processamento.',
+    obj:'Verificar a compreensão dos fundamentos físicos, dos sensores, das imagens e índices, do processamento e do SIG.',
     poe:{ prever:'Antes de começar: que percentual das 20 questões sorteadas você espera acertar?',
       ops:['Menos da metade','Entre 50% e 69%','Entre 70% e 89%','90% ou mais'], esperado:null,
       observar:'Responda todas as questões e leia a explicação de cada uma, inclusive das que acertou.',
@@ -3297,7 +3336,7 @@ const MODULES = [
         const rel = cat === s.pred ? 'Sua expectativa foi precisa.' : cat < s.pred ? 'Você superestimou seu desempenho.' : 'Você subestimou seu desempenho.';
         return `No último quiz completo você acertou ${p}%. ${rel}`;
       } },
-    passos:['Responda às 20 questões sorteadas (8 de fundamentos e 4 de cada outro tema) e leia as explicações.','Ao final, refaça apenas as que errou.','Peça um novo sorteio para treinar outras questões.'] },
+    passos:['Responda às 20 questões sorteadas (fundamentos, sensores, imagens, processamento e SIG) e leia as explicações.','Ao final, refaça apenas as que errou.','Peça um novo sorteio para treinar outras questões.'] },
   { id:'game', tab:'game', nivel:2, icon:'🃏', titulo:'Trunfo dos satélites',
     obj:'Comparar sensores pelas resoluções espacial, espectral e temporal e escolher o mais adequado para cada aplicação.',
     poe:{ prever:'Para a agricultura, um satélite com pixel menor é sempre a melhor escolha?',
@@ -3375,19 +3414,108 @@ const MODULES = [
         const bate = (par[0] === w[0] && par[1] === w[1]) || (par[0] === w[1] && par[1] === w[0]);
         return `Na sua matriz, a maior confusão foi entre ${CLASS_NAMES[w[0]]} e ${CLASS_NAMES[w[1]]}. ${bate ? 'Sua previsão se confirmou nos dados.' : 'Os dados mostraram outro par.'}`;
       } },
-    passos:['Colete pelo menos 5 amostras de treinamento por classe.','Classifique e observe as assinaturas espectrais médias.','No modo Validação, marque outros pixels de referência de cada classe.','Leia a matriz de confusão: quais classes foram mais confundidas?'],
+    passos:['Colete pelo menos 5 amostras de treinamento por classe.','Classifique e observe as assinaturas espectrais médias.','No modo Validação, sorteie 30 pontos e diga o que vê em cada um, sem olhar o mapa.','Leia a matriz de confusão: quais classes foram mais confundidas?'],
     q:{ texto:'Seu mapa confundiu Pastagem com Vegetação. Qual a causa espectral mais provável?',
         ops:['As duas classes têm assinaturas espectrais parecidas, com NIR alto','A água reflete muito no NIR','O classificador ignora a banda vermelha','O mapa está em projeção UTM'], certa:0,
         dica:'Observe o gráfico das assinaturas espectrais médias das classes.',
         exp:'Pastagem e vegetação arbórea refletem bastante no NIR e absorvem no vermelho; com apenas 4 bandas e um classificador de mínima distância, suas médias ficam próximas. Mais amostras, bandas SWIR ou dados multitemporais ajudam a separá-las.' } }
 ];
 
+// ---------- Banco de desafios da etapa Aplicar ----------
+// Cada módulo sorteia um desafio; um erro mostra a dica e troca a questão.
+const DESAFIOS = {
+  spectrum:[
+    {"texto": "Um sensor precisa medir a temperatura do dossel para indicar estresse hídrico. Em que faixa ele deve operar?", "ops": ["Visível (0,4 a 0,7 µm)", "Infravermelho próximo (0,7 a 1,3 µm)", "Ondas curtas (1,3 a 3 µm)", "Termal (8 a 14 µm)"], "certa": 3, "dica": "Pense na energia que a própria folha emite, e não na que ela reflete.", "exp": "Perto de 300 K, a emissão da folha tem pico em cerca de 9,7 µm, dentro da janela termal de 8 a 14 µm. Quando falta água, a transpiração cai e o dossel esquenta."},
+    {"texto": "Um foco de queimada está a cerca de 1000 K. Em que comprimento de onda fica o pico da sua emissão?", "ops": ["0,5 µm", "2,9 µm", "9,7 µm", "29 µm"], "certa": 1, "dica": "Use a Lei de Wien: divida 2898 pela temperatura em kelvin.", "exp": "2898 / 1000 ≈ 2,9 µm. O fogo emite muito no infravermelho de ondas curtas e médio, por isso os sensores de focos de calor usam essas faixas."},
+    {"texto": "Perto de qual comprimento de onda a atmosfera absorve tanto que quase não se observa a superfície?", "ops": ["0,65 µm", "0,85 µm", "1,4 µm", "10,5 µm"], "certa": 2, "dica": "Procure no gráfico de transmitância uma queda causada pelo vapor d’água.", "exp": "Em torno de 1,4 µm o vapor d’água absorve quase toda a radiação. As outras três opções estão em janelas atmosféricas usadas por satélites."},
+  ],
+  signatures:[
+    {"texto": "Para estimar a água na folha com o NDMI, que faixa falta ao CBERS-4A?", "ops": ["Vermelho", "Verde", "Infravermelho próximo", "Ondas curtas (SWIR)"], "certa": 3, "dica": "Veja quais bandas aparecem no gráfico quando você troca o sensor.", "exp": "O NDMI usa NIR e SWIR. O CBERS-4A tem bandas no visível e no NIR, mas não no SWIR, onde a água da folha absorve."},
+    {"texto": "Depois da chuva, o Latossolo exposto de um talhão ficou úmido. O que acontece com a sua reflectância?", "ops": ["Aumenta em todo o espectro", "Diminui em todo o espectro", "Muda apenas na faixa do azul", "Permanece igual em todas as faixas"], "certa": 1, "dica": "Compare as curvas do Latossolo seco e do úmido.", "exp": "A água entre as partículas do solo absorve e reduz o espalhamento, então o solo úmido fica mais escuro em todo o espectro, sobretudo no SWIR."},
+    {"texto": "Um pixel reflete 5% no vermelho e 45% no infravermelho próximo. O que ele provavelmente representa?", "ops": ["Água limpa", "Latossolo seco", "Palhada de milho", "Vegetação sadia"], "certa": 3, "dica": "Que alvo absorve muito no vermelho e reflete muito no NIR?", "exp": "A clorofila absorve o vermelho e a estrutura da folha reflete o NIR. O NDVI desse pixel é (0,45 − 0,05) / (0,45 + 0,05) = 0,80."},
+  ],
+  lab:[
+    {"texto": "Em um dia limpo, por que a banda azul é a mais afetada pela atmosfera?", "ops": ["As moléculas de gás espalham mais as ondas curtas", "O ozônio absorve quase toda a luz azul do Sol", "As gotículas de água espalham somente a luz azul", "O Sol emite pouca energia na faixa da luz azul"], "certa": 0, "dica": "Lembre como o espalhamento Rayleigh varia com o comprimento de onda.", "exp": "No espalhamento Rayleigh a intensidade é proporcional a λ⁻⁴. O azul, de onda mais curta, é muito mais espalhado que o vermelho e o NIR."},
+    {"texto": "Com névoa, o NDVI de uma lavoura parece menor que o real. Qual é a causa?", "ops": ["A névoa soma mais brilho ao vermelho que ao NIR", "A névoa soma mais brilho ao NIR que ao vermelho", "A névoa aumenta a absorção pela clorofila da folha", "A névoa reduz o tamanho do pixel gravado na imagem"], "certa": 0, "dica": "No laboratório, compare o brilho somado a cada banda.", "exp": "O brilho somado é maior nas ondas mais curtas. O vermelho sobe mais que o NIR, a diferença entre eles diminui e o NDVI cai."},
+    {"texto": "Por que as nuvens aparecem brancas em cor natural?", "ops": ["As gotículas espalham todas as cores por igual", "As gotículas absorvem o azul, o verde e o vermelho", "As nuvens emitem luz branca por estarem aquecidas", "As nuvens são frias e refletem apenas o infravermelho"], "certa": 0, "dica": "Compare o tamanho da gotícula com o comprimento de onda da luz.", "exp": "As gotículas são muito maiores que o comprimento de onda da luz visível. O espalhamento é não-seletivo: azul, verde e vermelho voltam na mesma proporção."},
+  ],
+  quantities:[
+    {"texto": "O número digital de um pasto é maior na imagem de dezembro que na de junho. O que se pode concluir sobre o pasto?", "ops": ["Ele ganhou biomassa no período", "Ele perdeu água no período", "Nada, sem converter para reflectância", "Ele foi trocado por solo exposto"], "certa": 2, "dica": "O que mais muda entre as duas datas, além do pasto?", "exp": "A altura do Sol muda entre junho e dezembro, e o número digital muda junto. Só a reflectância permite comparar o alvo entre as datas."},
+    {"texto": "Numa banda, um alvo recebe 800 W·m⁻² e reflete 200 W·m⁻². Qual é a sua reflectância?", "ops": ["0,20", "0,25", "0,40", "4,00"], "certa": 1, "dica": "Reflectância é a energia refletida dividida pela incidente.", "exp": "200 / 800 = 0,25, ou 25%. A reflectância não tem unidade e fica entre 0 e 1."},
+    {"texto": "Antes de qualquer correção, a que grandeza corresponde o número digital de uma banda refletida?", "ops": ["À radiância que chega ao sensor", "À reflectância da superfície", "À temperatura da vegetação", "Ao índice de vegetação do pixel"], "certa": 0, "dica": "Siga a cadeia de conversões do Sol até o sensor.", "exp": "O sensor mede a radiância que chega a ele e a grava como número digital, com ganho e offset. A reflectância é calculada depois."},
+  ],
+  game:[
+    {"texto": "É preciso localizar falhas de plantio de 2 m em um talhão. Qual sensor é o mais indicado?", "ops": ["MODIS, com 250 m", "Landsat 9, com 30 m", "Sentinel-2, com 10 m", "WorldView-3, submétrico"], "certa": 3, "dica": "O pixel precisa ser menor que o que se quer ver.", "exp": "Para enxergar uma falha de 2 m, o pixel deve ser menor que ela. Só um sensor de altíssima resolução, ou um drone, atende."},
+    {"texto": "Uma cooperativa sem verba para imagens quer o NDVI de talhões de 20 ha a cada poucos dias. Qual é a melhor opção?", "ops": ["WorldView-3", "Sentinel-2", "GOES-Leste", "SPOT-6"], "certa": 1, "dica": "Combine custo, tamanho do pixel e revisita.", "exp": "O Sentinel-2 é gratuito, tem pixel de 10 m no vermelho e no NIR e revisita de cerca de 5 dias. O GOES é gratuito, mas o pixel é grande demais para talhões."},
+    {"texto": "Por que sensores com faixa imageada larga costumam revisitar o mesmo local com mais frequência?", "ops": ["Cobrem mais área em cada passagem", "Voam mais baixo que os demais", "Têm pixels menores que os demais", "Registram mais bandas espectrais"], "certa": 0, "dica": "Quantas passagens são necessárias para cobrir todo o planeta?", "exp": "Com uma faixa mais larga, menos órbitas cobrem todo o planeta e o ciclo se repete antes. O preço costuma ser um pixel maior."},
+  ],
+  resolutions:[
+    {"texto": "Cerca de quantos pixels do Landsat (30 m) cabem em um talhão quadrado de 9 ha?", "ops": ["10", "30", "100", "900"], "certa": 2, "dica": "Converta hectares em metros quadrados e divida pela área do pixel.", "exp": "9 ha são 90 000 m² e cada pixel cobre 900 m². O resultado é 100 pixels, parte deles mista nas bordas."},
+    {"texto": "O que um sensor de 12 bits permite, em comparação com um de 8 bits?", "ops": ["Ver objetos menores no terreno", "Passar mais vezes pelo mesmo local", "Separar diferenças menores de brilho", "Registrar bandas espectrais mais estreitas"], "certa": 2, "dica": "Pense no número de níveis de cinza disponíveis.", "exp": "São 4 096 níveis em vez de 256. Pequenas diferenças de energia, que cairiam no mesmo nível em 8 bits, passam a ser registradas."},
+    {"texto": "Um sensor óptico passa a cada 5 dias, e 60% das passagens têm nuvens. Quantas imagens úteis se espera em 100 dias?", "ops": ["5", "8", "12", "20"], "certa": 1, "dica": "Primeiro conte as passagens; depois desconte as nubladas.", "exp": "São 100 / 5 = 20 passagens, e 40% delas ficam livres de nuvens: 20 × 0,4 = 8 imagens."},
+  ],
+  camera:[
+    {"texto": "Por que incluir um papel branco na mesma foto dos alvos?", "ops": ["Para ter uma referência sob a mesma luz", "Para aumentar a resolução da câmera", "Para registrar também o infravermelho", "Para clarear as folhas que ficaram escuras"], "certa": 0, "dica": "O que é preciso conhecer para calcular uma reflectância?", "exp": "O papel reflete quase toda a luz visível e recebe a mesma iluminação dos alvos. Dividir o alvo pelo papel dá uma reflectância relativa."},
+    {"texto": "É possível calcular o NDVI de uma folha com a câmera comum do celular?", "ops": ["Sim, com o verde no lugar do NIR", "Sim, se houver papel branco na foto", "Não, porque ela não registra o NIR", "Não, porque ela não registra o vermelho"], "certa": 2, "dica": "Veja quais bandas entram na fórmula do NDVI.", "exp": "O NDVI usa vermelho e NIR. A câmera comum tem um filtro que bloqueia o infravermelho e registra só vermelho, verde e azul."},
+    {"texto": "A folha verde foi fotografada ao sol e a folha seca, à sombra. Por que a comparação não vale?", "ops": ["A folha seca não reflete luz visível", "A luz não era a mesma para as duas", "A câmera não registra folhas à sombra", "O papel branco só funciona à sombra"], "certa": 1, "dica": "Que condição precisa ser igual para comparar dois alvos?", "exp": "A diferença medida mistura o efeito da folha com o da iluminação. Os alvos e a referência precisam estar sob a mesma luz."},
+  ],
+  location:[
+    {"texto": "Um ponto de solo foi registrado com acurácia de ± 8 m. Ao usá-lo com uma imagem de 10 m, qual é o risco?", "ops": ["O ponto cair em um pixel vizinho", "O ponto mudar de fuso UTM", "A imagem perder a projeção", "A altitude do ponto ficar negativa"], "certa": 0, "dica": "Compare o erro do GPS com o tamanho do pixel.", "exp": "Um erro de 8 m é quase do tamanho do pixel. Por isso se coletam pontos no meio de áreas homogêneas, longe das bordas."},
+    {"texto": "Dois pontos do mesmo fuso têm o mesmo Northing e Eastings de 710 200 m e 710 500 m. Qual é a distância entre eles?", "ops": ["30 m", "300 m", "3 km", "30 km"], "certa": 1, "dica": "No UTM, a diferença entre as coordenadas já está em metros.", "exp": "710 500 − 710 200 = 300 m, na direção leste-oeste. Essa conta direta é a vantagem do UTM sobre graus."},
+    {"texto": "Uma fazenda no leste do Tocantins está na longitude 47° O. Em que fuso UTM ela fica?", "ops": ["21", "22", "23", "24"], "certa": 2, "dica": "Cada fuso tem 6°. O fuso 22 vai de 54° O a 48° O.", "exp": "O fuso 23 vai de 48° O a 42° O e contém 47° O. O estado é dividido entre os fusos 22 e 23, o que exige cuidado ao juntar dados."},
+  ],
+  indices:[
+    {"texto": "Um pixel tem reflectância de 0,40 no NIR e 0,10 no vermelho. Qual é o seu NDVI?", "ops": ["0,30", "0,40", "0,60", "4,00"], "certa": 2, "dica": "Divida a diferença entre as bandas pela soma delas.", "exp": "(0,40 − 0,10) / (0,40 + 0,10) = 0,30 / 0,50 = 0,60: vegetação densa."},
+    {"texto": "No pico vegetativo da soja, o NDVI parou de subir, mas a lavoura continua ganhando folhas. Qual é a causa?", "ops": ["O índice saturou no dossel denso", "A imagem foi obtida com nuvens", "O solo exposto elevou o vermelho", "A soja deixou de refletir o NIR"], "certa": 0, "dica": "O que ocorre com o vermelho quando quase tudo já foi absorvido?", "exp": "Em dosséis densos o vermelho já está perto de zero, e novas folhas quase não mudam o NDVI. O EVI e os índices de red edge resistem mais à saturação."},
+    {"texto": "O NDVI médio de um talhão de soja caiu de 0,80 para 0,45 perto da colheita. Qual é a explicação mais provável?", "ops": ["As plantas entraram em senescência", "O talhão recebeu irrigação recente", "As plantas aumentaram a clorofila", "O sensor mudou o tamanho do pixel"], "certa": 0, "dica": "O que muda na cor das folhas no fim do ciclo?", "exp": "Na senescência a clorofila se degrada, o vermelho sobe e o NIR cai. A queda do NDVI marca a maturação."},
+  ],
+  classify:[
+    {"texto": "Um mapa teve 90% de exatidão, mas os pixels de validação ficavam ao lado dos de treinamento. O que isso indica?", "ops": ["A exatidão deve estar superestimada", "A exatidão deve estar subestimada", "O classificador usou poucas bandas", "O mapa tem classes demais na legenda"], "certa": 0, "dica": "Pixels vizinhos são parecidos ou independentes?", "exp": "Pixels vizinhos têm valores quase iguais aos do treinamento e são fáceis de acertar. Pontos sorteados em toda a cena dão uma estimativa mais honesta."},
+    {"texto": "De 20 pixels de referência de água, 15 foram mapeados como água. Qual é a exatidão do produtor dessa classe?", "ops": ["15%", "25%", "75%", "133%"], "certa": 2, "dica": "Divida os acertos pelo total de referência da classe.", "exp": "15 / 20 = 75%. Os outros 25% são o erro de omissão: água que o mapa deixou de mostrar."},
+    {"texto": "As amostras de pastagem foram marcadas só em pasto verde. O que deve ocorrer com o pasto seco da cena?", "ops": ["Ser confundido com solo exposto", "Ser classificado como pastagem", "Ser confundido com corpos d’água", "Ficar sem classe atribuída no mapa"], "certa": 0, "dica": "De qual média espectral o pasto seco fica mais próximo?", "exp": "O pasto seco reflete mais no vermelho que o verde e se aproxima do solo exposto. As amostras precisam cobrir a variação interna da classe."},
+  ],
+};
+MODULES.forEach(m => { if (m.q) m.qs = [m.q].concat(DESAFIOS[m.id] || []); });
+
+// ---------- Valor medido na etapa Explicar ----------
+// min e max delimitam o plausível; fora disso o app pede para conferir a leitura.
+const MEDIDAS = {
+  spectrum:  { rot:'Pico de emissão da Terra (300 K), no simulador de Planck', un:'µm', min:9, max:10.5 },
+  signatures:{ rot:'Reflectância da vegetação estressada no SWIR 1, com o Sentinel-2', un:'%', min:33, max:37 },
+  lab:       { rot:'NDVI com névoa que você obteve', un:'', min:-0.2, max:0.8 },
+  quantities:{ rot:'Número digital (DN) da soja sadia às 12 h de 21 de junho', un:'', min:22000, max:24500, mil:true },
+  game:      { rot:'Resolução espacial da carta que venceu a sua última rodada', un:'m', min:0.05, max:5000 },
+  resolutions:{ rot:'Pixels mistos da cena com pixel de 250 m', un:'%', min:80, max:98 },
+  camera:    { rot:'Reflectância relativa da folha verde no canal vermelho', un:'%', min:0, max:150 },
+  location:  { rot:'Acurácia horizontal do GPS em céu aberto', un:'m', min:0.5, max:500 },
+  indices:   { rot:'NDVI de um pixel de água', un:'', min:-1, max:0.1 },
+  classify:  { rot:'Exatidão global do seu mapa', un:'%', min:0, max:100 }
+};
+function medidaLer(m, t){
+  const M = MEDIDAS[m.id]; t = String(t || '').trim().replace(/[−–]/g, '-').replace(/\s|%|µm|m$/g, '');
+  if (M.mil && /^\d{1,3}\.\d{3}$/.test(t)) t = t.replace('.', '');
+  t = t.replace(',', '.');
+  return /^-?\d+(\.\d+)?$/.test(t) ? +t : null;
+}
+const medidaTxt = (m, v) => v === 'x' ? 'não conseguiu medir' : `${String(v).replace('.', ',').replace('-', '−')}${MEDIDAS[m.id].un ? ' ' + MEDIDAS[m.id].un : ''}`;
+// O que ainda falta para liberar a comparação (vazio = pode comparar)
+function explicarFalta(m, s){
+  const o = (s.obs || '').trim(), pal = new Set(o.toLowerCase().match(/[\p{L}\d]{2,}/gu) || []);
+  if (MEDIDAS[m.id]) {
+    if (s.med == null) return 'Registre o valor lido na tela ou marque que não conseguiu medir.';
+    if (s.med !== 'x' && (s.med < MEDIDAS[m.id].min || s.med > MEDIDAS[m.id].max)) return 'O valor está fora do esperado para esta leitura. Confira a tela e a unidade.';
+  }
+  if (o.length < 20 || pal.size < 4) return 'Explique com uma frase completa o que você observou.';
+  if (s.self == null) return 'Diga se a previsão se confirmou.';
+  return '';
+}
+
 function moduleDone(m){ return m.auto ? (PROG.quiz.best >= 70) : !!PROG.done[m.id]; }
 function trailPercent(){ return Math.round(MODULES.filter(moduleDone).length / MODULES.length * 100); }
 function escHtml(t){ return String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
 function poeState(m){
-  if (!PROG.poe[m.id]) PROG.poe[m.id] = { stage: moduleDone(m) ? 3 : 0, pred:null, conf:null, obs:'', self:null, revealed:false, wrong:[] };
+  if (!PROG.poe[m.id]) PROG.poe[m.id] = { stage: moduleDone(m) ? 3 : 0, pred:null, conf:null, obs:'', self:null, revealed:false };
   return PROG.poe[m.id];
 }
 function poeUnlocked(id){
@@ -3476,14 +3604,16 @@ function poeCompare(m, s){
 function viewExplicar(m, s){
   const P = m.poe;
   if (s.pred == null) return `<p class="poe-lead">Você concluiu este módulo antes do ciclo de previsão. Registre uma previsão na etapa 1 para usar esta etapa.</p><button type="button" class="btn-filled btn-full" data-act="goto" data-v="0">Ir para Prever</button>`;
-  const len = (s.obs || '').trim().length;
-  let h = `<div class="poe-note"><strong>Sua previsão:</strong> ${P.ops[s.pred]} <span class="muted">(${CONF[s.conf]})</span></div>
-    <label class="poe-label" for="obs-${m.id}">O que você observou? Explique com suas palavras.</label>
-    <textarea id="obs-${m.id}" class="m3-input poe-text" rows="3" placeholder="Descreva o que aconteceu e por que você acha que aconteceu." ${s.revealed ? 'readonly' : ''}>${escHtml(s.obs || '')}</textarea>`;
-  if (!s.revealed) h += `<p class="poe-count" id="cnt-obs-${m.id}">${len < 20 ? `Escreva pelo menos 20 caracteres (${len}/20).` : 'Pronto.'}</p>`;
+  const M = MEDIDAS[m.id], ro = s.revealed ? 'readonly' : '';
+  let h = `<div class="poe-note"><strong>Sua previsão:</strong> ${P.ops[s.pred]} <span class="muted">(${CONF[s.conf]})</span></div>`;
+  if (M && !(s.revealed && s.med == null)) h += `<label class="poe-label" for="med-${m.id}">${M.rot}${M.un ? ` (${M.un})` : ''}</label>
+    <input id="med-${m.id}" class="m3-input poe-med" inputmode="text" autocomplete="off" maxlength="12" placeholder="Valor lido na tela" value="${s.med == null || s.med === 'x' ? '' : String(s.med).replace('.', ',')}" ${s.med === 'x' ? 'disabled' : ''} ${ro}>
+    <label class="poe-nmed"><input type="checkbox" class="poe-medx" ${s.med === 'x' ? 'checked' : ''} ${s.revealed ? 'disabled' : ''}> Não consegui medir</label>`;
+  h += `<label class="poe-label" for="obs-${m.id}">O que você observou? Explique com suas palavras${M ? ', usando esse valor' : ''}.</label>
+    <textarea id="obs-${m.id}" class="m3-input poe-text" rows="3" maxlength="600" placeholder="Descreva o que aconteceu e por que você acha que aconteceu." ${ro}>${escHtml(s.obs || '')}</textarea>`;
   h += `<p class="poe-label">Sua previsão se confirmou?</p>
     <div class="chip-row">${SELF.map((c,i) => `<button type="button" class="chip-choice" data-act="self" data-v="${i}" aria-pressed="${s.self===i}" ${s.revealed ? 'disabled' : ''}>${c}</button>`).join('')}</div>`;
-  if (!s.revealed) h += `<button type="button" class="btn-filled btn-full" style="margin-top:14px;" data-act="compare" ${len >= 20 && s.self != null ? '' : 'disabled'}>Comparar com a explicação</button>`;
+  if (!s.revealed) h += `<button type="button" class="btn-filled btn-full" style="margin-top:14px;" data-act="compare" ${explicarFalta(m, s) ? 'disabled' : ''}>Comparar com a explicação</button><p class="poe-count" id="cnt-obs-${m.id}" aria-live="polite">${explicarFalta(m, s) || 'Pronto.'}</p>`;
   else h += `<div style="margin-top:12px;">${poeCompare(m, s)}</div><button type="button" class="btn-filled btn-full" data-act="goto" data-v="3">Ir para Aplicar</button>`;
   return h;
 }
@@ -3493,15 +3623,24 @@ function viewAplicar(m, s, d){
               : (PROG.quiz.attempts ? `Melhor resultado até agora: ${PROG.quiz.best}%. A meta é 70%.` : 'Complete o quiz com pelo menos 70% de acertos para concluir o módulo.');
     return `<p class="poe-lead">${msg}</p><button type="button" class="btn-outlined btn-full" data-act="scroll">Ir para o quiz</button>`;
   }
-  const q = m.q, wrong = s.wrong || [];
-  let h = `<p class="poe-lead">Use o que você aprendeu num problema agronômico.</p><div class="act-q">🧩 ${q.texto}</div>` +
-    q.ops.map((o,i) => {
-      const cls = d && i === q.certa ? ' correct' : (wrong.includes(i) ? ' incorrect' : '');
-      return `<button type="button" class="quiz-opt${cls}" data-act="answer" data-v="${i}" ${d || wrong.includes(i) ? 'disabled' : ''}>${String.fromCharCode(65+i)}) ${o}</button>`;
+  if (!d && (s.qi == null || !m.qs[s.qi])) desafioSortear(m, s);
+  const q = m.qs[s.qi || 0], ord = s.ord && s.ord.length === q.ops.length ? s.ord : q.ops.map((_, i) => i), erro = !d && s.erro != null;
+  let h = `<p class="poe-lead">Use o que você aprendeu num problema agronômico.${d ? '' : ' Se errar, você recebe uma dica e outra questão.'}</p><div class="act-q">🧩 ${q.texto}</div>` +
+    ord.map((i, pos) => {
+      const cls = d && i === q.certa ? ' correct' : (erro && s.erro === i ? ' incorrect' : '');
+      return `<button type="button" class="quiz-opt${cls}" data-act="answer" data-v="${i}" ${d || erro ? 'disabled' : ''}>${String.fromCharCode(65+pos)}) ${q.ops[i]}</button>`;
     }).join('');
   if (d) h += `<div class="act-fb"><span class="poe-ok">✅ Correto!</span> ${q.exp}</div>`;
-  else if (wrong.length) h += `<div class="act-fb"><span class="poe-no">Ainda não.</span> 💡 ${q.dica}</div>`;
+  else if (erro) h += `<div class="act-fb"><span class="poe-no">Ainda não.</span> 💡 ${q.dica}</div><button type="button" class="btn-filled btn-full" style="margin-top:12px;" data-act="nova">Tentar outra questão</button>`;
   return h;
+}
+// Sorteia um desafio ainda não visto; quando todos já saíram, recomeça sem repetir o último
+function desafioSortear(m, s){
+  let vistas = s.vistas || [], livres = m.qs.map((_, i) => i).filter(i => !vistas.includes(i));
+  if (!livres.length) { vistas = []; livres = m.qs.map((_, i) => i).filter(i => i !== s.qi); }
+  s.qi = livres[Math.floor(Math.random() * livres.length)];
+  s.vistas = vistas.concat(s.qi); s.erro = null; s.ord = shuffled(m.qs[s.qi].ops.map((_, i) => i));
+  delete s.wrong; slSave();
 }
 
 function renderActivity(m){
@@ -3526,11 +3665,17 @@ function renderActivity(m){
   host.classList.toggle('done', d);
   host.onclick = e => poeClick(m, e);
   host.oninput = e => {
-    if (!e.target.matches('.poe-text')) return;
-    s.obs = e.target.value; slSave();
-    const len = s.obs.trim().length;
-    const c = document.getElementById('cnt-obs-'+m.id); if (c) c.textContent = len < 20 ? `Escreva pelo menos 20 caracteres (${len}/20).` : 'Pronto.';
-    const b = host.querySelector('[data-act="compare"]'); if (b) b.disabled = !(len >= 20 && s.self != null);
+    const t = e.target;
+    if (t.matches('.poe-text')) s.obs = t.value;
+    else if (t.matches('.poe-med')) s.med = medidaLer(m, t.value);
+    else if (t.matches('.poe-medx')) {
+      s.med = t.checked ? 'x' : null;
+      const c = document.getElementById('med-'+m.id); c.disabled = t.checked; c.value = '';
+    } else return;
+    slSave();
+    const falta = explicarFalta(m, s);
+    const c = document.getElementById('cnt-obs-'+m.id); if (c) c.textContent = falta || 'Pronto.';
+    const b = host.querySelector('[data-act="compare"]'); if (b) b.disabled = !!falta;
   };
   updateGate(m);
 }
@@ -3551,13 +3696,14 @@ function poeClick(m, e){
       onUnlock(m); break;
     case 'explored': s.stage = Math.max(s.stage, 2); poeView[m.id] = 2; slSave(); break;
     case 'self': s.self = v; slSave(); break;
-    case 'compare': s.revealed = true; s.stage = Math.max(s.stage, 3); poeView[m.id] = 2; slSave(); break;
+    case 'compare': if (explicarFalta(m, s)) return; s.revealed = true; s.stage = Math.max(s.stage, 3); poeView[m.id] = 2; slSave(); break;
     case 'scroll': document.getElementById('poe-body-'+m.id)?.scrollIntoView({ behavior:'smooth', block:'start' }); return;
     case 'answer':
-      if (moduleDone(m)) return;
+      if (moduleDone(m) || s.erro != null) return;
       PROG.tries[m.id] = (PROG.tries[m.id] || 0) + 1;
-      if (v === m.q.certa) { PROG.done[m.id] = true; slSave(); renderActivity(m); renderTrail(); snack('🎉 Módulo concluído: ' + m.titulo); return; }
-      s.wrong = s.wrong || []; if (!s.wrong.includes(v)) s.wrong.push(v); slSave(); break;
+      if (v === m.qs[s.qi || 0].certa) { PROG.done[m.id] = true; slSave(); renderActivity(m); renderTrail(); snack('🎉 Módulo concluído: ' + m.titulo); return; }
+      s.erro = v; slSave(); break;
+    case 'nova': desafioSortear(m, s); break;
     default: return;
   }
   renderActivity(m); renderTrail();
@@ -3632,6 +3778,7 @@ function buildReport(){
         const conf = m.poe.esperado != null ? (s.pred === m.poe.esperado ? ' · confirmada' : ' · não confirmada') : '';
         lines.push(`      Previsão: ${m.poe.ops[s.pred]} (${CONF[s.conf]})${conf}`);
       }
+      if (s.med != null && MEDIDAS[m.id]) lines.push(`      Medida: ${MEDIDAS[m.id].rot}: ${medidaTxt(m, s.med)}`);
       if (s.obs && s.obs.trim()) lines.push(`      Observação: ${s.obs.trim().replace(/\s+/g,' ')}`);
       if (s.self != null) lines.push(`      Autoavaliação (previsão confirmada?): ${SELF[s.self]}`);
     });
@@ -3983,36 +4130,36 @@ const glossaryTerms = [
 ];
 
 const quizQuestions = [
-    { q: "A radiação eletromagnética pode ser definida como:", a: "Fluxo de partículas carregadas", b: "Energia que se propaga em forma de ondas eletromagnéticas", c: "Movimento de matéria no espaço", d: "Emissão exclusiva de calor", correct: "B" },
+    { q: "A radiação eletromagnética pode ser definida como:", a: "Fluxo de partículas carregadas que se desloca pela atmosfera", b: "Energia que se propaga em forma de ondas eletromagnéticas", c: "Movimento de matéria no espaço", d: "Emissão exclusiva de calor", correct: "B" },
     { q: "A relação entre comprimento de onda (λ) e frequência (ν) é expressa por:", a: "λ = ν/c", b: "c = λν", c: "ν = c²", d: "λ = c²", correct: "B" },
     { q: "No modelo corpuscular da radiação eletromagnética, a energia é transportada por:", a: "elétrons", b: "ondas", c: "fótons", d: "prótons", correct: "C" },
     { q: "A equação que expressa a energia de um fóton é:", a: "E = mc²", b: "E = hν", c: "E = λν", d: "E = T⁴", correct: "B" },
     { q: "A principal fonte natural de radiação utilizada no sensoriamento remoto passivo é:", a: "Lua", b: "Sol", c: "Terra", d: "Atmosfera", correct: "B" },
-    { q: "A lei que descreve a energia total emitida por um corpo negro é:", a: "Lei de Wien", b: "Lei de Rayleigh", c: "Lei de Stefan-Boltzmann", d: "Lei de Planck", correct: "C" },
+    { q: "A lei que descreve a energia total emitida por um corpo negro é:", a: "Lei do Deslocamento de Wien", b: "Lei de Rayleigh", c: "Lei de Stefan-Boltzmann", d: "Lei de Planck", correct: "C" },
     { q: "Segundo a Lei de Stefan-Boltzmann, a energia emitida é proporcional a:", a: "T²", b: "T³", c: "T⁴", d: "T⁵", correct: "C" },
-    { q: "A Lei do Deslocamento de Wien relaciona:", a: "temperatura e comprimento de onda máximo", b: "pressão e radiação", c: "energia e massa", d: "frequência e densidade", correct: "A" },
+    { q: "A Lei do Deslocamento de Wien relaciona:", a: "temperatura e comprimento de onda máximo", b: "pressão e radiação", c: "energia e massa", d: "frequência da onda e densidade da atmosfera", correct: "A" },
     { q: "O balanço energético na interação radiação-matéria é:", a: "α + ρ + τ = 1", b: "λ + ν = c", c: "E = mc²", d: "T = λν", correct: "A" },
     { q: "O processo em que a radiação muda de direção ao atingir partículas é:", a: "absorção", b: "reflexão", c: "espalhamento", d: "transmissão", correct: "C" },
     { q: "O espalhamento Rayleigh ocorre quando as partículas são:", a: "maiores que o comprimento de onda", b: "menores que o comprimento de onda", c: "iguais ao comprimento de onda", d: "infinitamente grandes", correct: "B" },
     { q: "O espalhamento Rayleigh é responsável por:", a: "cor azul do céu", b: "formação de nuvens", c: "aquecimento da atmosfera", d: "evaporação da água", correct: "A" },
-    { q: "O espalhamento Mie ocorre principalmente devido a:", a: "moléculas de gás", b: "aerossóis e poeira", c: "gelo atmosférico", d: "vapor de água", correct: "B" },
+    { q: "O espalhamento Mie ocorre principalmente devido a:", a: "moléculas de gás", b: "aerossóis e poeira", c: "gelo atmosférico", d: "vapor de água em forma de gás", correct: "B" },
     { q: "O espalhamento não-seletivo ocorre quando as partículas são:", a: "muito pequenas", b: "menores que o comprimento de onda", c: "maiores que o comprimento de onda", d: "invisíveis", correct: "C" },
     { q: "Qual gás é responsável por grande absorção do UV?", a: "CO₂", b: "O₃", c: "N₂", d: "H₂", correct: "B" },
-    { q: "Regiões onde a atmosfera permite maior passagem de radiação:", a: "bandas espectrais", b: "janelas atmosféricas", c: "bandas térmicas", d: "zonas radiométricas", correct: "B" },
-    { q: "Reflectância é definida como:", a: "energia emitida por um objeto", b: "energia refletida em relação à incidente", c: "energia absorvida pela atmosfera", d: "energia transmitida", correct: "B" },
-    { q: "Vegetação saudável apresenta alta reflectância no:", a: "azul", b: "vermelho", c: "infravermelho próximo", d: "ultravioleta", correct: "C" },
+    { q: "Regiões onde a atmosfera permite maior passagem de radiação:", a: "bandas espectrais", b: "janelas atmosféricas", c: "bandas térmicas", d: "zonas de calibração radiométrica", correct: "B" },
+    { q: "Reflectância é definida como:", a: "energia emitida por um objeto", b: "energia refletida em relação à incidente", c: "energia absorvida pela atmosfera e pelas nuvens", d: "energia transmitida", correct: "B" },
+    { q: "Vegetação saudável apresenta alta reflectância no:", a: "azul", b: "vermelho", c: "infravermelho próximo", d: "ultravioleta de ondas curtas", correct: "C" },
     { q: "A água apresenta baixa reflectância principalmente no:", a: "azul", b: "verde", c: "infravermelho próximo", d: "vermelho", correct: "C" },
-    { q: "A reflexão difusa ocorre quando a superfície é:", a: "lisa", b: "irregular ou rugosa", c: "transparente", d: "metálica", correct: "B" },
-    { q: "A reflexão especular ocorre em superfícies:", a: "rugosas", b: "planas e lisas", c: "vegetadas", d: "porosas", correct: "B" },
+    { q: "A reflexão difusa ocorre quando a superfície é:", a: "lisa", b: "irregular ou rugosa", c: "transparente à radiação", d: "metálica", correct: "B" },
+    { q: "A reflexão especular ocorre em superfícies:", a: "rugosas", b: "planas e lisas", c: "cobertas por vegetação densa", d: "porosas", correct: "B" },
     { q: "A medida da energia radiante em determinada direção é:", a: "irradiância", b: "radiância", c: "transmitância", d: "absorvância", correct: "B" },
     { q: "A energia incidente por unidade de área é:", a: "radiância", b: "irradiância", c: "reflectância", d: "emitância", correct: "B" },
     { q: "A faixa do espectro visível compreende:", a: "0,1–0,3 µm", b: "0,4–0,7 µm", c: "1–3 µm", d: "5–10 µm", correct: "B" },
-    { q: "A faixa mais usada para monitoramento da vegetação é:", a: "ultravioleta", b: "infravermelho próximo", c: "micro-ondas", d: "raio X", correct: "B" },
-    { q: "O índice NDVI é baseado na diferença entre:", a: "azul e verde", b: "vermelho e infravermelho próximo", c: "verde e infravermelho", d: "azul e ultravioleta", correct: "B" },
+    { q: "A faixa mais usada para monitoramento da vegetação é:", a: "ultravioleta", b: "infravermelho próximo", c: "micro-ondas", d: "raios X de alta energia", correct: "B" },
+    { q: "O índice NDVI é baseado na diferença entre:", a: "azul e verde", b: "vermelho e infravermelho próximo", c: "verde e infravermelho de ondas curtas", d: "azul e ultravioleta", correct: "B" },
     { q: "Sensores RADAR operam principalmente na faixa de:", a: "ultravioleta", b: "visível", c: "micro-ondas", d: "infravermelho próximo", correct: "C" },
-    { q: "Uma vantagem do RADAR é:", a: "alta dependência da luz solar", b: "incapacidade de penetrar nuvens", c: "capacidade de operar em qualquer condição atmosférica", d: "baixa sensibilidade", correct: "C" },
-    { q: "O espectro eletromagnético organiza a radiação por:", a: "massa", b: "temperatura", c: "comprimento de onda ou frequência", d: "densidade", correct: "C" },
-    { q: "A informação detectada pelos sensores depende principalmente da:", a: "composição química do sensor", b: "interação da radiação com a superfície", c: "pressão atmosférica", d: "cor do satélite", correct: "B" }
+    { q: "Uma vantagem do RADAR é:", a: "alta dependência da luz solar para formar as imagens da superfície", b: "incapacidade de penetrar nuvens", c: "capacidade de operar em qualquer condição atmosférica", d: "baixa sensibilidade", correct: "C" },
+    { q: "O espectro eletromagnético organiza a radiação por:", a: "massa", b: "temperatura do corpo que a emite e massa", c: "comprimento de onda ou frequência", d: "densidade", correct: "C" },
+    { q: "A informação detectada pelos sensores depende principalmente da:", a: "composição química dos componentes do sensor", b: "interação da radiação com a superfície", c: "pressão atmosférica", d: "cor do satélite", correct: "B" }
 ];
 
 // ================================================================
@@ -4378,17 +4525,17 @@ const QUIZ_EXP = [
 ];
 // ---- v1.1: banco ampliado (sensores, imagens e índices, processamento) ----
 const QUIZ_NOVAS = [
-  { tema:'sens', q:"A resolução radiométrica de um sensor indica:", a:"O tamanho do pixel no terreno", b:"O número de níveis digitais com que a energia é registrada", c:"O intervalo entre duas passagens", d:"A largura das bandas espectrais", correct:"B",
+  { tema:'sens', q:"A resolução radiométrica de um sensor indica:", a:"O tamanho do pixel no terreno", b:"O número de níveis digitais com que a energia é registrada", c:"O intervalo entre duas passagens", d:"A largura das bandas espectrais e sua posição ao longo do espectro", correct:"B",
     exp:"É o número de níveis digitais disponíveis (2ⁿ para n bits). Mais níveis permitem distinguir pequenas diferenças de reflectância, como entre uma cultura vigorosa e outra levemente estressada." },
   { tema:'sens', q:"Um sensor de 12 bits registra quantos níveis digitais distintos?", a:"256", b:"1 024", c:"4 096", d:"65 536", correct:"C",
     exp:"2¹² = 4 096 níveis. Um sensor de 8 bits tem 256 níveis; um de 16 bits, 65 536. O Landsat 8/9 quantiza em 12 bits e distribui os produtos em 16 bits." },
-  { tema:'sens', q:"Satélites sol-síncronos, como Landsat e Sentinel-2, caracterizam-se por:", a:"Ficar parados sobre o mesmo ponto do Equador", b:"Passar sobre cada local sempre no mesmo horário solar local", c:"Imagear apenas à noite", d:"Ter revisita de poucos minutos", correct:"B",
+  { tema:'sens', q:"Satélites sol-síncronos, como Landsat e Sentinel-2, caracterizam-se por:", a:"Ficar parados sobre o mesmo ponto do Equador durante todo o ano", b:"Passar sobre cada local sempre no mesmo horário solar local", c:"Imagear apenas à noite", d:"Ter revisita de poucos minutos", correct:"B",
     exp:"A órbita sol-síncrona mantém o mesmo horário local de passagem (por volta de 10h30 para Landsat e Sentinel-2), o que padroniza a iluminação entre datas. Satélites parados sobre o Equador são os geoestacionários." },
   { tema:'sens', q:"Um pixel de 30 m que contém metade soja e metade solo exposto é chamado de:", a:"Pixel puro", b:"Pixel misto", c:"Pixel saturado", d:"Pixel sem dado", correct:"B",
     exp:"O pixel misto registra a mistura das respostas espectrais dos alvos que contém. Quanto maior o pixel, mais frequente a mistura, sobretudo em bordaduras de talhões e matas ciliares estreitas." },
   { tema:'sens', q:"Qual tipo de sensor gera a própria energia para imagear a superfície?", a:"Sensor óptico multiespectral", b:"Câmera termal", c:"Radar de abertura sintética (SAR)", d:"Radiômetro passivo de micro-ondas", correct:"C",
     exp:"O SAR é um sensor ativo: emite pulsos de micro-ondas e mede o retroespalhamento. Por isso funciona à noite e através de nuvens, como o Sentinel-1 e o NISAR." },
-  { tema:'sens', q:"Para acompanhar semanalmente uma lavoura de ciclo curto numa região com muitas nuvens, o mais importante é:", a:"Alta resolução radiométrica", b:"Revisita frequente ou uso de radar", c:"Pixel de 1 m", d:"Banda pancromática", correct:"B",
+  { tema:'sens', q:"Para acompanhar semanalmente uma lavoura de ciclo curto numa região com muitas nuvens, o mais importante é:", a:"Alta resolução radiométrica", b:"Revisita frequente ou uso de radar", c:"Pixel de 1 m", d:"Alta resolução espectral no visível", correct:"B",
     exp:"Com nuvens frequentes, poucas passagens ópticas resultam em imagens úteis. Constelações com revisita diária ou sensores radar garantem observações ao longo do ciclo." },
   { tema:'img', q:"Na composição falsa cor R = NIR, G = Vermelho, B = Verde, a vegetação sadia aparece:", a:"Verde", b:"Vermelha", c:"Azul", d:"Preta", correct:"B",
     exp:"A vegetação sadia reflete muito no NIR, que foi atribuído ao canal vermelho da tela. Por isso aparece em vermelho vivo; quanto mais vigorosa, mais intenso o vermelho." },
@@ -4396,28 +4543,46 @@ const QUIZ_NOVAS = [
     exp:"O NDVI contrasta o NIR, refletido pela estrutura da folha, com o vermelho, absorvido pela clorofila. Varia de −1 a +1; a fórmula (Verde − NIR)/(Verde + NIR) é o NDWI." },
   { tema:'img', q:"Em uma lavoura com muito solo exposto entre as linhas, o índice que reduz a influência do solo é:", a:"NDWI", b:"SAVI", c:"NDVI", d:"NBR", correct:"B",
     exp:"O SAVI inclui o fator L (geralmente 0,5), que reduz o efeito do brilho do solo em coberturas incompletas, comuns no início do ciclo e em pastagens degradadas." },
-  { tema:'img', q:"O NDVI tende a deixar de aumentar (saturar) em:", a:"Solo exposto", b:"Dosséis muito densos, com alto índice de área foliar", c:"Corpos d’água", d:"Áreas queimadas", correct:"B",
+  { tema:'img', q:"O NDVI tende a deixar de aumentar (saturar) em:", a:"Solo exposto", b:"Dosséis muito densos, com alto índice de área foliar", c:"Corpos d’água", d:"Áreas queimadas com grande acúmulo de cinzas e de carvão", correct:"B",
     exp:"Em dosséis densos, o vermelho já está quase todo absorvido e o NDVI estabiliza perto de 0,8–0,9. Índices como o EVI ou os de red edge continuam respondendo nessa situação." },
-  { tema:'img', q:"Para comparar índices de vegetação de datas diferentes, as imagens devem estar em:", a:"Número digital", b:"Radiância sem correção", c:"Reflectância de superfície", d:"Composição em cor natural", correct:"C",
+  { tema:'img', q:"Para comparar índices de vegetação de datas diferentes, as imagens devem estar em:", a:"Número digital gravado em 16 bits", b:"Radiância sem correção", c:"Reflectância de superfície", d:"Composição em cor natural", correct:"C",
     exp:"A reflectância de superfície remove os efeitos da iluminação e da atmosfera, que mudam entre datas. Números digitais e radiância não são comparáveis diretamente." },
-  { tema:'img', q:"O NDMI, que combina NIR e SWIR, é mais indicado para:", a:"Estimar o conteúdo de água na vegetação", b:"Mapear área urbana", c:"Medir altitude", d:"Remover nuvens", correct:"A",
+  { tema:'img', q:"O NDMI, que combina NIR e SWIR, é mais indicado para:", a:"Estimar o conteúdo de água na vegetação", b:"Mapear a expansão de áreas urbanas e estradas", c:"Medir altitude", d:"Remover nuvens", correct:"A",
     exp:"A água da folha absorve no SWIR. Quando a folha perde água, o SWIR sobe e o NDMI cai, muitas vezes antes de o NDVI mudar. É útil para detectar estresse hídrico." },
-  { tema:'proc', q:"Na classificação supervisionada, as amostras de treinamento servem para:", a:"Validar o mapa final", b:"Ensinar ao algoritmo a resposta espectral de cada classe", c:"Corrigir a geometria da imagem", d:"Remover nuvens", correct:"B",
+  { tema:'proc', q:"Na classificação supervisionada, as amostras de treinamento servem para:", a:"Validar o mapa final", b:"Ensinar ao algoritmo a resposta espectral de cada classe", c:"Corrigir a geometria da imagem com pontos medidos em campo", d:"Remover nuvens", correct:"B",
     exp:"As amostras de treinamento definem as características espectrais de cada classe. O mapa é avaliado depois com amostras independentes, de validação." },
-  { tema:'proc', q:"Por que as amostras de validação devem ser diferentes das de treinamento?", a:"Para aumentar o Kappa", b:"Para estimar a exatidão de forma independente, sem favorecer o classificador", c:"Porque o algoritmo exige", d:"Para reduzir o tempo de processamento", correct:"B",
+  { tema:'proc', q:"Por que as amostras de validação devem ser diferentes das de treinamento?", a:"Para aumentar o Kappa", b:"Para estimar a exatidão de forma independente, sem favorecer o classificador", c:"Porque o algoritmo exige", d:"Para reduzir o tempo de processamento e o número de classes usadas no mapa final", correct:"B",
     exp:"Pixels usados no treinamento tendem a ser classificados corretamente. Reutilizá-los na validação superestima a exatidão do mapa." },
-  { tema:'proc', q:"Na matriz de confusão, a exatidão do produtor de uma classe indica:", a:"A proporção das amostras de referência dessa classe classificadas corretamente", b:"A proporção do mapa ocupada pela classe", c:"O número de bandas usadas", d:"O valor do Kappa", correct:"A",
+  { tema:'proc', q:"Na matriz de confusão, a exatidão do produtor de uma classe indica:", a:"A proporção das amostras de referência dessa classe classificadas corretamente", b:"A proporção da área total do mapa ocupada por essa classe, medida em porcentagem", c:"O número de bandas usadas", d:"O valor do Kappa", correct:"A",
     exp:"É calculada na linha da classe (referência): acertos divididos pelo total de referência. O complemento é o erro de omissão. A exatidão do usuário, na coluna, mede a confiabilidade do mapa." },
-  { tema:'proc', q:"O classificador de mínima distância atribui cada pixel à classe:", a:"Com mais amostras", b:"Cuja média espectral está mais próxima do pixel", c:"De maior área", d:"Escolhida ao acaso", correct:"B",
+  { tema:'proc', q:"O classificador de mínima distância atribui cada pixel à classe:", a:"Com o maior número de amostras de treinamento na cena", b:"Cuja média espectral está mais próxima do pixel", c:"De maior área", d:"Escolhida ao acaso", correct:"B",
     exp:"Calcula a distância do pixel à média de cada classe no espaço das bandas e escolhe a menor. É simples, mas ignora a variabilidade interna das classes." },
-  { tema:'proc', q:"A correção atmosférica por subtração do pixel escuro (DOS) supõe que:", a:"O pixel mais escuro da cena deveria ter reflectância próxima de zero", b:"Todos os pixels são nuvens", c:"A atmosfera é transparente", d:"O sensor está descalibrado", correct:"A",
+  { tema:'proc', q:"A correção atmosférica por subtração do pixel escuro (DOS) supõe que:", a:"O pixel mais escuro da cena deveria ter reflectância próxima de zero", b:"Todos os pixels são nuvens", c:"A atmosfera é transparente", d:"O sensor está descalibrado e precisa de novos coeficientes de conversão", correct:"A",
     exp:"O brilho do pixel mais escuro, como água limpa ou sombra, é atribuído ao espalhamento atmosférico e subtraído de toda a banda. Remove o brilho somado, mas não a atenuação." },
-  { tema:'proc', q:"Um realce de contraste linear aplicado a uma imagem:", a:"Altera os valores de reflectância usados nos cálculos", b:"Melhora a visualização redistribuindo os níveis de cinza, sem criar informação nova", c:"Corrige a atmosfera", d:"Aumenta a resolução espacial", correct:"B",
-    exp:"O realce muda só a forma de exibir os valores. Índices e classificações devem usar os dados originais, não a imagem realçada." }
+  { tema:'proc', q:"Um realce de contraste linear aplicado a uma imagem:", a:"Altera os valores de reflectância que devem ser usados nos cálculos de índices e mapas", b:"Melhora a visualização redistribuindo os níveis de cinza, sem criar informação nova", c:"Corrige a atmosfera", d:"Aumenta a resolução espacial", correct:"B",
+    exp:"O realce muda só a forma de exibir os valores. Índices e classificações devem usar os dados originais, não a imagem realçada." },
+  { tema:'sig', q:"Qual é a forma mais adequada de guardar o limite de um talhão em um SIG?", a:"Um polígono, com coordenadas nos vértices", b:"Uma grade de pixels, com um valor por célula", c:"Um ponto, no centro geométrico do talhão", d:"Uma tabela, com a área e o nome da cultura", correct:"A",
+    exp:"O polígono guarda o contorno exato e permite calcular área e perímetro. Na grade, o limite vira degraus; o ponto e a tabela não guardam a forma." },
+  { tema:'sig', q:"Qual destes dados é naturalmente matricial (raster)?", a:"Limites das propriedades", b:"Rede de estradas vicinais", c:"Imagem de NDVI da lavoura", d:"Pontos de coleta de solo", correct:"C",
+    exp:"O NDVI tem um valor para cada célula da grade. Limites, estradas e pontos são feições vetoriais: polígonos, linhas e pontos." },
+  { tema:'sig', q:"Que operação delimita a faixa de 30 m ao longo de um córrego?", a:"Interpolação", b:"Buffer", c:"Reclassificação", d:"Vetorização", correct:"B",
+    exp:"O buffer cria um polígono com tudo o que está até a distância definida da feição. É usado, por exemplo, para delimitar faixas de proteção." },
+  { tema:'sig', q:"Para saber quantos hectares de cada tipo de solo há em cada talhão, deve-se usar:", a:"Interseção das duas camadas", b:"Buffer em torno dos talhões", c:"Interpolação dos tipos de solo", d:"Mudança da escala do mapa", correct:"A",
+    exp:"A interseção divide os talhões pelos limites de solo. Cada pedaço herda os atributos das duas camadas, e basta somar as áreas." },
+  { tema:'sig', q:"Em um mapa na escala 1:25 000, 4 cm correspondem a que distância no terreno?", a:"100 m", b:"1 km", c:"4 km", d:"10 km", correct:"B",
+    exp:"4 cm × 25 000 = 100 000 cm = 1 000 m, ou 1 km." },
+  { tema:'sig', q:"Dois mapas da mesma fazenda, um em SAD 69 e outro em SIRGAS 2000, foram sobrepostos sem conversão. O que se observa?", a:"Deslocamento de dezenas de metros", b:"Coincidência perfeita das camadas", c:"Inversão entre o norte e o sul", d:"Perda da tabela de atributos", correct:"A",
+    exp:"Cada datum posiciona o modelo da Terra de um jeito. No Brasil, a diferença entre os dois é de dezenas de metros, o bastante para trocar de talhão." },
+  { tema:'sig', q:"Um terreno sobe 8 m em 100 m medidos na horizontal. Qual é a sua declividade?", a:"0,8%", b:"8%", c:"12,5%", d:"80%", correct:"B",
+    exp:"Declividade é o desnível dividido pela distância horizontal: 8 / 100 = 8%." },
+  { tema:'sig', q:"Somar, célula a célula, notas de solo, relevo e vegetação para indicar aptidão agrícola é um exemplo de:", a:"Georreferenciamento", b:"Álgebra de mapas", c:"Vetorização manual", d:"Validação cruzada", correct:"B",
+    exp:"A álgebra de mapas combina rasters célula a célula. Os dados precisam ter o mesmo sistema de coordenadas, a mesma extensão e o mesmo tamanho de célula." },
+  { tema:'sig', q:"Você recebeu por e-mail somente o arquivo .shp de um shapefile. O que falta?", a:"A geometria das feições", b:"A tabela e o sistema de coordenadas", c:"A imagem de satélite da mesma área", d:"Nada: o .shp contém todos os dados", correct:"B",
+    exp:"A tabela de atributos fica no .dbf e o sistema de coordenadas, no .prj. O .shx guarda o índice. Envie sempre todos os arquivos juntos." }
 ];
 QUIZ_NOVAS.forEach(q => { quizQuestions.push(q); QUIZ_EXP.push(q.exp); });
-const QUIZ_TEMAS = { fund:'Fundamentos físicos', sens:'Sensores e resoluções', img:'Imagens e índices', proc:'Processamento e classificação' };
-const QUIZ_COTA  = { fund:8, sens:4, img:4, proc:4 };
+const QUIZ_TEMAS = { fund:'Fundamentos físicos', sens:'Sensores e resoluções', img:'Imagens e índices', proc:'Processamento e classificação', sig:'SIG e cartografia' };
+const QUIZ_COTA  = { fund:6, sens:4, img:4, proc:3, sig:3 };
 function sortearQuiz(){
     const por = {}; quizQuestions.forEach((q, i) => (por[q.tema || 'fund'] = por[q.tema || 'fund'] || []).push(i));
     let sel = []; Object.entries(QUIZ_COTA).forEach(([t, n]) => sel = sel.concat(shuffled(por[t] || []).slice(0, n)));
@@ -6169,75 +6334,226 @@ function setComposite(mode){
   }
 }
 
+// ── Vista da cena: zoom, deslocamento e leitura do pixel ──
+const CV = { z:1, tx:0, ty:0, tool:'ponto', cur:null, poly:[], dedos:new Map(), arrasto:null, pinca:null };
+const clsVista = () => document.getElementById('cls-view');
+
+function clsAplicar(){
+  const v = clsVista(), w = v.clientWidth, h = v.clientHeight;
+  CV.tx = Math.min(0, Math.max(w - w*CV.z, CV.tx)); CV.ty = Math.min(0, Math.max(h - h*CV.z, CV.ty));
+  const c = document.getElementById('classifyCanvas');
+  c.style.transform = `translate(${CV.tx}px,${CV.ty}px) scale(${CV.z})`;
+  c.style.imageRendering = CV.z > 1.5 ? 'pixelated' : 'auto';
+  document.getElementById('cls-z').textContent = String(Math.round(CV.z*10)/10).replace('.', ',') + '×';
+  drawOverlay();
+}
+function clsZoomEm(z, px, py){
+  z = Math.min(16, Math.max(1, z));
+  CV.tx = px - (px - CV.tx) * z / CV.z; CV.ty = py - (py - CV.ty) * z / CV.z; CV.z = z;
+  clsAplicar();
+}
+function classifyZoom(f){ const v = clsVista(); clsZoomEm(CV.z * f, v.clientWidth/2, v.clientHeight/2); }
+function clsCentrar(x, y, z){
+  const v = clsVista(), k = v.clientWidth / SCENE_W;
+  CV.z = z; CV.tx = v.clientWidth/2 - (x + .5)*k*z; CV.ty = v.clientHeight/2 - (y + .5)*k*z;
+  clsAplicar();
+}
+function clsPixel(e){
+  const b = clsVista().getBoundingClientRect(), k = b.width / SCENE_W * CV.z;
+  const x = Math.floor((e.clientX - b.left - CV.tx) / k), y = Math.floor((e.clientY - b.top - CV.ty) / k);
+  return x < 0 || y < 0 || x >= SCENE_W || y >= SCENE_H ? null : { x, y };
+}
+function clsLer(p){
+  const el = document.getElementById('cls-read'); if (!el || !p) return;
+  const i = (p.y*SCENE_W + p.x)*4, R = window.getSentinelRefl(), onde = `Coluna ${p.x + 1}, linha ${p.y + 1}`;
+  if (!R) { el.textContent = onde; return; }
+  const f = v => (v/100).toFixed(1).replace('.', ',') + '%', nd = (R[i] - R[i+1]) / ((R[i] + R[i+1]) || 1);
+  el.textContent = `${onde} · NIR ${f(R[i])} · vermelho ${f(R[i+1])} · verde ${f(R[i+2])} · azul ${f(R[i+3])} · NDVI ${nd.toFixed(2).replace('.', ',').replace('-', '−')}`;
+}
+
+function setClassifyTool(t){
+  if (t === 'poligono' && classifyMode === 'val') { snack('Na validação, marque pixels isolados: um polígono repete vizinhos quase iguais.'); return; }
+  if (t !== 'poligono') CV.poly = [];
+  CV.tool = t;
+  ['ponto','poligono','mover'].forEach(k => document.getElementById('tool-'+k).setAttribute('aria-pressed', k === t));
+  clsVista().classList.toggle('mover', t === 'mover');
+  document.getElementById('poly-bar').classList.toggle('hidden', t !== 'poligono');
+  document.getElementById('tool-hint').textContent = t === 'ponto' ? 'Toque num pixel para marcar uma amostra da classe ativa. Use dois dedos ou os botões para ampliar.'
+    : t === 'poligono' ? 'Toque nos cantos de uma área homogênea e feche o polígono. Todos os pixels de dentro viram amostras.'
+    : 'Arraste para deslocar a cena ampliada.';
+  polyAtualizar();
+}
+function polyAtualizar(){ document.getElementById('poly-ok').disabled = CV.poly.length < 3; drawOverlay(); }
+function polyCancelar(){ CV.poly = []; polyAtualizar(); }
+function polyFechar(){
+  const P = CV.poly; if (P.length < 3) return;
+  const xs = P.map(p => p.x), ys = P.map(p => p.y), usados = clsUsados(), novos = [];
+  let fora = 0;
+  for (let y = Math.min(...ys); y <= Math.max(...ys); y++) for (let x = Math.min(...xs); x <= Math.max(...xs); x++) {
+    let d = P.some(p => p.x === x && p.y === y);
+    if (!d) for (let i = 0, j = P.length - 1; i < P.length; j = i++)
+      if ((P[i].y > y) !== (P[j].y > y) && x < (P[j].x - P[i].x) * (y - P[i].y) / (P[j].y - P[i].y) + P[i].x) d = !d;
+    if (d) { if (usados.has(y*SCENE_W + x)) fora++; else novos.push({ x, y }); }
+  }
+  if (novos.length > 2000) { snack(`A área tem ${novos.length} pixels. Desenhe polígonos menores, de até 2 000.`); return; }
+  if (!novos.length) { snack('Os pixels desta área já são amostras.'); return; }
+  samples[activeClass].push(...novos);
+  overlayMarks.push({ cls:activeClass, val:false, poly:P, px:novos });
+  CV.poly = [];
+  updateSampleCounts(); polyAtualizar(); clsAvisarMudanca();
+  snack(`${novos.length} pixels de ${CLASS_LABELS[activeClass]}${fora ? ` (${fora} já eram amostras)` : ''}.`);
+}
+function clsUsados(){ const u = new Set(); samples.concat(valSamples).forEach(a => a.forEach(p => u.add(p.y*SCENE_W + p.x))); return u; }
+function clsAvisarMudanca(){ if (classMap) document.getElementById('classify-msg').textContent = 'As amostras de treinamento mudaram: classifique de novo para atualizar o mapa.'; }
+
+function clsMarcar(p){
+  if (!p || !pixelBands) return;
+  if (CV.tool === 'poligono') {
+    const u = CV.poly[CV.poly.length - 1];
+    if (!u || u.x !== p.x || u.y !== p.y) CV.poly.push(p);
+    polyAtualizar(); return;
+  }
+  if (classifyMode === 'val' && valSorteio) { snack('Responda ao ponto sorteado nos botões abaixo da cena.'); return; }
+  if (clsUsados().has(p.y*SCENE_W + p.x)) { snack('Este pixel já é uma amostra. Escolha outro.'); return; }
+  addSample(p, activeClass, false);
+}
+function addSample(p, cls, sorteado){
+  const val = classifyMode === 'val';
+  (val ? valSamples : samples)[cls].push({ x:p.x, y:p.y, s:sorteado });
+  overlayMarks.push({ x:p.x, y:p.y, cls, val, s:sorteado });
+  updateSampleCounts(); drawOverlay();
+  if (val) { if (classMap) assessAccuracy(); } else clsAvisarMudanca();
+}
+
+// ── Validação com pontos sorteados em toda a cena ──
+let valSorteio = null, valSemResposta = 0;
+function valRender(){
+  const el = document.getElementById('val-draw'); if (!el) return;
+  el.classList.toggle('hidden', classifyMode !== 'val');
+  if (!valSorteio) {
+    el.innerHTML = `<p><strong>Validação por sorteio.</strong> O app escolhe 30 pixels ao acaso e você diz o que vê em cada um. Assim, os pixels fáceis não são favorecidos. Classes pequenas podem receber poucos pontos.</p>
+      <button type="button" class="btn-filled btn-full" onclick="valSortear()">Sortear 30 pontos</button>`;
+    return;
+  }
+  const { pts, i } = valSorteio;
+  el.innerHTML = `<p><strong>Ponto ${i + 1} de ${pts.length}.</strong> O que há no pixel marcado? Decida pela imagem, sem olhar o mapa.</p>
+    <div class="chip-row">${CLASS_LABELS.map((n, c) => `<button type="button" class="chip-choice" onclick="valResponder(${c})">${n}</button>`).join('')}</div>
+    <div class="cls-bar"><button type="button" class="btn-outlined" onclick="valResponder(-1)">Não sei</button><button type="button" class="btn-text" onclick="valEncerrar()">Encerrar</button></div>`;
+}
+function valSortear(){
+  if (!classMap) { snack('Classifique primeiro; depois sorteie os pontos.'); return; }
+  const u = clsUsados(), pts = [];
+  while (pts.length < 30 && u.size < SCENE_W*SCENE_H) {
+    const k = Math.floor(Math.random()*SCENE_W*SCENE_H); if (u.has(k)) continue;
+    u.add(k); pts.push({ x:k % SCENE_W, y:Math.floor(k / SCENE_W) });
+  }
+  valSorteio = { pts, i:0 }; setClassifyTool('ponto'); valMostrar();
+}
+function valMostrar(){ const p = valSorteio.pts[valSorteio.i]; CV.cur = p; clsCentrar(p.x, p.y, 6); clsLer(p); valRender(); }
+function valResponder(c){
+  if (!valSorteio) return;
+  const p = valSorteio.pts[valSorteio.i];
+  if (c < 0) valSemResposta++; else addSample(p, c, true);
+  if (++valSorteio.i < valSorteio.pts.length) valMostrar(); else valEncerrar();
+}
+function valEncerrar(){
+  valSorteio = null; CV.cur = null; CV.z = 1; clsAplicar(); valRender();
+  if (classMap) { assessAccuracy(); document.getElementById('accuracyBox').scrollIntoView({ behavior:'smooth', block:'center' }); }
+}
+Object.assign(window, { classifyZoom, setClassifyTool, polyFechar, polyCancelar, valSortear, valResponder, valEncerrar });
+
 function initClassifyCanvas(){
   ensureBands();
   renderComposite(SCENE_FC_B64);
-  const canvas = document.getElementById('classifyCanvas');
-  if(!canvas) return;
-
-  function getSampleXY(e){
-    const rect = canvas.getBoundingClientRect();
-    const scaleX = SCENE_W / rect.width;
-    const scaleY = SCENE_H / rect.height;
-    const t = (e.changedTouches && e.changedTouches[0]) || e;
-    const clientX = t.clientX, clientY = t.clientY;
-    return {
-      x: Math.round((clientX - rect.left) * scaleX),
-      y: Math.round((clientY - rect.top)  * scaleY)
-    };
-  }
-
-  function addSample(e){
-    e.preventDefault();
-    if(!pixelBands) return;
-    const {x,y} = getSampleXY(e);
-    if(x<0||x>=SCENE_W||y<0||y>=SCENE_H) return;
-    const bi=(y*SCENE_W+x)*4;
-    // Store 4 real spectral bands [NIR, RED, GRN, BLU]
-    if (classifyMode === 'val' && samples.some(arr => arr.some(p => p.x === x && p.y === y))) {
-      snack('Este pixel já é amostra de treinamento. Para validar, escolha outro pixel.'); return;
+  const v = clsVista(); if (!v || v.dataset.ok) return; v.dataset.ok = '1';
+  const pos = e => { const b = v.getBoundingClientRect(); return { x:e.clientX - b.left, y:e.clientY - b.top }; };
+  const medir = () => { const [a, b] = [...CV.dedos.values()]; return { d:Math.hypot(a.x - b.x, a.y - b.y) || 1, x:(a.x + b.x)/2, y:(a.y + b.y)/2 }; };
+  v.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    try { v.setPointerCapture(e.pointerId); } catch(err) {}
+    CV.dedos.set(e.pointerId, pos(e));
+    if (CV.dedos.size === 2) { CV.pinca = Object.assign(medir(), { z:CV.z }); CV.arrasto = null; return; }
+    if (CV.dedos.size > 2) return;
+    CV.arrasto = Object.assign(pos(e), { tx:CV.tx, ty:CV.ty });
+    if (CV.tool !== 'mover' && !valSorteio) { CV.cur = clsPixel(e); clsLer(CV.cur); drawOverlay(); }
+  });
+  v.addEventListener('pointermove', e => {
+    if (!CV.dedos.has(e.pointerId)) return;
+    CV.dedos.set(e.pointerId, pos(e));
+    if (CV.pinca && CV.dedos.size === 2) {
+      const m = medir(), p = CV.pinca;
+      CV.tx += m.x - p.x; CV.ty += m.y - p.y; p.x = m.x; p.y = m.y;
+      clsZoomEm(p.z * m.d / p.d, m.x, m.y); return;
     }
-    const target = classifyMode === 'val' ? valSamples : samples;
-    target[activeClass].push({
-      x, y
-    });
-    overlayMarks.push({x,y,cls:activeClass,val:classifyMode==='val'});
-    updateSampleCounts();
-    drawOverlay();
-    if (classifyMode === 'val' && classMap) assessAccuracy();
-  }
-
-  canvas.addEventListener('click', addSample);
-  canvas.addEventListener('touchend', addSample, {passive:false});
+    if (!CV.arrasto) return;
+    if (CV.tool === 'mover' || valSorteio) { const p = pos(e); CV.tx = CV.arrasto.tx + p.x - CV.arrasto.x; CV.ty = CV.arrasto.ty + p.y - CV.arrasto.y; clsAplicar(); }
+    else { CV.cur = clsPixel(e); clsLer(CV.cur); drawOverlay(); }
+  });
+  const soltar = (e, marca) => {
+    if (!CV.dedos.delete(e.pointerId)) return;
+    if (CV.pinca) { if (!CV.dedos.size) CV.pinca = null; return; }
+    if (!CV.arrasto) return;
+    CV.arrasto = null;
+    if (marca && CV.tool !== 'mover' && !valSorteio) clsMarcar(clsPixel(e));
+  };
+  v.addEventListener('pointerup', e => soltar(e, true));
+  v.addEventListener('pointercancel', e => soltar(e, false));
+  v.addEventListener('wheel', e => { if (!e.ctrlKey && CV.z === 1 && e.deltaY > 0) return; e.preventDefault(); const p = pos(e); clsZoomEm(CV.z * Math.exp(-e.deltaY * .002), p.x, p.y); }, { passive:false });
+  v.addEventListener('keydown', e => {
+    const D = { ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1] }[e.key];
+    if (D) {
+      e.preventDefault(); if (valSorteio) return;
+      const n = e.shiftKey ? 10 : 1, c = CV.cur || { x:SCENE_W/2, y:Math.floor(SCENE_H/2) };
+      CV.cur = { x:Math.min(SCENE_W - 1, Math.max(0, c.x + D[0]*n)), y:Math.min(SCENE_H - 1, Math.max(0, c.y + D[1]*n)) };
+      if (CV.z > 1) clsCentrar(CV.cur.x, CV.cur.y, CV.z); else drawOverlay();
+      clsLer(CV.cur);
+    }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (CV.tool !== 'mover') clsMarcar(CV.cur); }
+    else if (e.key === '+' || e.key === '=') { e.preventDefault(); CV.cur ? clsCentrar(CV.cur.x, CV.cur.y, Math.min(16, CV.z*1.6)) : classifyZoom(1.6); }
+    else if (e.key === '-') { e.preventDefault(); classifyZoom(1/1.6); }
+    else if (e.key === 'Escape' && CV.poly.length) { e.stopPropagation(); polyCancelar(); }
+  });
+  new ResizeObserver(() => { if (v.clientWidth) valSorteio ? valMostrar() : clsAplicar(); }).observe(v);
 }
 
 function drawOverlay(){
-  const ov = document.getElementById('classifyOverlay');
-  if(!ov) return;
-  const ctx = ov.getContext('2d');
-  ctx.clearRect(0,0,SCENE_W,SCENE_H);
-  overlayMarks.forEach(({x,y,cls,val})=>{
+  const ov = document.getElementById('classifyOverlay'), v = clsVista();
+  if (!ov || !v || !v.clientWidth) return;
+  const dpr = Math.min(3, window.devicePixelRatio || 1), W = v.clientWidth, H = v.clientHeight;
+  if (ov.width !== Math.round(W*dpr) || ov.height !== Math.round(H*dpr)) { ov.width = Math.round(W*dpr); ov.height = Math.round(H*dpr); }
+  const ctx = ov.getContext('2d'), k = W / SCENE_W * CV.z, X = x => CV.tx + x*k, Y = y => CV.ty + y*k;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  const contorno = () => { ctx.strokeStyle = '#000'; ctx.lineWidth = 3; ctx.stroke(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.stroke(); };
+  const linha = P => { ctx.beginPath(); P.forEach((p, i) => i ? ctx.lineTo(X(p.x + .5), Y(p.y + .5)) : ctx.moveTo(X(p.x + .5), Y(p.y + .5))); };
+  overlayMarks.forEach(m => {
+    if (m.poly) { linha(m.poly); ctx.closePath(); ctx.fillStyle = CLASS_COLORS[m.cls] + '66'; ctx.fill(); contorno(); return; }
+    const x = X(m.x + .5), y = Y(m.y + .5);
+    if (x < -8 || y < -8 || x > W + 8 || y > H + 8) return;
     ctx.beginPath();
-    if (val) ctx.rect(x-4,y-4,8,8); else ctx.arc(x,y,5,0,Math.PI*2);
-    ctx.fillStyle = CLASS_COLORS[cls];
-    ctx.fill();
-    ctx.strokeStyle = '#000';
-    ctx.lineWidth = 3;
-    ctx.stroke();
-    ctx.strokeStyle = '#fff';
-    ctx.lineWidth = 1.2;
-    ctx.stroke();
+    if (m.val) ctx.rect(x - 4, y - 4, 8, 8); else ctx.arc(x, y, 5, 0, Math.PI*2);
+    ctx.fillStyle = CLASS_COLORS[m.cls]; ctx.fill(); contorno();
   });
+  if (CV.poly.length) {
+    linha(CV.poly); contorno();
+    CV.poly.forEach(p => { ctx.beginPath(); ctx.arc(X(p.x + .5), Y(p.y + .5), 4, 0, Math.PI*2); ctx.fillStyle = CLASS_COLORS[activeClass]; ctx.fill(); contorno(); });
+  }
+  if (CV.cur) {
+    const l = Math.max(k, 6), x = X(CV.cur.x + .5), y = Y(CV.cur.y + .5);
+    ctx.beginPath(); ctx.rect(x - l/2, y - l/2, l, l);
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(([a, b]) => { ctx.moveTo(x + a*(l/2 + 3), y + b*(l/2 + 3)); ctx.lineTo(x + a*(l/2 + 12), y + b*(l/2 + 12)); });
+    contorno();
+  }
 }
 
 function undoSample(){
+  if (CV.poly.length) { CV.poly.pop(); polyAtualizar(); return; }
   const last = overlayMarks.pop();
   if (!last) { snack('Não há amostra para desfazer.'); return; }
   const arr = (last.val ? valSamples : samples)[last.cls];
-  for (let i = arr.length - 1; i >= 0; i--) if (arr[i].x === last.x && arr[i].y === last.y) { arr.splice(i, 1); break; }
+  const tirar = new Set((last.poly ? last.px : [last]).map(p => p.y*SCENE_W + p.x));
+  for (let i = arr.length - 1; i >= 0; i--) if (tirar.has(arr[i].y*SCENE_W + arr[i].x)) arr.splice(i, 1);
   updateSampleCounts(); drawOverlay();
-  if (last.val && classMap) assessAccuracy();
-  else if (!last.val && classMap) { const m = document.getElementById('classify-msg'); if (m) m.textContent = 'Amostra de treinamento removida: classifique de novo para atualizar o mapa.'; }
+  if (last.val && classMap) assessAccuracy(); else if (!last.val) clsAvisarMudanca();
 }
 
 function updateSampleCounts(){
@@ -6347,7 +6663,8 @@ function resetClassify(){
   samples=[[],[],[],[],[]];
   valSamples=[[],[],[],[],[]];
   classMap=null; lastMeans=null;
-  overlayMarks=[];
+  overlayMarks=[]; CV.poly=[]; CV.cur=null; valSorteio=null; valSemResposta=0;
+  valRender(); polyAtualizar();
   updateSampleCounts();
   drawOverlay();
   // Redraw scene
@@ -6365,7 +6682,7 @@ document.querySelectorAll('.class-btn').forEach(btn=>{
     activeClass=parseInt(btn.dataset.class);
     document.querySelectorAll('.class-btn').forEach(b=>{
       const c=parseInt(b.dataset.class);
-      b.style.opacity=c===activeClass?'1':'0.55';
+      b.setAttribute('aria-pressed', c===activeClass);
       b.style.boxShadow=c===activeClass?`0 0 0 3px ${CLASS_COLORS[c]}55`:'none';
     });
     const lbl=document.getElementById('active-class-label');
@@ -6382,7 +6699,10 @@ function setClassifyMode(mode){
   v.className = mode==='val'   ? 'btn-filled' : 'btn-outlined';
   document.getElementById('mode-hint').textContent = mode==='train'
     ? 'Amostras de treinamento (círculos) ensinam o algoritmo. Use pelo menos 5 pixels por classe, espalhados pela cena.'
-    : 'Amostras de validação (quadrados) são a "verdade de campo". Marque pixels diferentes dos de treinamento, pelo menos 5 por classe.';
+    : 'Amostras de validação (quadrados) são a "verdade de campo". Prefira o sorteio abaixo da cena; se marcar à mão, use pelo menos 5 por classe.';
+  if (mode==='val' && CV.tool==='poligono') setClassifyTool('ponto');
+  if (mode!=='val' && valSorteio) { valSorteio = null; CV.cur = null; }
+  valRender(); drawOverlay();
   if (mode==='val' && !classMap) snack('Classifique primeiro; depois marque os pixels de validação.');
 }
 
@@ -6439,7 +6759,7 @@ function assessAccuracy(){
   if (!classMap) return;
   const nVal = valSamples.reduce((a,s)=>a+s.length,0);
   if (nVal === 0) {
-    box.innerHTML = 'Passe ao modo <strong>Validação</strong> e marque pixels de referência (quadrados) para calcular a matriz de confusão.';
+    box.innerHTML = 'Passe ao modo <strong>Validação</strong> e sorteie pontos na cena, ou marque pixels de referência (quadrados), para calcular a matriz de confusão.';
     return;
   }
   const cls = [0,1,2,3,4].filter(c => valSamples[c].length || samples[c].length);
@@ -6474,7 +6794,10 @@ function assessAccuracy(){
   const Dq = cls.reduce((s, c) => s + Math.abs(rowT(c) - colT(c)), 0) / (2 * N);
   const Dt = 1 - po, Da = Math.max(0, Dt - Dq);
   const pctf = v => (Math.round(v * 1000) / 10).toString().replace('.', ',') + '%';
+  const todos = valSamples.flat(), sort = todos.filter(p => p.s).length, mao = todos.length - sort;
+  const origem = [sort ? `${sort} sorteado${sort > 1 ? 's' : ''}` : '', mao ? `${mao} escolhido${mao > 1 ? 's' : ''} à mão` : '', valSemResposta ? `${valSemResposta} sorteado${valSemResposta > 1 ? 's' : ''} sem resposta` : ''].filter(Boolean).join(', ');
   box.innerHTML = t +
+    `<p style="margin-top:8px;"><strong>Pontos de validação:</strong> ${origem}.${mao ? ' Pontos escolhidos à mão costumam cair em áreas fáceis e inflar a exatidão.' : ''}${valSemResposta ? ' Os pontos sem resposta tendem a ser os mais difíceis: a exatidão real pode ser menor.' : ''}</p>` +
     `<p style="margin-top:8px;"><strong>Exatidão global:</strong> ${oa.toString().replace('.',',')}% (${diag} de ${N} pixels) · <strong>Kappa:</strong> ${k.toFixed(2).replace('.',',')} (concordância ${kTxt}, Landis & Koch)</p>` +
     `<p><strong>Discordância total:</strong> ${pctf(Dt)} = <strong>quantidade</strong> ${pctf(Dq)} + <strong>alocação</strong> ${pctf(Da)}. A de quantidade indica proporções erradas das classes no mapa; a de alocação, classes nos lugares errados.</p>` +
     (worst ? `<p>🔎 Maior confusão: ${worst.n} pixel(s) de <strong>${CLASS_LABELS[worst.r]}</strong> classificados como <strong>${CLASS_LABELS[worst.c]}</strong>. Compare as curvas dessas classes no gráfico acima.</p>` : '<p>✅ Nenhuma confusão entre as amostras de validação.</p>') +
@@ -6588,7 +6911,7 @@ function closeAboutSheet(fromPop){
   if (aboutReturnFocus && aboutReturnFocus.focus) aboutReturnFocus.focus();
 }
 function copyCitation(){
-  const t = 'SANTOS, Jacinto Pereira. SensorLab – UFT: laboratório digital de sensoriamento remoto e SIG. Versão 1.4.2. Gurupi: Universidade Federal do Tocantins, 2026. Aplicativo educacional.';
+  const t = 'SANTOS, Jacinto Pereira. SensorLab – UFT: laboratório digital de sensoriamento remoto e SIG. Versão 1.5.0. Gurupi: Universidade Federal do Tocantins, 2026. Aplicativo educacional.';
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => snack('Referência copiada.')).catch(() => prompt('Copie a referência:', t));
 }
 document.querySelectorAll('[data-close-about]').forEach(el => el.addEventListener('click', () => closeAboutSheet()));
@@ -7519,7 +7842,7 @@ function ptOnShow(){ ptInitUI(); ptRenderGPS(); ptRenderLista(); }
 // QR Code Generator for JavaScript 1.4.4 · Copyright (c) 2009 Kazuhiko Arase · MIT License · https://github.com/kazuhikoarase/qrcode-generator
 var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
 
-const TURMA_PREFIXO = 'SLDADOS1:';
+const TURMA_PREFIXO = 'SLDADOS2:';   // termina em ponto; a versão 1 (SLDADOS1) continua sendo lida
 function b64uEnc(txt){ const b = new TextEncoder().encode(txt); let s = ''; b.forEach(x => s += String.fromCharCode(x)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
 function b64uDec(c){ c = c.replace(/-/g, '+').replace(/_/g, '/'); while (c.length % 4) c += '='; const s = atob(c), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return new TextDecoder().decode(b); }
 
@@ -7607,13 +7930,15 @@ function turmaHomeRender(){
 // ---- Relatório: bloco da atividade e linha de dados ----
 function turmaDados(){
   const D = lrnDados(), a = PROG.turma;
-  return { v:'1.4', n:(PROG.name || '').slice(0, 80), d:new Date().toISOString(), p:trailPercent(),
+  return { v:'1.5', n:(PROG.name || '').slice(0, 80), d:new Date().toISOString(), p:trailPercent(),
     a: a ? a.c : '', t: a ? a.t : '', am: a ? a.mask : 0,
     m: MODULES.map(m => moduleDone(m) ? 4 : Math.min(3, poeState(m).stage)).join(''),
     qb:PROG.quiz.best, ql:PROG.quiz.last, qa:PROG.quiz.attempts,
     oa:PROG.classify.oa, k:PROG.classify.kappa,
     pc:D.prev.filter(p => p.ok).length, pn:D.prev.length, mc:D.calib[2].ok, mn:D.calib[2].n,
-    d1:D.primeira.length, dn:D.desafios.length, pt:(typeof ptPontos !== 'undefined' ? ptPontos.length : 0) };
+    d1:D.primeira.length, dn:D.desafios.length, pt:(typeof ptPontos !== 'undefined' ? ptPontos.length : 0),
+    // Por módulo: [previsão, certeza, tentativas no desafio, autoavaliação, medida, explicação]
+    x: MODULES.map(m => { const s = poeState(m); return [s.pred, s.conf, PROG.tries[m.id] || 0, s.self, s.med == null ? null : s.med, (s.obs || '').trim().replace(/\s+/g, ' ').slice(0, 600)]; }) };
 }
 (function(){
   const base = buildReport;
@@ -7627,7 +7952,7 @@ function turmaDados(){
       S.mods.forEach(m => L.push(`  [${moduleDone(m) ? 'x' : ' '}] ${m.titulo}`));
       L.push(`  ${S.feitos.length} de ${S.mods.length} módulos concluídos`);
     }
-    L.push('', 'Linha de dados para o professor (não altere):', TURMA_PREFIXO + b64uEnc(JSON.stringify(turmaDados())));
+    L.push('', 'Linha de dados para o professor (não altere):', TURMA_PREFIXO + b64uEnc(JSON.stringify(turmaDados())) + '.');
     return L.join('\n');
   };
 })();
@@ -7678,31 +8003,91 @@ function turmaBaixarQR(){
 }
 
 // ---- Professor: consolidar relatórios ----
+let turmaDanificados = 0;
 function turmaLer(texto){
-  const out = [], re = /SLDADOS1:([A-Za-z0-9_-]+)/g; let m;
-  while ((m = re.exec(texto))) { try { const o = JSON.parse(b64uDec(m[1])); if (o && typeof o.m === 'string') out.push(o); } catch(e) {} }
+  const out = []; turmaDanificados = 0;
+  // O e-mail pode quebrar a linha longa ou citá-la com ">": esses caracteres são ignorados
+  const re = /SLDADOS(?:1:([A-Za-z0-9_-]+)|2:([A-Za-z0-9_\-\s>]*)(\.?))/g; let m;
+  while ((m = re.exec(texto))) {
+    try {
+      if (m[2] != null && !m[3]) { re.lastIndex = m.index + 9; throw 0; }   // cortada: não engole o relatório seguinte
+      const o = turmaConferir(JSON.parse(b64uDec(m[1] || m[2].replace(/[\s>]/g, ''))));
+      if (!o) throw 0;
+      out.push(o);
+    } catch(e) { turmaDanificados++; }
+  }
   return out;
+}
+// Aceita só os tipos esperados: o conteúdo vem de fora e aparece na tela
+function turmaConferir(o){
+  if (!o || typeof o.m !== 'string' || o.m.length !== MODULES.length || !/^[0-4]+$/.test(o.m) || isNaN(Date.parse(o.d))) return null;
+  const num = x => typeof x === 'number' && isFinite(x) ? x : null, txt = (x, n) => typeof x === 'string' ? x.slice(0, n) : '';
+  const r = { n:txt(o.n, 80).trim(), d:new Date(o.d).toISOString(), a:txt(o.a, 8), t:txt(o.t, 60), m:o.m, am:Number.isInteger(o.am) && o.am > 0 ? o.am : 0, oa:num(o.oa), k:num(o.k) };
+  ['p','qb','ql','qa','pc','pn','mc','mn','d1','dn','pt'].forEach(k => r[k] = num(o[k]) || 0);
+  r.x = MODULES.map((m, i) => {
+    const v = Array.isArray(o.x) && Array.isArray(o.x[i]) ? o.x[i] : [], op = (x, n) => Number.isInteger(x) && x >= 0 && x < n ? x : null;
+    return { pred:op(v[0], m.poe.ops.length), conf:op(v[1], CONF.length), tries:num(v[2]) || 0, self:op(v[3], SELF.length), med:v[4] === 'x' ? 'x' : num(v[4]), obs:txt(v[5], 600) };
+  });
+  return r;
 }
 let turmaLinhas = [];
 function turmaConsolidar(){
   const regs = turmaLer(document.getElementById('turma-colar').value);
   const box = document.getElementById('turma-tabela');
-  if (!regs.length) { box.innerHTML = '<p class="lrn-note">Nenhuma linha de dados encontrada. Cada relatório termina com uma linha que começa com SLDADOS1.</p>'; turmaLinhas = []; return; }
+  if (!regs.length) { box.innerHTML = `<p class="lrn-note">${turmaDanificados ? 'Os relatórios colados estão incompletos ou foram alterados. Peça que o estudante use Copiar relatório ou envie o arquivo .txt.' : 'Nenhuma linha de dados encontrada. Cada relatório termina com uma linha que começa com SLDADOS.'}</p>`; turmaLinhas = []; return; }
   // Um registro por estudante e atividade: fica o mais recente
   const porChave = {};
   regs.forEach(r => { const k = (r.n || '(sem nome)').trim().toLowerCase() + '|' + (r.a || ''); if (!porChave[k] || porChave[k].d < r.d) porChave[k] = r; });
   turmaLinhas = Object.values(porChave).sort((a, b) => (a.n || '').localeCompare(b.n || '', 'pt-BR'));
   const ativ = r => { if (!r.am) return '—'; const idx = MODULES.map((m, i) => i).filter(i => r.am & (1 << i)); return `${idx.filter(i => r.m[i] === '4').length}/${idx.length}`; };
-  box.innerHTML = `<p class="lrn-note">${regs.length} relatório${regs.length === 1 ? '' : 's'} lido${regs.length === 1 ? '' : 's'} · ${turmaLinhas.length} estudante${turmaLinhas.length === 1 ? '' : 's'}${regs.length > turmaLinhas.length ? ' (repetidos: ficou o mais recente)' : ''}.</p>
+  box.innerHTML = `<p class="lrn-note">${regs.length} relatório${regs.length === 1 ? '' : 's'} lido${regs.length === 1 ? '' : 's'} · ${turmaLinhas.length} estudante${turmaLinhas.length === 1 ? '' : 's'}${regs.length > turmaLinhas.length ? ' (repetidos: ficou o mais recente)' : ''}.${turmaDanificados ? ` <strong>${turmaDanificados} com a linha de dados incompleta: peça o reenvio.</strong>` : ''}</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Tabela"><table class="lrn-table">
       <thead><tr><th scope="col">Estudante</th><th scope="col">Atividade</th><th scope="col">Módulos da atividade</th><th scope="col">Trilha</th><th scope="col">Quiz (melhor)</th><th scope="col">Previsões confirmadas</th><th scope="col">Enviado em</th></tr></thead>
       <tbody>${turmaLinhas.map(r => `<tr><th scope="row">${slEsc(r.n || '(sem nome)')}</th><td>${slEsc(r.a || '—')}</td><td>${ativ(r)}</td><td>${r.p}%</td><td>${r.qb}%</td><td>${r.pc}/${r.pn}</td><td>${new Date(r.d).toLocaleString('pt-BR', { dateStyle:'short', timeStyle:'short' })}</td></tr>`).join('')}</tbody>
     </table></div>
-    <button type="button" class="btn-filled" onclick="turmaBaixarCSV()">Baixar planilha (.csv)</button>`;
+    <button type="button" class="btn-filled" onclick="turmaBaixarCSV()">Baixar planilha (.csv)</button>
+    <button type="button" class="btn-outlined" onclick="turmaBaixarRespostas()">Baixar respostas (.csv)</button>
+    ${turmaPanorama()}`;
+}
+// Panorama: o que a turma errou na previsão, com que certeza, e o que escreveu
+const turmaPede = (r, i) => !r.am || !!(r.am & (1 << i));
+function turmaPanorama(){
+  const L = MODULES.map((m, i) => {
+    const R = turmaLinhas.filter(r => turmaPede(r, i) && r.x[i].pred != null); if (!R.length) return null;
+    const esp = m.poe.esperado, err = esp == null ? [] : R.filter(r => r.x[i].pred !== esp), c = {};
+    err.forEach(r => c[r.x[i].pred] = (c[r.x[i].pred] || 0) + 1);
+    const top = Object.keys(c).sort((a, b) => c[b] - c[a])[0];
+    const T = R.map(r => r.x[i].tries).filter(t => t > 0);
+    return { m, n:R.length, esp, err:err.length, forte:err.filter(r => r.x[i].conf === 2).length, top, topN:c[top], tent:T.length ? T.reduce((a, b) => a + b, 0) / T.length : null, obs:R.filter(r => r.x[i].obs) };
+  }).filter(Boolean);
+  if (!L.length) return '<p class="lrn-note" style="margin-top:14px;">Estes relatórios são da versão anterior do app e não trazem as respostas de cada módulo.</p>';
+  const E = L.filter(x => x.esp != null).sort((a, b) => b.forte - a.forte || b.err / b.n - a.err / a.n);
+  return `<h3 class="lrn-h" style="margin-top:18px;">O que retomar com a turma</h3>
+    <p class="lrn-note">Primeiro, os módulos com mais erros feitos com muita certeza: eles indicam ideias prévias fortes.</p>
+    ${E.length ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Previsões da turma"><table class="lrn-table">
+      <thead><tr><th scope="col">Módulo</th><th scope="col">Previsões erradas</th><th scope="col">Com muita certeza</th><th scope="col">Erro mais comum</th><th scope="col">Tentativas no desafio (média)</th></tr></thead>
+      <tbody>${E.map(x => `<tr><th scope="row">${x.m.titulo}</th><td>${x.err} de ${x.n}</td><td>${x.forte}</td><td>${x.top != null ? `${x.m.poe.ops[x.top]} (${x.topN})` : '—'}</td><td>${x.tent != null ? x.tent.toFixed(1).replace('.', ',') : '—'}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    <h3 class="lrn-h" style="margin-top:18px;">Explicações dos estudantes</h3>
+    ${L.filter(x => x.obs.length).map(x => `<details class="turma-obs"><summary>${x.m.titulo} (${x.obs.length})</summary><ul>${x.obs.map(r => { const v = r.x[MODULES.indexOf(x.m)];
+      return `<li><strong>${slEsc(r.n || '(sem nome)')}</strong>${v.med != null && MEDIDAS[x.m.id] ? ` · ${medidaTxt(x.m, v.med)}` : ''}<br>${slEsc(v.obs)}</li>`; }).join('')}</ul></details>`).join('') || '<p class="lrn-note">Nenhuma explicação registrada.</p>'}`;
+}
+// Texto digitado por estudantes: um apóstrofo impede que a planilha o execute como fórmula
+const csvCel = v => { v = v == null ? '' : String(v); if (/^[=+\-@\t\r]/.test(v) && !/^-?[\d.,]+$/.test(v)) v = "'" + v; return /[";\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+function csvBaixar(linhas, nome){ ptBaixar(new Blob(['\uFEFF' + linhas.join('\r\n') + '\r\n'], { type:'text/csv;charset=utf-8' }), nome); }
+function turmaBaixarRespostas(){
+  const L = [['estudante', 'atividade', 'modulo', 'situacao', 'previsao', 'previsao_confirmada', 'certeza', 'autoavaliacao', 'medida', 'medida_unidade', 'explicacao', 'tentativas_desafio'].join(';')];
+  const est = ['não iniciado', 'Explorar', 'Explicar', 'Aplicar', 'concluído'];
+  turmaLinhas.forEach(r => MODULES.forEach((m, i) => {
+    const v = r.x[i]; if (!turmaPede(r, i) || (v.pred == null && r.m[i] === '0')) return;
+    L.push([r.n, r.a, m.titulo, est[+r.m[i]] || '', v.pred != null ? m.poe.ops[v.pred] : '', v.pred != null && m.poe.esperado != null ? (v.pred === m.poe.esperado ? 'sim' : 'não') : '',
+      v.conf != null ? CONF[v.conf] : '', v.self != null ? SELF[v.self] : '', v.med === 'x' ? 'não mediu' : v.med == null ? '' : String(v.med).replace('.', ','), v.med != null && v.med !== 'x' && MEDIDAS[m.id] ? MEDIDAS[m.id].un : '', v.obs, v.tries || ''].map(csvCel).join(';'));
+  }));
+  if (L.length < 2) { snack('Estes relatórios não trazem respostas por módulo.'); return; }
+  csvBaixar(L, `sensorlab_respostas_${slHoje()}.csv`);
 }
 function turmaBaixarCSV(){
   if (!turmaLinhas.length) return;
-  const q = v => { v = v == null ? '' : String(v); return /[";\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  const q = csvCel;
   const num = v => v == null || v === '' ? '' : String(v).replace('.', ',');
   const cab = ['estudante', 'atividade', 'titulo_atividade', 'enviado_em', 'trilha_%', 'modulos_atividade_concluidos', 'modulos_atividade_total']
     .concat(MODULES.map(m => 'mod_' + m.id), ['quiz_melhor_%', 'quiz_ultimo_%', 'quiz_tentativas', 'classif_exatidao_%', 'classif_kappa',
@@ -7713,7 +8098,7 @@ function turmaBaixarCSV(){
     return [q(r.n), q(r.a), q(r.t), q(new Date(r.d).toLocaleString('pt-BR')), r.p, idx.filter(i => r.m[i] === '4').length, idx.length]
       .concat(MODULES.map((m, i) => q(est[+r.m[i]] || '')), [r.qb, r.ql, r.qa, num(r.oa), num(r.k), r.pc, r.pn, r.mc, r.mn, r.d1, r.dn, r.pt]).join(';');
   });
-  ptBaixar(new Blob(['﻿' + [cab.join(';')].concat(linhas).join('\r\n') + '\r\n'], { type:'text/csv;charset=utf-8' }), `sensorlab_turma_${slHoje()}.csv`);
+  csvBaixar([cab.join(';')].concat(linhas), `sensorlab_turma_${slHoje()}.csv`);
 }
 
 // ---- Tela do estudante ----
@@ -7814,7 +8199,13 @@ function copiaValidar(o){
     const s = obj(e.poe)[m.id]; if (!s || typeof s !== 'object') return;
     const pred = idx(s.pred, m.poe.ops.length), conf = idx(s.conf, CONF.length), ok = pred != null && conf != null;
     P.poe[m.id] = { stage:ok || P.done[m.id] ? int(s.stage, 0, 3, 0) : 0, pred:ok ? pred : null, conf:ok ? conf : null, obs:txt(s.obs, 5000), self:idx(s.self, SELF.length),
-      revealed:s.revealed === true, wrong:Array.isArray(s.wrong) && m.q ? s.wrong.filter(x => idx(x, m.q.ops.length) != null) : [] };
+      revealed:s.revealed === true, med:s.med === 'x' ? 'x' : num(s.med, -1e6, 1e6, null) };
+    if (m.qs && idx(s.qi, m.qs.length) != null) {
+      const n = m.qs[s.qi].ops.length, D = P.poe[m.id];
+      D.qi = s.qi; D.erro = idx(s.erro, n);
+      D.vistas = Array.isArray(s.vistas) ? s.vistas.filter(x => idx(x, m.qs.length) != null).slice(0, m.qs.length) : [s.qi];
+      D.ord = Array.isArray(s.ord) && s.ord.length === n && new Set(s.ord).size === n && s.ord.every(x => idx(x, n) != null) ? s.ord : m.qs[s.qi].ops.map((_, i) => i);
+    }
     if (iso(s.quando)) P.poe[m.id].quando = iso(s.quando);
   });
   ['best', 'last'].forEach(k => P.quiz[k] = int(q[k], 0, 100, 0));

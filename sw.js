@@ -1,7 +1,7 @@
 // SensorLab · uso sem internet
 // Página: busca a versão da rede e, se ela falhar ou demorar, usa a cópia guardada.
 // Demais arquivos: usa a cópia guardada; se não houver, busca na rede e guarda.
-const CACHE = 'sensorlab-1.4.2';
+const CACHE = 'sensorlab-1.5.0';
 const ESSENCIAIS = ['./index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 const ESPERA = 4000; // ms até desistir da rede e abrir a cópia
 
