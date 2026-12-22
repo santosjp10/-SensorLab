@@ -2091,6 +2091,24 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
 
 .poe-nmed { display: flex; align-items: center; gap: 8px; min-height: 40px; font-size: var(--md-type-label-large); }
 .poe-nmed input { width: 20px; height: 20px; }
+/* ---- SIG ---- */
+.sg-canvas { image-rendering: auto; }
+.sg-lista { list-style: none; padding: 0; margin-top: 8px; }
+.sg-lista li { display: flex; align-items: center; gap: 8px; min-height: 48px; border-top: 1px solid var(--md-sys-color-outline-variant); }
+.sg-lista label { flex: 1; display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: var(--md-type-body-medium); }
+.sg-lista small { color: var(--md-sys-color-on-surface-variant); }
+.sg-lista input { width: 20px; height: 20px; flex-shrink: 0; }
+.sg-lista .icon-btn { font-size: 1.1rem; }
+.sg-lista .icon-btn:disabled { opacity: .3; }
+.sg-seg { margin-bottom: 10px; } .sg-seg button { flex: 1; }
+.sg-leg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0; font-size: var(--md-type-label-medium); }
+.sg-leg span { display: inline-flex; align-items: center; gap: 6px; }
+.sg-leg i { width: 14px; height: 14px; border-radius: 3px; outline: 1px solid var(--md-sys-color-outline); }
+.sg-ctl { display: block; margin: 10px 0; font-size: var(--md-type-label-large); font-weight: 600; }
+.sg-ctl span { display: flex; justify-content: space-between; }
+.sg-ctl input { width: 100%; }
+.sg-tab th button { font: inherit; color: var(--md-sys-color-primary); background: none; border: 0; min-height: 44px; text-align: left; cursor: pointer; text-decoration: underline; }
+.quiz-temas { margin-bottom: 14px; }
 /* ---- Classificação: zoom, polígono e sorteio ---- */
 .cls-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .cls-zoom { display: flex; align-items: center; gap: 2px; font-weight: 700; font-size: var(--md-type-label-large); }
@@ -2175,7 +2193,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
         <span aria-hidden="true">·</span>
         <button type="button" class="btn-text" onclick="openWelcome(true)">Rever a apresentação</button>
         <span aria-hidden="true">·</span>
-        <button type="button" class="btn-text" onclick="openAboutSheet()">Sobre o SensorLab · versão 1.5.0</button>
+        <button type="button" class="btn-text" onclick="openAboutSheet()">Sobre o SensorLab · versão 1.6.0</button>
       </p>
     </div>
 
@@ -2212,7 +2230,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
           <input id="copia-arq" type="file" accept=".json,application/json" class="hidden" aria-label="Arquivo da cópia de segurança">
         </div>
       </div>
-      <p class="trail-about"><button type="button" class="btn-text" onclick="openAboutSheet()">Sobre o SensorLab · versão 1.5.0</button></p>
+      <p class="trail-about"><button type="button" class="btn-text" onclick="openAboutSheet()">Sobre o SensorLab · versão 1.6.0</button></p>
     </div>
 
     <!-- ===== ABA ESPECTRO ===== -->
@@ -2288,6 +2306,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
     <div id="quiz" class="tab-content">
       <h2 class="section-title">❓ Quiz de sensoriamento remoto</h2>
       <div class="m3-card">
+        <div class="quiz-temas"><p class="poe-label" id="quiz-temas-l">Tópico</p><div class="chip-row" id="quizTemas" role="group" aria-labelledby="quiz-temas-l"></div></div>
         <div id="quizContainer">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
             <span style="font-size:var(--md-type-label-medium);color:var(--md-sys-color-on-surface-variant);">
@@ -2610,6 +2629,47 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
             <p style="margin-top:8px;font-size:0.75rem;">Na composição falsa cor, vegetação saudável aparece em vermelho vivo (alto NIR), água em azul escuro (baixo NIR e Red), solo exposto em tons alaranjados.</p>
           </div>
         </details>
+      </div>
+    </div>
+
+    <!-- ===== ABA CAMADAS (SIG 1) ===== -->
+    <div id="camadas" class="tab-content">
+      <h2 class="section-title">Vetor, raster e camadas</h2>
+      <div class="m3-card">
+        <div class="m3-card-title">Um projeto SIG em miniatura</div>
+        <p class="m3-card-subtitle">A imagem é um raster; talhões, estrada e pontos são vetores. Ligue, desligue e mude a ordem: a camada de cima cobre as de baixo.</p>
+        <canvas id="sgMapa" width="960" height="585" class="haze-canvas sg-canvas" role="img" aria-label="Cena Sentinel-2 com as camadas de talhões, estrada e pontos"></canvas>
+        <ul id="sgLista" class="sg-lista"></ul>
+      </div>
+      <div class="m3-card">
+        <div class="m3-card-title">Tabela de atributos</div>
+        <p class="m3-card-subtitle">Cada linha é uma feição. A área vem do polígono; o NDVI médio vem do raster: é uma estatística zonal. Escolha um talhão ou toque nele no mapa.</p>
+        <div id="sgAtrib"></div>
+      </div>
+      <div class="m3-card">
+        <div class="m3-card-title">De vetor para raster</div>
+        <p class="m3-card-subtitle">Ao rasterizar, a célula pertence ao talhão se o centro dela cair dentro do polígono. Mude o tamanho e compare as áreas.</p>
+        <div class="chip-row" id="sgCel" role="group" aria-label="Tamanho da célula"></div>
+        <canvas id="sgRast" width="600" height="420" class="haze-canvas sg-canvas" role="img" aria-label="Talhão escolhido, com o contorno vetorial sobre as células rasterizadas"></canvas>
+        <div id="sgRastOut" aria-live="polite"></div>
+      </div>
+      <p class="lrn-note">Talhões, estrada e pontos foram desenhados sobre a cena para fins didáticos. Não são limites cadastrais.</p>
+    </div>
+
+    <!-- ===== ABA ANÁLISE (SIG 2) ===== -->
+    <div id="analise" class="tab-content">
+      <h2 class="section-title">Buffer, sobreposição e álgebra de mapas</h2>
+      <div class="m3-card">
+        <div class="seg-mini sg-seg" role="group" aria-label="Operação">
+          <button type="button" id="anOp-buf" aria-pressed="true" onclick="anOperacao('buf')">Buffer e sobreposição</button>
+          <button type="button" id="anOp-alg" aria-pressed="false" onclick="anOperacao('alg')">Álgebra de mapas</button>
+        </div>
+        <p class="m3-card-subtitle" id="anTxt"></p>
+        <canvas id="anMapa" width="960" height="585" class="haze-canvas sg-canvas" role="img" aria-label="Resultado da análise espacial sobre a cena"></canvas>
+        <div id="anLeg" class="sg-leg"></div>
+        <div id="anCtl"></div>
+        <div id="anOut" aria-live="polite"></div>
+        <p class="lrn-note" id="anNota"></p>
       </div>
     </div>
 
@@ -3153,7 +3213,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
       <img src="icons/icon-192.png" alt="" width="56" height="56" class="about-logo" onerror="this.style.display='none'">
       <div>
         <h2 id="about-title">SensorLab – UFT</h2>
-        <p class="about-sub">Laboratório digital de Sensoriamento Remoto e SIG · versão 1.5.0 · dezembro de 2026</p>
+        <p class="about-sub">Laboratório digital de Sensoriamento Remoto e SIG · versão 1.6.0 · dezembro de 2026</p>
       </div>
       <button type="button" class="icon-btn about-close" data-close-about aria-label="Fechar">✕</button>
     </div>
@@ -3173,7 +3233,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
     <section class="about-sec">
       <h3>Proposta pedagógica</h3>
       <p>Cada módulo da Trilha segue o ciclo <strong>Prever → Explorar → Explicar → Aplicar</strong>: o estudante registra uma previsão antes de explorar, confronta-a com o resultado, explica com suas palavras o que observou e aplica o conceito num problema agronômico. A estratégia expõe concepções prévias e favorece a aprendizagem ativa.</p>
-      <p>O conteúdo está organizado em quatro grupos: <strong>Aprender</strong> (espectro, assinaturas espectrais, atmosfera e grandezas radiométricas), <strong>Laboratórios</strong> (índices de vegetação, classificação supervisionada e radiometria com a câmera), <strong>Campo</strong> (GPS, coordenadas UTM e bússola) e <strong>Consultar e praticar</strong> (glossário, quiz e Trunfo dos Satélites).</p>
+      <p>O conteúdo está organizado em quatro grupos: <strong>Aprender</strong> (espectro, assinaturas espectrais, atmosfera e grandezas radiométricas), <strong>Laboratórios</strong> (índices de vegetação, resoluções, classificação supervisionada, radiometria com a câmera, camadas e análise espacial), <strong>Campo</strong> (GPS, coordenadas UTM e bússola) e <strong>Consultar e praticar</strong> (glossário, quiz e Trunfo dos Satélites).</p>
     </section>
 
     <section class="about-sec">
@@ -3198,7 +3258,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
 
     <section class="about-sec">
       <h3>Como citar</h3>
-      <p class="about-cite">SANTOS, Jacinto Pereira. <strong>SensorLab – UFT</strong>: laboratório digital de sensoriamento remoto e SIG. Versão 1.5.0. Gurupi: Universidade Federal do Tocantins, 2026. Aplicativo educacional.</p>
+      <p class="about-cite">SANTOS, Jacinto Pereira. <strong>SensorLab – UFT</strong>: laboratório digital de sensoriamento remoto e SIG. Versão 1.6.0. Gurupi: Universidade Federal do Tocantins, 2026. Aplicativo educacional.</p>
       <p><button type="button" class="btn-text about-link" onclick="copyCitation()">Copiar referência</button></p>
     </section>
 
@@ -3264,7 +3324,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
       <label class="theme-opt"><input type="radio" name="tema" value="contraste"><span><strong>Alto contraste</strong><small>Preto sobre branco, bordas reforçadas</small></span><span class="theme-swatch" style="background:linear-gradient(135deg,#FFFFFF 50%,#000000 50%);"></span></label>
     </div>
     <button type="button" class="btn-filled btn-full" style="margin-top:6px;" data-close>Fechar</button>
-    <p style="margin-top:12px;font-size:var(--md-type-body-small);color:var(--md-sys-color-on-surface-variant);text-align:center;">SensorLab versão 1.5.0 · dezembro de 2026</p>
+    <p style="margin-top:12px;font-size:var(--md-type-body-small);color:var(--md-sys-color-on-surface-variant);text-align:center;">SensorLab versão 1.6.0 · dezembro de 2026</p>
   </div>
 </div>
 
@@ -3284,7 +3344,8 @@ function slSave(){ try { localStorage.setItem(SL_KEY, JSON.stringify(PROG)); } c
 const LEVELS = [
   { n:1, titulo:'Nível 1 · Fundamentos físicos' },
   { n:2, titulo:'Nível 2 · Sensores e coleta de dados' },
-  { n:3, titulo:'Nível 3 · Processamento e aplicações agronômicas' }
+  { n:3, titulo:'Nível 3 · Processamento e aplicações agronômicas' },
+  { n:4, titulo:'Nível 4 · SIG e análise espacial' }
 ];
 const STAGES = ['Prever','Explorar','Explicar','Aplicar'];
 const CONF   = ['Chute','Alguma certeza','Muita certeza'];
@@ -3430,7 +3491,9 @@ const MODULES = [
     q:{ texto:'Seu mapa confundiu Pastagem com Vegetação. Qual a causa espectral mais provável?',
         ops:['As duas classes têm assinaturas espectrais parecidas, com NIR alto','A água reflete muito no NIR','O classificador ignora a banda vermelha','O mapa está em projeção UTM'], certa:0,
         dica:'Observe o gráfico das assinaturas espectrais médias das classes.',
-        exp:'Pastagem e vegetação arbórea refletem bastante no NIR e absorvem no vermelho; com apenas 4 bandas e um classificador de mínima distância, suas médias ficam próximas. Mais amostras, bandas SWIR ou dados multitemporais ajudam a separá-las.' } }
+        exp:'Pastagem e vegetação arbórea refletem bastante no NIR e absorvem no vermelho; com apenas 4 bandas e um classificador de mínima distância, suas médias ficam próximas. Mais amostras, bandas SWIR ou dados multitemporais ajudam a separá-las.' } },
+  {"id": "camadas", "tab": "camadas", "nivel": 4, "icon": "🗂️", "titulo": "Vetor, raster e camadas", "obj": "Distinguir dados vetoriais e matriciais, organizar camadas e avaliar o que se perde ao converter um no outro.", "poe": {"prever": "O limite de um talhão será convertido em pixels cada vez maiores, de 10 m a 100 m. O que acontece com a área calculada?", "ops": ["Continua exatamente igual", "Varia para mais ou para menos", "Sempre aumenta", "Sempre diminui"], "esperado": 1, "observar": "Mude a ordem das camadas e veja o que some. Depois rasterize os três talhões com células de 10 a 100 m e compare as áreas.", "resultado": "O polígono guarda o contorno; o raster decide célula a célula se ela está dentro ou fora. Nas bordas, algumas células entram inteiras e outras saem inteiras, e os erros se compensam em parte. Por isso a área oscila para mais ou para menos, e o erro tende a crescer com a célula e a ser maior em talhões pequenos. Às vezes a compensação é quase perfeita, como no talhão B com 100 m: é coincidência, não precisão."}, "passos": ["Desligue a imagem e depois leve os talhões para baixo dela: o que acontece?", "Toque nos talhões e compare a área e o NDVI médio.", "Rasterize o talhão A com 10, 30 e 100 m.", "Compare a diferença dos talhões A, B e C com células de 100 m."], "q": {"texto": "A equipe vai medir a área de hortas urbanas de 400 m². Qual é a melhor forma de representá-las?", "ops": ["Polígonos desenhados sobre imagem detalhada", "Pixels do Sentinel-2, com 10 m de lado", "Pixels do Landsat, com 30 m de lado", "Um ponto no centro de cada uma das hortas"], "certa": 0, "dica": "Quantos pixels de 10 m cabem em 400 m²?", "exp": "Uma horta de 400 m² ocupa só 4 pixels do Sentinel-2, quase todos mistos. O polígono desenhado sobre uma imagem de alta resolução mede a área com muito menos erro."}},
+  {"id": "analise", "tab": "analise", "nivel": 4, "icon": "⭕", "titulo": "Buffer, sobreposição e álgebra", "obj": "Usar buffer, sobreposição e álgebra de mapas para responder a perguntas de planejamento ambiental e agrícola.", "poe": {"prever": "Quanto da faixa de 30 m em volta da água desta cena tem vegetação densa (NDVI de 0,5 ou mais)?", "ops": ["Menos de 30%", "Entre 30% e 50%", "Entre 50% e 70%", "Mais de 70%"], "esperado": 3, "observar": "Gere a faixa de 30 m, leia a porcentagem com vegetação e aumente a distância. Depois, na álgebra de mapas, mude os pesos e veja as áreas indicadas se deslocarem.", "resultado": "Cerca de 76% da faixa de 30 m tem vegetação densa. Com 100 m, a parcela cai para 55%: a mata se concentra junto da água, e a faixa larga passa a incluir pasto e lavoura. A porcentagem depende da distância e do limiar de NDVI escolhidos, por isso os dois precisam aparecer no mapa e no relatório."}, "passos": ["Crie o buffer de 30 m e leia a área e a porcentagem com vegetação.", "Aumente para 100 m: a porcentagem sobe ou desce?", "Na álgebra de mapas, dê peso só para a proximidade da cidade.", "Equilibre os três pesos e compare a área mais indicada."], "q": {"texto": "Você quer saber quais partes dos talhões estão a menos de 50 m de um córrego. Qual é a sequência correta?", "ops": ["Buffer do córrego e interseção com os talhões", "Interseção dos talhões e buffer do resultado", "Buffer dos talhões e união com o córrego", "Reclassificação do córrego e interpolação"], "certa": 0, "dica": "Primeiro crie a área de influência; depois cruze com o que interessa.", "exp": "O buffer de 50 m transforma a linha do córrego em uma área. A interseção recorta os talhões por ela e mantém os atributos de cada um."}}
 ];
 
 // ---------- Banco de desafios da etapa Aplicar ----------
@@ -3486,6 +3549,16 @@ const DESAFIOS = {
     {"texto": "De 20 pixels de referência de água, 15 foram mapeados como água. Qual é a exatidão do produtor dessa classe?", "ops": ["15%", "25%", "75%", "133%"], "certa": 2, "dica": "Divida os acertos pelo total de referência da classe.", "exp": "15 / 20 = 75%. Os outros 25% são o erro de omissão: água que o mapa deixou de mostrar."},
     {"texto": "As amostras de pastagem foram marcadas só em pasto verde. O que deve ocorrer com o pasto seco da cena?", "ops": ["Ser confundido com solo exposto", "Ser classificado como pastagem", "Ser confundido com corpos d’água", "Ficar sem classe atribuída no mapa"], "certa": 0, "dica": "De qual média espectral o pasto seco fica mais próximo?", "exp": "O pasto seco reflete mais no vermelho que o verde e se aproxima do solo exposto. As amostras precisam cobrir a variação interna da classe."},
   ],
+  camadas:[
+    {"texto": "No projeto da equipe, a imagem de satélite cobriu os talhões e eles sumiram do mapa. O que fazer?", "ops": ["Mover a imagem para baixo dos talhões", "Converter os talhões para raster", "Apagar a tabela de atributos", "Trocar o datum do projeto"], "certa": 0, "dica": "Pense em folhas empilhadas: qual está por cima?", "exp": "A camada do topo é desenhada por último e cobre as outras. As imagens costumam ficar na base da lista, com os vetores por cima."},
+    {"texto": "O NDVI médio de cada talhão foi gravado na tabela de atributos. Que operação produziu esse valor?", "ops": ["Estatística zonal", "Vetorização", "Georreferenciamento", "Buffer"], "certa": 0, "dica": "Ela resume os pixels que caem dentro de cada polígono.", "exp": "A estatística zonal junta os dois modelos: o polígono define a zona, e o raster fornece os valores a resumir."},
+    {"texto": "Um talhão de 1 ha foi rasterizado com células de 30 m. Por que a área pode ficar bem diferente de 1 ha?", "ops": ["Cada célula entra ou sai por inteiro", "As células de 30 m mudam de datum", "O raster não guarda coordenadas", "O polígono perde os vértices"], "certa": 0, "dica": "Quantas células cabem em 1 ha e quantas estão na borda?", "exp": "Cada célula tem 0,09 ha, e 1 ha equivale a cerca de 11 células. Uma a mais ou a menos já muda a área em 9%."},
+  ],
+  analise:[
+    {"texto": "Ao aumentar o buffer de um córrego de 30 m para 60 m, a área da faixa ao longo dele:", "ops": ["Fica igual", "Aproximadamente dobra", "Aproximadamente quadruplica", "Cai pela metade"], "certa": 1, "dica": "A faixa é um retângulo comprido: o que muda é a largura.", "exp": "Ao longo de um trecho comprido, a área é o comprimento vezes a largura. Dobrar a distância quase dobra a área; as pontas e as curvas causam a diferença."},
+    {"texto": "Na análise para hortas, a nota da água vale 8 com peso 0,5, e a da cidade vale 4 com peso 0,5. Qual é a nota final da célula?", "ops": ["4", "6", "8", "12"], "certa": 1, "dica": "Multiplique cada nota pelo seu peso e some.", "exp": "8 × 0,5 + 4 × 0,5 = 6. Os pesos somam 1, e a nota final fica na mesma escala das notas originais."},
+    {"texto": "Uma célula tem nota 9, mas está dentro da faixa de proteção do córrego. Como tratá-la na análise?", "ops": ["Manter a nota, porque ela é alta", "Excluí-la com uma máscara de restrição", "Dobrar o peso da distância da água", "Reduzir o tamanho da célula do raster"], "certa": 1, "dica": "Há critérios que se compensam e critérios que proíbem.", "exp": "Uma restrição não é compensada por notas altas. Multiplica-se o resultado por uma máscara de 0 e 1, em que 0 elimina a célula."},
+  ],
 };
 MODULES.forEach(m => { if (m.q) m.qs = [m.q].concat(DESAFIOS[m.id] || []); });
 
@@ -3501,7 +3574,9 @@ const MEDIDAS = {
   camera:    { rot:'Reflectância relativa da folha verde no canal vermelho', un:'%', min:0, max:150 },
   location:  { rot:'Acurácia horizontal do GPS em céu aberto', un:'m', min:0.5, max:500 },
   indices:   { rot:'NDVI de um pixel de água', un:'', min:-1, max:0.1 },
-  classify:  { rot:'Exatidão global do seu mapa', un:'%', min:0, max:100 }
+  classify:  { rot:'Exatidão global do seu mapa', un:'%', min:0, max:100 },
+  camadas:   { rot:'Área do talhão A rasterizada com células de 100 m', un:'ha', min:10.8, max:11.2 },
+  analise:   { rot:'Faixa de 30 m com vegetação densa', un:'%', min:74, max:78 }
 };
 function medidaLer(m, t){
   const M = MEDIDAS[m.id]; t = String(t || '').trim().replace(/[−–]/g, '-').replace(/\s|%|µm|m$/g, '');
@@ -3858,6 +3933,8 @@ const ICONS = {
   quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6"/><path d="M12 17v.5"/>',
   game:'<rect x="4" y="4" width="11" height="15" rx="2"/><path d="M15 7.5l3.3.9a1.5 1.5 0 0 1 1 1.8l-2.6 9.6a1.5 1.5 0 0 1-1.8 1.1L9 19"/><path d="M9.5 9.5l1.5 2-1.5 2-1.5-2z"/>',
   learning:'<path d="M12 3a7 7 0 0 0-4 12.7V18h8v-2.3A7 7 0 0 0 12 3z"/><path d="M9.5 21h5"/><path d="M10 14l2-3 2 3"/>',
+  camadas:'<path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/>',
+  analise:'<circle cx="9.5" cy="12" r="5.5"/><circle cx="14.5" cy="12" r="5.5"/>',
   turma:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M14.5 15.2a4.5 4.5 0 0 1 6 3.8"/>',
   fieldpts:'<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><path d="M9.5 10l2 2 3.5-3.5"/>',
   teacher:'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
@@ -3871,7 +3948,7 @@ function svgIcon(name, cls){
 const GROUPS = [
   { id:'inicio',   titulo:'Início',               tabs:['home','trail','learning','turma','teacher'], semSubabas:true },
   { id:'aprender', titulo:'Aprender',             tabs:['spectrum','signatures','lab','quantities'] },
-  { id:'labs',     titulo:'Laboratórios',         tabs:['indices','resolutions','classify','camera'] },
+  { id:'labs',     titulo:'Laboratórios',         tabs:['indices','resolutions','classify','camera','camadas','analise'] },
   { id:'campo',    titulo:'Campo',                tabs:['location','converter','compass','fieldpts'] },
   { id:'praticar', titulo:'Consultar e praticar', tabs:['glossary','quiz','game'] }
 ];
@@ -3889,6 +3966,8 @@ const TAB_META = {
   indices:{label:'Índices', titulo:'Índices de vegetação', slug:'indices'},
   resolutions:{label:'Resoluções', titulo:'Resoluções do sensor', slug:'resolucoes'},
   classify:{label:'Classificar', titulo:'Classificação supervisionada', slug:'classificacao'},
+  camadas:{label:'Camadas', titulo:'Vetor, raster e camadas', slug:'camadas'},
+  analise:{label:'Análise', titulo:'Buffer, sobreposição e álgebra', slug:'analise'},
   camera:{label:'Câmera', titulo:'Radiometria com a câmera', slug:'camera'},
   location:{label:'GPS', titulo:'GPS', slug:'gps'},
   converter:{label:'UTM', titulo:'Coordenadas UTM', slug:'utm'},
@@ -3915,6 +3994,7 @@ function renderSubTabs(groupId, tabId){
   box.setAttribute('aria-label', 'Seções de ' + g.titulo);
   box.innerHTML = g.tabs.map(t => `<button type="button" class="sub-tab${t === tabId ? ' active' : ''}" role="tab" aria-selected="${t === tabId}" data-sub="${t}"><span class="sub-ico">${TAB_META[t].icon}</span><span>${TAB_META[t].label}</span></button>`).join('');
   box.querySelectorAll('.sub-tab').forEach(b => b.addEventListener('click', () => showPage(b.dataset.sub)));
+  const at = box.querySelector('.active'); if (at) box.scrollLeft = at.offsetLeft - (box.clientWidth - at.offsetWidth) / 2;
 }
 
 // Cabeçalho: marca na tela inicial; Voltar + grupo + título nas demais
@@ -4605,7 +4685,7 @@ function permQuiz(qi, nova){ if (nova || !quizPerm[qi]) quizPerm[qi] = shuffled(
 
 let quizOrder = sortearQuiz();
 let qPos = 0;
-let quizFullRun = true;
+let quizFullRun = true, quizTopico = null;
 const userAnswers = new Array(quizQuestions.length).fill(null);
 quizOrder.forEach(i => permQuiz(i, true));
 
@@ -4665,7 +4745,7 @@ function showQuizResult(){
     correctCountSpan.textContent = c; errorCountSpan.textContent = wrong.length;
     document.getElementById('quizPctText').textContent = quizFullRun
         ? `Você acertou ${pct}% das questões. ${pct>=70?'Meta de 70% atingida!':'A meta é 70%: revise as que errou e tente de novo.'}`
-        : `Revisão: ${c} de ${quizOrder.length} corrigidas.`;
+        : quizTopico ? `${QUIZ_TEMAS[quizTopico]}: ${c} de ${quizOrder.length} certas (${pct}%). Este treino não conta para a meta de 70%, que é do sorteio completo.` : `Revisão: ${c} de ${quizOrder.length} corrigidas.`;
     if (quizFullRun) slRecordQuiz(c, quizOrder.length);
     quizReviewBtn.classList.toggle('hidden', wrong.length === 0);
     quizReviewBtn.onclick = () => startQuiz(wrong, false);
@@ -4682,7 +4762,14 @@ quizNextBtn.addEventListener('click', () => {
     if (!userAnswers[quizOrder[qPos]]) { snack('Responda à questão antes de avançar.'); return; }
     if (qPos < quizOrder.length-1) { qPos++; renderQuiz(); } else showQuizResult();
 });
-quizRestartBtn.addEventListener('click', () => startQuiz(sortearQuiz(), true));
+quizRestartBtn.addEventListener('click', () => quizEscolher(quizTopico));
+// Tópico: até 10 questões de um tema. Só o sorteio completo conta para a meta de 70%
+function quizEscolher(t){
+  quizTopico = t;
+  document.getElementById('quizTemas').innerHTML = [[null, 'Todos (20)']].concat(Object.entries(QUIZ_TEMAS)).map(([k, n]) => `<button type="button" class="chip-choice" aria-pressed="${k === t}" onclick="quizEscolher(${k ? `'${k}'` : 'null'})">${n}</button>`).join('');
+  if (t) startQuiz(shuffled(quizQuestions.map((_, i) => i).filter(i => (quizQuestions[i].tema || 'fund') === t)).slice(0, 10), false); else startQuiz(sortearQuiz(), true);
+}
+quizEscolher(null);
 renderQuiz();
 
 // ================================================================
@@ -6923,7 +7010,7 @@ function closeAboutSheet(fromPop){
   if (aboutReturnFocus && aboutReturnFocus.focus) aboutReturnFocus.focus();
 }
 function copyCitation(){
-  const t = 'SANTOS, Jacinto Pereira. SensorLab – UFT: laboratório digital de sensoriamento remoto e SIG. Versão 1.5.0. Gurupi: Universidade Federal do Tocantins, 2026. Aplicativo educacional.';
+  const t = 'SANTOS, Jacinto Pereira. SensorLab – UFT: laboratório digital de sensoriamento remoto e SIG. Versão 1.6.0. Gurupi: Universidade Federal do Tocantins, 2026. Aplicativo educacional.';
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => snack('Referência copiada.')).catch(() => prompt('Copie a referência:', t));
 }
 document.querySelectorAll('[data-close-about]').forEach(el => el.addEventListener('click', () => closeAboutSheet()));
@@ -7038,7 +7125,7 @@ const GL_TERMOS = (() => {
   const mapa = {}; siglas.forEach(x => mapa[x.chave] = x.termo); palavras.forEach(x => mapa[slNorm(x.chave)] = x.termo);
   return { reSigla: rx(siglas, 'u'), rePalavra: rx(palavras, 'iu'), mapa };
 })();
-const GL_ABAS = ['spectrum', 'signatures', 'lab', 'quantities', 'indices', 'resolutions', 'classify', 'camera'];
+const GL_ABAS = ['camadas', 'analise', 'spectrum', 'signatures', 'lab', 'quantities', 'indices', 'resolutions', 'classify', 'camera'];
 const GL_PROIBIDO = 'button, a, label, h1, h2, h3, h4, summary, select, option, textarea, input, svg, canvas, script, style, code, .term-link, .act-card, .poe-lock, .hidden';
 
 function glTermoDe(txt){ return GL_TERMOS.mapa[txt] || GL_TERMOS.mapa[slNorm(txt)] || null; }
@@ -7147,7 +7234,7 @@ document.getElementById('term-open-glossary').addEventListener('click', () => {
 // ---------- Busca unificada ----------
 // Palavras-chave extras de cada tela, para a busca encontrar o assunto mesmo sem estar no título
 const SL_CHAVES = {
-  trail:'progresso relatório professor módulos níveis', learning:'previsões certeza calibração metacognição desempenho revisão', turma:'atividade da turma link qr code relatório enviar', teacher:'painel do professor criar atividade planilha consolidar relatórios respostas senha',
+  trail:'progresso relatório professor módulos níveis', learning:'previsões certeza calibração metacognição desempenho revisão', camadas:'vetor raster camadas talhão polígono atributos rasterizar pixel área sig', analise:'buffer sobreposição faixa app álgebra de mapas multicritério pesos hortas sig', turma:'atividade da turma link qr code relatório enviar', teacher:'painel do professor criar atividade planilha consolidar relatórios respostas senha',
   fieldpts:'verdade de campo pontos gps foto classe validação geojson csv qgis', spectrum:'onda frequência visível infravermelho micro-ondas planck wien janela atmosférica',
   signatures:'reflectância vegetação solo água palhada estresse hídrico red edge swir', lab:'rayleigh mie fumaça queimada névoa dos pixel escuro correção',
   quantities:'número digital dn radiância reflectância irradiância calibração', indices:'ndvi ndwi evi savi ndmi sentinel-2 bandas cor falsa composição',
@@ -7226,7 +7313,7 @@ document.querySelectorAll('[data-close-search]').forEach(el => el.addEventListen
 // ---------- Boas-vindas (primeiro acesso) ----------
 const WELCOME_KEY = 'sensorlab_boasvindas';
 const WELCOME = [
-  { art:'satelite', t:'Bem-vindo ao SensorLab', p:'Um laboratório digital de Sensoriamento Remoto e SIG para o curso de Agronomia da UFT. São 11 módulos em três níveis, dos princípios físicos às aplicações na lavoura.' },
+  { art:'satelite', t:'Bem-vindo ao SensorLab', p:'Um laboratório digital de Sensoriamento Remoto e SIG para o curso de Agronomia da UFT. São 13 módulos em quatro níveis, dos princípios físicos à análise espacial em SIG.' },
   { art:'trail', t:'Prever antes de explorar', p:'Cada módulo começa com uma previsão. Depois você explora o simulador, explica com suas palavras o que observou e aplica o conceito num problema agronômico.' },
   { art:'check', t:'Seu progresso fica neste aparelho', p:'Não há cadastro. Na Trilha, gere o relatório para enviar ao professor. Depois do primeiro acesso, o SensorLab funciona sem internet.' }
 ];
@@ -7942,13 +8029,14 @@ function turmaHomeRender(){
 // ---- Relatório: bloco da atividade e linha de dados ----
 function turmaDados(){
   const D = lrnDados(), a = PROG.turma;
-  return { v:'1.5', n:(PROG.name || '').slice(0, 80), d:new Date().toISOString(), p:trailPercent(),
+  return { v:'1.6', n:(PROG.name || '').slice(0, 80), d:new Date().toISOString(), p:trailPercent(),
     a: a ? a.c : '', t: a ? a.t : '', am: a ? a.mask : 0,
     m: MODULES.map(m => moduleDone(m) ? 4 : Math.min(3, poeState(m).stage)).join(''),
     qb:PROG.quiz.best, ql:PROG.quiz.last, qa:PROG.quiz.attempts,
     oa:PROG.classify.oa, k:PROG.classify.kappa,
     pc:D.prev.filter(p => p.ok).length, pn:D.prev.length, mc:D.calib[2].ok, mn:D.calib[2].n,
     d1:D.primeira.length, dn:D.desafios.length, pt:(typeof ptPontos !== 'undefined' ? ptPontos.length : 0),
+    tm: Object.keys(QUIZ_TEMAS).map(t => { const v = PROG.quiz.temas[t] || { c:0, n:0 }; return [v.c, v.n]; }),
     // Por módulo: [previsão, certeza, tentativas no desafio, autoavaliação, medida, explicação]
     x: MODULES.map(m => { const s = poeState(m); return [s.pred, s.conf, PROG.tries[m.id] || 0, s.self, s.med == null ? null : s.med, (s.obs || '').trim().replace(/\s+/g, ' ').slice(0, 600)]; }) };
 }
@@ -8032,10 +8120,11 @@ function turmaLer(texto){
 }
 // Aceita só os tipos esperados: o conteúdo vem de fora e aparece na tela
 function turmaConferir(o){
-  if (!o || typeof o.m !== 'string' || o.m.length !== MODULES.length || !/^[0-4]+$/.test(o.m) || isNaN(Date.parse(o.d))) return null;
+  if (!o || typeof o.m !== 'string' || o.m.length > MODULES.length || !/^[0-4]+$/.test(o.m) || isNaN(Date.parse(o.d))) return null;
   const num = x => typeof x === 'number' && isFinite(x) ? x : null, txt = (x, n) => typeof x === 'string' ? x.slice(0, n) : '';
-  const r = { n:txt(o.n, 80).trim(), d:new Date(o.d).toISOString(), a:txt(o.a, 8), t:txt(o.t, 60), m:o.m, am:Number.isInteger(o.am) && o.am > 0 ? o.am : 0, oa:num(o.oa), k:num(o.k) };
+  const r = { n:txt(o.n, 80).trim(), d:new Date(o.d).toISOString(), a:txt(o.a, 8), t:txt(o.t, 60), m:o.m.padEnd(MODULES.length, '0'), am:Number.isInteger(o.am) && o.am > 0 ? o.am : 0, oa:num(o.oa), k:num(o.k) };
   ['p','qb','ql','qa','pc','pn','mc','mn','d1','dn','pt'].forEach(k => r[k] = num(o[k]) || 0);
+  r.tm = Object.keys(QUIZ_TEMAS).map((_, i) => { const v = Array.isArray(o.tm) && Array.isArray(o.tm[i]) ? o.tm[i] : []; return [num(v[0]) || 0, num(v[1]) || 0]; });
   r.x = MODULES.map((m, i) => {
     const v = Array.isArray(o.x) && Array.isArray(o.x[i]) ? o.x[i] : [], op = (x, n) => Number.isInteger(x) && x >= 0 && x < n ? x : null;
     return { pred:op(v[0], m.poe.ops.length), conf:op(v[1], CONF.length), tries:num(v[2]) || 0, self:op(v[3], SELF.length), med:v[4] === 'x' ? 'x' : num(v[4]), obs:txt(v[5], 600) };
@@ -8103,12 +8192,12 @@ function turmaBaixarCSV(){
   const num = v => v == null || v === '' ? '' : String(v).replace('.', ',');
   const cab = ['estudante', 'atividade', 'titulo_atividade', 'enviado_em', 'trilha_%', 'modulos_atividade_concluidos', 'modulos_atividade_total']
     .concat(MODULES.map(m => 'mod_' + m.id), ['quiz_melhor_%', 'quiz_ultimo_%', 'quiz_tentativas', 'classif_exatidao_%', 'classif_kappa',
-      'previsoes_confirmadas', 'previsoes_feitas', 'muita_certeza_acertos', 'muita_certeza_total', 'desafios_1a_tentativa', 'desafios_concluidos', 'pontos_campo']);
+      'previsoes_confirmadas', 'previsoes_feitas', 'muita_certeza_acertos', 'muita_certeza_total', 'desafios_1a_tentativa', 'desafios_concluidos', 'pontos_campo'], Object.keys(QUIZ_TEMAS).map(t => 'quiz_' + t + '_%'));
   const est = ['não iniciado', 'Explorar', 'Explicar', 'Aplicar', 'concluído'];
   const linhas = turmaLinhas.map(r => {
     const idx = MODULES.map((m, i) => i).filter(i => r.am & (1 << i));
     return [q(r.n), q(r.a), q(r.t), q(new Date(r.d).toLocaleString('pt-BR')), r.p, idx.filter(i => r.m[i] === '4').length, idx.length]
-      .concat(MODULES.map((m, i) => q(est[+r.m[i]] || '')), [r.qb, r.ql, r.qa, num(r.oa), num(r.k), r.pc, r.pn, r.mc, r.mn, r.d1, r.dn, r.pt]).join(';');
+      .concat(MODULES.map((m, i) => q(est[+r.m[i]] || '')), [r.qb, r.ql, r.qa, num(r.oa), num(r.k), r.pc, r.pn, r.mc, r.mn, r.d1, r.dn, r.pt], r.tm.map(v => v[1] ? Math.round(v[0]/v[1]*100) : '')).join(';');
   });
   csvBaixar([cab.join(';')].concat(linhas), `sensorlab_turma_${slHoje()}.csv`);
 }
@@ -8182,6 +8271,162 @@ function profSair(){
   try { sessionStorage.removeItem(PROF_SESSAO); } catch(e) {}
   showPage('home', { historico:'replace' });
 }
+// ================================================================
+//  SIG — camadas, rasterização, buffer, sobreposição e álgebra
+//  Coordenadas em pixels da cena (10 m). Vetores desenhados sobre a
+//  imagem para fins didáticos.
+// ================================================================
+const SG = {
+  W:320, H:195,
+  talhoes:[
+    { id:'A', cor:'#F0E442', p:[[97.5,62.5],[141,56.5],[146,81.5],[112,89.5],[98.5,95.5]] },
+    { id:'B', cor:'#56B4E9', p:[[13,118.5],[58.5,97.5],[61,134],[19.5,139]] },
+    { id:'C', cor:'#E69F00', p:[[227,79.5],[283,50],[290.5,66],[260,117],[241,118]] }
+  ],
+  estrada:[[0,71],[71,64.5],[120,57],[150,50.5],[146,25],[142,0]],
+  pontos:[[108,68],[27,124],[270,66],[165,120],[235,30]],
+  cidade:[[0,0],[70,0],[76,61],[0,69]],
+  camadas:[
+    { id:'pontos', nome:'Pontos de coleta', tipo:'vetor · ponto', on:true },
+    { id:'estrada', nome:'Estrada', tipo:'vetor · linha', on:true },
+    { id:'talhoes', nome:'Talhões', tipo:'vetor · polígono', on:true },
+    { id:'imagem', nome:'Sentinel-2, falsa cor', tipo:'raster · 10 m', on:true }
+  ],
+  sel:'A', cel:30, op:'buf', dist:30, pesos:{ cidade:5, agua:5, livre:5 }
+};
+const sgNum = (v, d) => (Math.abs(v) < .5*10**-d ? 0 : v).toFixed(d).replace('.', ',').replace('-', '−');
+const sgDentro = (P, x, y) => { let d = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > y) !== (P[j][1] > y) && x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) d = !d; return d; };
+const sgArea = P => Math.abs(P.reduce((a, p, i) => { const q = P[(i + 1) % P.length]; return a + p[0]*q[1] - q[0]*p[1]; }, 0)) / 2 * 0.01;   // ha
+const sgPerim = P => P.reduce((a, p, i) => { const q = P[(i + 1) % P.length]; return a + Math.hypot(p[0]-q[0], p[1]-q[1]); }, 0) * 10;      // m
+function sgCelulas(P, cel){
+  const k = cel / 10, xs = P.map(p => p[0]), ys = P.map(p => p[1]), out = [];
+  for (let l = Math.floor(Math.min(...ys)/k); l*k < Math.max(...ys); l++) for (let c = Math.floor(Math.min(...xs)/k); c*k < Math.max(...xs); c++)
+    if (sgDentro(P, (c + .5)*k, (l + .5)*k)) out.push([c*k, l*k]);
+  return out;
+}
+// Distância euclidiana (em pixels) de cada célula à célula mais próxima da máscara (Felzenszwalb e Huttenlocher)
+function sgDist(m){
+  const W = SG.W, H = SG.H, INF = 1e9, g = Float64Array.from(m, v => v ? 0 : INF);
+  const d1 = (f, n) => { const d = new Float64Array(n), v = new Int32Array(n), z = new Float64Array(n + 1); let k = 0; z[0] = -INF; z[1] = INF;
+    for (let q = 1; q < n; q++) { let s; do { const r = v[k]; s = (f[q] + q*q - f[r] - r*r) / (2*q - 2*r); } while (s <= z[k] && --k > -1); k++; v[k] = q; z[k] = s; z[k + 1] = INF; }
+    k = 0; for (let q = 0; q < n; q++) { while (z[k + 1] < q) k++; d[q] = (q - v[k])**2 + f[v[k]]; } return d; };
+  for (let x = 0; x < W; x++) { const f = new Float64Array(H); for (let y = 0; y < H; y++) f[y] = g[y*W + x]; d1(f, H).forEach((v, y) => g[y*W + x] = v); }
+  for (let y = 0; y < H; y++) g.set(d1(g.slice(y*W, y*W + W), W), y*W);
+  return g.map(Math.sqrt);
+}
+function sgDados(){
+  if (SG.d) return SG.d;
+  const R = window.getSentinelRefl(), n = SG.W*SG.H, nd = new Float32Array(n), agua = new Uint8Array(n);
+  const img = document.createElement('canvas'); img.width = SG.W; img.height = SG.H;
+  const cx = img.getContext('2d'), I = cx.createImageData(SG.W, SG.H);
+  for (let i = 0; i < n; i++) {
+    const N = R[i*4], V = R[i*4+1], G = R[i*4+2]; nd[i] = (N - V) / ((N + V) || 1); agua[i] = N < 1000 && V < 600 ? 1 : 0;
+    I.data[i*4] = N/4000*255; I.data[i*4+1] = V/2400*255; I.data[i*4+2] = G/2000*255; I.data[i*4+3] = 255;
+  }
+  cx.putImageData(I, 0, 0);
+  // Mantém só os corpos d'água com pelo menos 1 ha (100 pixels ligados)
+  const vis = new Uint8Array(n);
+  for (let i = 0; i < n; i++) if (agua[i] && !vis[i]) {
+    const g = [i]; vis[i] = 1;
+    for (let k = 0; k < g.length; k++) { const p = g[k], x = p % SG.W; [x > 0 ? p-1 : -1, x < SG.W-1 ? p+1 : -1, p-SG.W, p+SG.W].forEach(q => { if (q >= 0 && q < n && agua[q] && !vis[q]) { vis[q] = 1; g.push(q); } }); }
+    if (g.length < 100) g.forEach(p => agua[p] = 0);
+  }
+  const cid = new Uint8Array(n); for (let i = 0; i < n; i++) cid[i] = sgDentro(SG.cidade, i % SG.W + .5, Math.floor(i / SG.W) + .5) ? 1 : 0;
+  return SG.d = { nd, agua, cid, img, dAgua:sgDist(agua), dCid:sgDist(cid) };
+}
+function sgCaminho(ctx, P, k, fecha){ ctx.beginPath(); P.forEach((p, i) => i ? ctx.lineTo(p[0]*k, p[1]*k) : ctx.moveTo(p[0]*k, p[1]*k)); if (fecha) ctx.closePath(); }
+function sgTraco(ctx, cor, l){ ctx.lineJoin = 'round'; ctx.setLineDash([]); ctx.strokeStyle = '#000'; ctx.lineWidth = l + 3; ctx.stroke(); ctx.strokeStyle = cor; ctx.lineWidth = l; ctx.stroke(); }
+function sgRotulo(ctx, t, x, y){ ctx.font = 'bold 26px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 6; ctx.strokeStyle = '#000'; ctx.strokeText(t, x, y); ctx.fillStyle = '#fff'; ctx.fillText(t, x, y); }
+const sgCentro = P => [P.reduce((a, p) => a + p[0], 0)/P.length, P.reduce((a, p) => a + p[1], 0)/P.length];
+
+function sgMapa(){
+  const cv = document.getElementById('sgMapa'), ctx = cv.getContext('2d'), k = cv.width / SG.W, d = sgDados();
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+  SG.camadas.slice().reverse().filter(c => c.on).forEach(c => {
+    if (c.id === 'imagem') { ctx.imageSmoothingEnabled = false; ctx.drawImage(d.img, 0, 0, cv.width, cv.height); }
+    if (c.id === 'talhoes') SG.talhoes.forEach(t => { sgCaminho(ctx, t.p, k, true); ctx.fillStyle = t.cor + '88'; ctx.fill(); sgTraco(ctx, t.id === SG.sel ? '#fff' : t.cor, t.id === SG.sel ? 6 : 3); const [x, y] = sgCentro(t.p); sgRotulo(ctx, t.id, x*k, y*k); });
+    if (c.id === 'estrada') { sgCaminho(ctx, SG.estrada, k); sgTraco(ctx, '#fff', 5); }
+    if (c.id === 'pontos') SG.pontos.forEach(p => { ctx.beginPath(); ctx.arc(p[0]*k, p[1]*k, 9, 0, Math.PI*2); ctx.fillStyle = '#CC79A7'; ctx.fill(); sgTraco(ctx, '#fff', 3); });
+  });
+}
+function sgLista(){
+  document.getElementById('sgLista').innerHTML = SG.camadas.map((c, i) => `<li><label><input type="checkbox" ${c.on ? 'checked' : ''} onchange="sgLigar(${i}, this.checked)"><span><strong>${c.nome}</strong><br><small>${c.tipo}</small></span></label>
+    <button type="button" class="icon-btn" ${i ? '' : 'disabled'} onclick="sgOrdem(${i}, -1)" aria-label="Subir ${c.nome}">↑</button>
+    <button type="button" class="icon-btn" ${i < SG.camadas.length - 1 ? '' : 'disabled'} onclick="sgOrdem(${i}, 1)" aria-label="Descer ${c.nome}">↓</button></li>`).join('');
+}
+function sgLigar(i, v){ SG.camadas[i].on = v; sgMapa(); }
+function sgOrdem(i, s){ const L = SG.camadas; [L[i], L[i + s]] = [L[i + s], L[i]]; sgLista(); sgMapa(); document.querySelector(`#sgLista li:nth-child(${i + s + 1}) button:not(:disabled)`)?.focus(); }
+function sgAtrib(){
+  const d = sgDados();
+  document.getElementById('sgAtrib').innerHTML = `<div class="table-wrap" tabindex="0" role="region" aria-label="Tabela de atributos dos talhões"><table class="lrn-table sg-tab"><thead><tr><th scope="col">Talhão</th><th scope="col">Área (ha)</th><th scope="col">Perímetro (m)</th><th scope="col">NDVI médio</th></tr></thead><tbody>${SG.talhoes.map(t => {
+    const C = sgCelulas(t.p, 10), m = C.reduce((a, c) => a + d.nd[c[1]*SG.W + c[0]], 0) / C.length;
+    return `<tr><th scope="row"><button type="button" aria-pressed="${t.id === SG.sel}" onclick="sgSel('${t.id}')">${t.id}${t.id === SG.sel ? ' (escolhido)' : ''}</button></th><td>${sgNum(sgArea(t.p), 2)}</td><td>${Math.round(sgPerim(t.p)).toLocaleString('pt-BR')}</td><td>${sgNum(m, 2)}</td></tr>`; }).join('')}</tbody></table></div>`;
+}
+function sgSel(id){ SG.sel = id; sgMapa(); sgAtrib(); sgRast(); }
+function sgCelula(c){ SG.cel = c; sgRast(); }
+function sgRast(){
+  const L = [10, 20, 30, 60, 100], t = SG.talhoes.find(x => x.id === SG.sel), A = sgArea(t.p), d = sgDados();
+  document.getElementById('sgCel').innerHTML = L.map(c => `<button type="button" class="chip-choice" aria-pressed="${c === SG.cel}" onclick="sgCelula(${c})">${c} m</button>`).join('');
+  const cv = document.getElementById('sgRast'), ctx = cv.getContext('2d'), xs = t.p.map(p => p[0]), ys = t.p.map(p => p[1]), mg = 11;
+  const x0 = Math.min(...xs) - mg, y0 = Math.min(...ys) - mg, k = Math.min(cv.width / (Math.max(...xs) - x0 + mg), cv.height / (Math.max(...ys) - y0 + mg));
+  const C = sgCelulas(t.p, SG.cel), q = SG.cel / 10;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.imageSmoothingEnabled = false; ctx.globalAlpha = .55; ctx.drawImage(d.img, -x0*k, -y0*k, SG.W*k, SG.H*k); ctx.globalAlpha = 1;
+  C.forEach(c => { ctx.fillStyle = t.cor + 'BB'; ctx.fillRect((c[0]-x0)*k, (c[1]-y0)*k, q*k, q*k); ctx.strokeStyle = '#0006'; ctx.lineWidth = 1; ctx.strokeRect((c[0]-x0)*k, (c[1]-y0)*k, q*k, q*k); });
+  sgCaminho(ctx, t.p.map(p => [p[0]-x0, p[1]-y0]), k, true); sgTraco(ctx, '#fff', 4);
+  document.getElementById('sgRastOut').innerHTML = `<div class="table-wrap" tabindex="0" role="region" aria-label="Área rasterizada por tamanho de célula"><table class="lrn-table"><thead><tr><th scope="col">Talhão ${t.id}</th><th scope="col">Células</th><th scope="col">Área (ha)</th><th scope="col">Diferença</th></tr></thead><tbody>
+    <tr><th scope="row">Vetor</th><td>—</td><td>${sgNum(A, 2)}</td><td>—</td></tr>${L.map(c => { const n = sgCelulas(t.p, c).length, a = n*c*c/1e4, e = (a - A)/A*100;
+      return `<tr${c === SG.cel ? ' style="font-weight:700"' : ''}><th scope="row">${c} m</th><td>${n}</td><td>${sgNum(a, 2)}</td><td>${e > 0 ? '+' : ''}${sgNum(e, 1)}%</td></tr>`; }).join('')}</tbody></table></div>`;
+}
+
+// ---- Buffer, sobreposição e álgebra ----
+const AN_VIR = [[68,1,84],[59,82,139],[33,145,140],[94,201,98],[253,231,37]];
+const anCor = v => { const t = Math.min(3.999, Math.max(0, v*4)), i = Math.floor(t), f = t - i; return AN_VIR[i].map((c, k) => c + (AN_VIR[i+1][k] - c)*f); };
+function anFaixa(dist){
+  const d = sgDados(), r = { n:0, v:0, tal:{} };
+  for (let i = 0; i < d.nd.length; i++) if (!d.agua[i] && d.dAgua[i]*10 <= dist) { r.n++; if (d.nd[i] >= .5) r.v++; }
+  return r;
+}
+function anOperacao(o){ SG.op = o; ['buf','alg'].forEach(k => document.getElementById('anOp-'+k).setAttribute('aria-pressed', k === o)); anControles(); anRender(); }
+function anControles(){
+  const alg = SG.op === 'alg';
+  document.getElementById('anTxt').textContent = alg ? 'Onde instalar uma horta urbana? Cada critério vira um mapa de notas de 0 a 10. A nota final é a média ponderada, célula a célula; as áreas proibidas saem com uma máscara.'
+    : 'O buffer cria a faixa em volta da água. A sobreposição com o mapa de vegetação mostra que parte dela está coberta.';
+  document.getElementById('anCtl').innerHTML = alg ? [['cidade','Perto da cidade'],['agua','Perto da água'],['livre','Solo livre de vegetação']].map(([k, n]) => `<label class="sg-ctl"><span>${n}<b id="an-${k}"></b></span><input type="range" min="0" max="10" step="1" value="${SG.pesos[k]}" oninput="SG.pesos['${k}'] = +this.value; anRender()"></label>`).join('')
+    : `<label class="sg-ctl"><span>Distância do buffer<b id="an-dist"></b></span><input type="range" min="10" max="200" step="10" value="${SG.dist}" oninput="SG.dist = +this.value; anRender()"></label>`;
+  document.getElementById('anNota').textContent = alg ? 'Pesos iguais não são neutros: eles também são uma escolha. No CartoLab, o método AHP ajuda a definir e a conferir os pesos. Esta análise é didática e não considera posse, relevo, tipo de solo nem qualidade da água.'
+    : 'Exercício didático. A largura exigida pelo Código Florestal depende do tipo e do tamanho do corpo d’água, e a água foi identificada pela imagem, sem conferência em campo.';
+  document.getElementById('anLeg').innerHTML = (alg ? [['#440154','nota baixa'],['#21918c','nota média'],['#fde725','nota alta'],['#5b5b5b','excluída']] : [['#0072B2','água'],['#009E73','faixa com vegetação densa'],['#E69F00','faixa sem vegetação densa']]).map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join('');
+}
+function anRender(){
+  const d = sgDados(), cv = document.getElementById('anMapa'), ctx = cv.getContext('2d'), n = d.nd.length, t = document.createElement('canvas'); t.width = SG.W; t.height = SG.H;
+  const c2 = t.getContext('2d'), I = c2.createImageData(SG.W, SG.H), put = (i, c, a) => { I.data[i*4] = c[0]; I.data[i*4+1] = c[1]; I.data[i*4+2] = c[2]; I.data[i*4+3] = a; };
+  let html;
+  if (SG.op === 'buf') {
+    const r = anFaixa(SG.dist);
+    for (let i = 0; i < n; i++) if (d.agua[i]) put(i, [0,114,178], 255); else if (d.dAgua[i]*10 <= SG.dist) put(i, d.nd[i] >= .5 ? [0,158,115] : [230,159,0], 235);
+    document.getElementById('an-dist').textContent = SG.dist + ' m';
+    html = `<div class="metrics"><div class="metric"><span>Área da faixa</span><b>${sgNum(r.n*.01, 1)} ha</b><small>${r.n} pixels</small></div><div class="metric"><span>Com vegetação</span><b>${sgNum(r.v/r.n*100, 1)}%</b><small>NDVI ≥ 0,5</small></div><div class="metric"><span>Sem vegetação</span><b>${sgNum((r.n - r.v)*.01, 1)} ha</b><small>a verificar em campo</small></div></div>`;
+  } else {
+    const p = SG.pesos, S = p.cidade + p.agua + p.livre; let alta = 0, exc = 0;
+    ['cidade','agua','livre'].forEach(k => document.getElementById('an-'+k).textContent = S ? Math.round(p[k]/S*100) + '%' : '0%');
+    for (let i = 0; i < n; i++) {
+      if (d.agua[i] || d.cid[i] || d.dAgua[i] <= 3 || d.nd[i] >= .6) { put(i, [91,91,91], 215); exc++; continue; }
+      const nc = Math.max(0, 10 - d.dCid[i]*10/100), na = Math.max(0, 10 - d.dAgua[i]*10/200), nl = Math.min(10, Math.max(0, (.6 - d.nd[i])/.4*10));
+      const v = S ? (nc*p.cidade + na*p.agua + nl*p.livre)/S : 0; if (v >= 7) alta++;
+      put(i, anCor(v/10), 225);
+    }
+    html = S ? `<div class="metrics"><div class="metric"><span>Nota 7 ou mais</span><b>${sgNum(alta*.01, 1)} ha</b><small>mais indicadas</small></div><div class="metric"><span>Excluído</span><b>${Math.round(exc/n*100)}%</b><small>água, faixa de 30 m, mata e cidade</small></div><div class="metric"><span>Soma dos pesos</span><b>100%</b><small>${p.cidade}, ${p.agua} e ${p.livre} de ${S}</small></div></div>` : '<p class="lrn-note">Dê peso a pelo menos um critério.</p>';
+  }
+  c2.putImageData(I, 0, 0); ctx.imageSmoothingEnabled = false; ctx.drawImage(d.img, 0, 0, cv.width, cv.height); ctx.drawImage(t, 0, 0, cv.width, cv.height);
+  if (SG.op === 'alg') { sgCaminho(ctx, SG.cidade, cv.width/SG.W, true); sgTraco(ctx, '#fff', 2); }
+  document.getElementById('anOut').innerHTML = html;
+}
+document.getElementById('sgMapa').addEventListener('click', e => {
+  const b = e.target.getBoundingClientRect(), x = (e.clientX - b.left)/b.width*SG.W, y = (e.clientY - b.top)/b.height*SG.H, t = SG.talhoes.find(t => sgDentro(t.p, x, y)); if (t) sgSel(t.id);
+});
+function sgAbrir(t){ if (t === 'camadas') { sgLista(); sgMapa(); sgAtrib(); sgRast(); } else { anControles(); anRender(); } }
+
 // ================================================================
 //  CÓPIA DE SEGURANÇA — progresso e pontos de campo em arquivo .json
 //  O arquivo restaurado é conferido campo a campo: só entram os tipos
@@ -8259,6 +8504,7 @@ document.getElementById('copia-arq').addEventListener('change', e => { const f =
     else if (t === 'fieldpts') ptOnShow();
     else if (t === 'turma') turmaRender();
     else if (t === 'teacher') profRender();
+    else if (t === 'camadas' || t === 'analise') sgAbrir(t);
   };
 })();
 
