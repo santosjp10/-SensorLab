@@ -9,6 +9,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>SensorLab – UFT</title>
   <link rel="manifest" href="manifest.webmanifest">
+  <script>/* guarda o convite de instalação do navegador (Chrome, Edge) para o botão da tela inicial */
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.slConvite=e;window.dispatchEvent(new Event("sl-convite"))});</script>
   <link rel="icon" type="image/png" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <script>(function(){var t="escuro";try{var p=localStorage.getItem("sensorlab_tema")||"auto";t=p==="auto"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"escuro":"claro"):p;}catch(e){}document.documentElement.setAttribute("data-theme",t);})();</script>
@@ -1798,6 +1800,16 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
   font: inherit; font-size: var(--md-type-body-medium); text-align: left; box-shadow: var(--sl-shadow);
 }
 .home-search svg { width: 20px; height: 20px; flex-shrink: 0; }
+.home-instalar { display: flex; align-items: center; gap: 12px; padding: 10px 6px 10px 14px; margin-bottom: 12px; border-radius: var(--md-shape-md); background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+.home-instalar.hidden { display: none; }
+.home-instalar p { flex: 1; min-width: 0; margin: 0; font-size: var(--md-type-body-small); line-height: 1.4; }
+.home-instalar p strong { display: block; font-size: var(--md-type-label-large); }
+.home-instalar .btn-filled { flex-shrink: 0; }
+.home-instalar-x { flex-shrink: 0; width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; border-radius: 50%; }
+:root[data-theme="contraste"] .home-instalar { border: 2px solid currentColor; }
+.inst-passos { margin: 10px 0 0; padding-left: 22px; line-height: 1.6; font-size: var(--md-type-body-medium); }
+.inst-passos li { margin-bottom: 8px; }
+.inst-nota { margin-top: 12px; font-size: var(--md-type-body-small); line-height: 1.5; color: var(--md-sys-color-on-surface-variant); }
 .home-grid { display: grid; gap: 12px; }
 .home-grid > .m3-card { margin-bottom: 0; }
 
@@ -2179,6 +2191,11 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
         <span>Buscar módulo, termo ou satélite</span>
       </button>
+      <div class="home-instalar hidden" id="home-instalar" role="group" aria-label="Instalação do aplicativo">
+        <p><strong>Instale o SensorLab</strong>Ícone próprio e uso sem internet.</p>
+        <button type="button" class="btn-filled" onclick="instalarApp()">Instalar</button>
+        <button type="button" class="home-instalar-x" aria-label="Dispensar o aviso de instalação" onclick="instalarDispensar()">×</button>
+      </div>
       <div class="home-grid">
         <section class="m3-card home-card hidden" id="home-turma" aria-labelledby="home-turma-title"></section>
         <section class="home-hero" id="home-hero" aria-labelledby="home-hero-title"></section>
@@ -2192,8 +2209,10 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
         <button type="button" class="btn-text" onclick="showPage('teacher')">Área do professor</button>
         <span aria-hidden="true">·</span>
         <button type="button" class="btn-text" onclick="openWelcome(true)">Rever a apresentação</button>
+        <span aria-hidden="true" class="inst-link">·</span>
+        <button type="button" class="btn-text inst-link" onclick="instalarApp()">Instalar aplicativo</button>
         <span aria-hidden="true">·</span>
-        <button type="button" class="btn-text" onclick="openAboutSheet()">Sobre o SensorLab · versão 1.7.1</button>
+        <button type="button" class="btn-text" onclick="openAboutSheet()">Sobre o SensorLab · versão 1.8.0</button>
       </p>
     </div>
 
@@ -2230,7 +2249,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
           <input id="copia-arq" type="file" accept=".json,application/json" class="hidden" aria-label="Arquivo da cópia de segurança">
         </div>
       </div>
-      <p class="trail-about"><button type="button" class="btn-text" onclick="openAboutSheet()">Sobre o SensorLab · versão 1.7.1</button></p>
+      <p class="trail-about"><button type="button" class="btn-text" onclick="openAboutSheet()">Sobre o SensorLab · versão 1.8.0</button></p>
     </div>
 
     <!-- ===== ABA ESPECTRO ===== -->
@@ -3244,7 +3263,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
       <img src="icons/icon-192.png" alt="" width="56" height="56" class="about-logo" onerror="this.style.display='none'">
       <div>
         <h2 id="about-title">SensorLab – UFT</h2>
-        <p class="about-sub">Laboratório digital de Sensoriamento Remoto e SIG · versão 1.7.1 · dezembro de 2026</p>
+        <p class="about-sub">Laboratório digital de Sensoriamento Remoto e SIG · versão 1.8.0 · dezembro de 2026</p>
       </div>
       <button type="button" class="icon-btn about-close" data-close-about aria-label="Fechar">✕</button>
     </div>
@@ -3289,7 +3308,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
 
     <section class="about-sec">
       <h3>Como citar</h3>
-      <p class="about-cite">SANTOS, Jacinto Pereira. <strong>SensorLab – UFT</strong>: laboratório digital de sensoriamento remoto e SIG. Versão 1.7.1. Gurupi: Universidade Federal do Tocantins, 2026. Aplicativo educacional.</p>
+      <p class="about-cite">SANTOS, Jacinto Pereira. <strong>SensorLab – UFT</strong>: laboratório digital de sensoriamento remoto e SIG. Versão 1.8.0. Gurupi: Universidade Federal do Tocantins, 2026. Aplicativo educacional.</p>
       <p><button type="button" class="btn-text about-link" onclick="copyCitation()">Copiar referência</button></p>
     </section>
 
@@ -3343,6 +3362,15 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
   </div>
 </div>
 
+<div id="inst-sheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="inst-title">
+  <div class="sheet-scrim" data-close></div>
+  <div class="sheet-panel">
+    <h2 id="inst-title">Instalar o SensorLab</h2>
+    <div id="inst-corpo"></div>
+    <button type="button" class="btn-filled btn-full" style="margin-top:14px;" data-close>Entendi</button>
+  </div>
+</div>
+
 <div id="theme-sheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="theme-sheet-title">
   <div class="sheet-scrim" data-close></div>
   <div class="sheet-panel">
@@ -3355,7 +3383,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
       <label class="theme-opt"><input type="radio" name="tema" value="contraste"><span><strong>Alto contraste</strong><small>Preto sobre branco, bordas reforçadas</small></span><span class="theme-swatch" style="background:linear-gradient(135deg,#FFFFFF 50%,#000000 50%);"></span></label>
     </div>
     <button type="button" class="btn-filled btn-full" style="margin-top:6px;" data-close>Fechar</button>
-    <p style="margin-top:12px;font-size:var(--md-type-body-small);color:var(--md-sys-color-on-surface-variant);text-align:center;">SensorLab versão 1.7.1 · dezembro de 2026</p>
+    <p style="margin-top:12px;font-size:var(--md-type-body-small);color:var(--md-sys-color-on-surface-variant);text-align:center;">SensorLab versão 1.8.0 · dezembro de 2026</p>
   </div>
 </div>
 
@@ -7067,7 +7095,7 @@ function closeAboutSheet(fromPop){
   if (aboutReturnFocus && aboutReturnFocus.focus) aboutReturnFocus.focus();
 }
 function copyCitation(){
-  const t = 'SANTOS, Jacinto Pereira. SensorLab – UFT: laboratório digital de sensoriamento remoto e SIG. Versão 1.7.1. Gurupi: Universidade Federal do Tocantins, 2026. Aplicativo educacional.';
+  const t = 'SANTOS, Jacinto Pereira. SensorLab – UFT: laboratório digital de sensoriamento remoto e SIG. Versão 1.8.0. Gurupi: Universidade Federal do Tocantins, 2026. Aplicativo educacional.';
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => snack('Referência copiada.')).catch(() => prompt('Copie a referência:', t));
 }
 document.querySelectorAll('[data-close-about]').forEach(el => el.addEventListener('click', () => closeAboutSheet()));
@@ -7096,6 +7124,76 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
         });
     }).catch(() => {}));
 }
+// ---------- Instalar o aplicativo ----------
+const INST_KEY = 'sensorlab_instalar_dispensado';
+const instInstalado = () => navigator.standalone === true || ['standalone', 'minimal-ui', 'window-controls-overlay'].some(m => window.matchMedia && matchMedia(`(display-mode: ${m})`).matches);
+function instAparelho(ua = navigator.userAgent, toque = navigator.maxTouchPoints || 0){
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && toque > 1), android = /Android/.test(ua);
+  if (/FBAN|FBAV|Instagram|WhatsApp|Line\/|; wv\)/.test(ua)) return 'interno';
+  if (ios) return 'ios';
+  if (android) return /Firefox/.test(ua) ? 'android-firefox' : /SamsungBrowser/.test(ua) ? 'android-samsung' : 'android';
+  if (/Edg\//.test(ua)) return 'edge';
+  if (/Firefox/.test(ua)) return 'firefox';
+  if (/Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium/.test(ua)) return 'mac-safari';
+  return 'chrome';
+}
+const INST_PASSOS = {
+  interno: ['O link foi aberto dentro de outro aplicativo, e dali não dá para instalar.', ['Toque no menu (⋮ ou ⋯) no canto da tela.', 'Escolha <strong>Abrir no navegador</strong> (Chrome ou Safari).', 'Na tela inicial do SensorLab, toque de novo em <strong>Instalar</strong>.']],
+  ios: ['No iPhone e no iPad, a instalação é feita pelo menu do navegador.', ['Toque em <strong>Compartilhar</strong> (quadrado com uma seta para cima). Se não aparecer, procure no menu <strong>⋯</strong>.', 'Role a lista e toque em <strong>Adicionar à Tela de Início</strong>.', 'Confirme em <strong>Adicionar</strong>.']],
+  android: ['Instale pelo menu do navegador.', ['Toque no menu <strong>⋮</strong>, no canto superior direito.', 'Toque em <strong>Adicionar à tela inicial</strong> ou <strong>Instalar aplicativo</strong>.', 'Confirme em <strong>Instalar</strong>.']],
+  'android-samsung': ['Instale pelo menu do Samsung Internet.', ['Toque no menu <strong>☰</strong>, na parte de baixo da tela.', 'Toque em <strong>Adicionar página a</strong> e depois em <strong>Tela inicial</strong>.', 'Confirme.']],
+  'android-firefox': ['Instale pelo menu do Firefox.', ['Toque no menu <strong>⋮</strong>.', 'Toque em <strong>Instalar</strong> ou <strong>Adicionar à tela inicial</strong>.', 'Confirme.']],
+  chrome: ['Instale pelo navegador.', ['Clique no ícone de instalação (monitor com uma seta), no lado direito da barra de endereço.', 'Se ele não aparecer, abra o menu <strong>⋮</strong> e procure <strong>Instalar página como app</strong>.', 'Confirme em <strong>Instalar</strong>.']],
+  edge: ['Instale pelo navegador.', ['Clique no ícone de instalação, no lado direito da barra de endereço.', 'Se ele não aparecer, abra o menu <strong>⋯</strong>, <strong>Aplicativos</strong>, e escolha <strong>Instalar este site como um aplicativo</strong>.', 'Confirme em <strong>Instalar</strong>.']],
+  'mac-safari': ['Instale pelo Safari.', ['Abra o menu <strong>Arquivo</strong>.', 'Escolha <strong>Adicionar ao Dock</strong>.', 'Confirme em <strong>Adicionar</strong>.']],
+  firefox: ['O Firefox no computador pode não oferecer a instalação.', ['Abra o SensorLab no <strong>Chrome</strong> ou no <strong>Edge</strong>.', 'Na tela inicial, clique em <strong>Instalar</strong>.']]
+};
+let instRetorno = null;
+function instPassosHTML(ap){
+  const [intro, passos] = INST_PASSOS[ap] || INST_PASSOS.chrome;
+  return `<p>${intro}</p><ol class="inst-passos">${passos.map(x => `<li>${x}</li>`).join('')}</ol>
+    <p class="inst-nota">Já instalou? Procure o ícone do SensorLab na tela inicial ou na lista de aplicativos.</p>
+    ${ap === 'ios' || ap === 'mac-safari' ? '<p class="inst-nota">Já fez atividades aqui? Antes de instalar, abra a <strong>Trilha</strong> e toque em <strong>Salvar cópia</strong>. O aplicativo instalado pode começar sem o seu progresso; use <strong>Restaurar cópia</strong> nele.</p>' : ''}`;
+}
+function instAbrir(){
+  const sh = document.getElementById('inst-sheet');
+  document.getElementById('inst-corpo').innerHTML = instPassosHTML(instAparelho());
+  instRetorno = document.activeElement;
+  sh.classList.remove('hidden'); sh.querySelector('.sheet-panel').scrollTop = 0;
+  slSheetOpened('inst-sheet', instFechar);
+  sh.querySelector('button[data-close]').focus();
+}
+function instFechar(fromPop){
+  const sh = document.getElementById('inst-sheet'); if (sh.classList.contains('hidden')) return;
+  sh.classList.add('hidden');
+  if (fromPop !== true) slSheetClosed('inst-sheet');
+  if (instRetorno && instRetorno.focus) instRetorno.focus();
+}
+document.querySelectorAll('#inst-sheet [data-close]').forEach(el => el.addEventListener('click', () => instFechar()));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') instFechar(); });
+async function instalarApp(){
+  const ev = window.slConvite;
+  if (!ev) return instAbrir();
+  window.slConvite = null; // o convite do navegador só vale uma vez
+  try { await ev.prompt(); await ev.userChoice; } catch(e) { instAbrir(); }
+  instAtualizar();
+}
+function instalarDispensar(){
+  try { localStorage.setItem(INST_KEY, '1'); } catch(e) {}
+  instAtualizar(); snack('Para instalar depois, use “Instalar aplicativo” no fim da tela inicial.');
+  const l = document.querySelector('button.inst-link'); if (l) l.focus({ preventScroll: true });
+}
+let instFeito = false;
+function instAtualizar(){
+  const fora = instInstalado() || instFeito || location.protocol === 'file:';
+  let disp = false; try { disp = localStorage.getItem(INST_KEY) === '1'; } catch(e) {}
+  document.getElementById('home-instalar').classList.toggle('hidden', fora || disp);
+  document.querySelectorAll('.inst-link').forEach(el => el.classList.toggle('hidden', fora));
+}
+window.addEventListener('sl-convite', instAtualizar);
+window.addEventListener('appinstalled', () => { instFeito = true; window.slConvite = null; instAtualizar(); snack('SensorLab instalado. Procure o ícone na tela inicial ou na lista de aplicativos.'); });
+instAtualizar();
+
 // ================================================================
 //  INÍCIO · BUSCA · TERMOS DO GLOSSÁRIO · BOAS-VINDAS · inicialização
 // ================================================================
