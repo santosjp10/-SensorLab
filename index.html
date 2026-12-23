@@ -1384,6 +1384,28 @@ canvas { max-width: 100%; height: auto; border-radius: var(--md-shape-md); }
   scroll-margin-bottom: calc(var(--nav-h) + var(--safe-bottom) + 16px);
 }
 :root[data-theme="contraste"] .felt-cta { background: #000; color: #FFF; box-shadow: none; }
+/* Confronto entre alunos */
+.dl-card { display: flex; flex-direction: column; gap: 12px; } .dl-card.hidden { display: none; }
+#confronto { scroll-margin-top: 130px; } #dlTit { margin: 0; } #dlTit:focus { outline: none; }
+.dl-card .m3-card-subtitle { margin: 0; }
+.dl-acts { display: flex; flex-wrap: wrap; gap: 8px; } .dl-acts > button { flex: 1 1 auto; }
+.dl-cod { text-transform: uppercase; font-weight: 700; letter-spacing: .04em; } .dl-cod::placeholder { text-transform: none; font-weight: 400; letter-spacing: 0; }
+.dl-conv, .dl-qr canvas { width: min(260px, 100%); height: auto; image-rendering: pixelated; border-radius: 12px; }
+.dl-grande { font-size: 32px; font-weight: 800; letter-spacing: .03em; line-height: 1.1; }
+.dl-a { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box; }
+.dl-card .dl-aviso { padding: 10px 12px; border-radius: 12px; background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.dl-podio, .dl-resto { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; } .dl-resto { gap: 0; }
+.dl-podio li { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--md-sys-color-outline-variant); }
+.dl-podio li > b { font-size: 22px; } .dl-podio small { display: block; font-size: 12px; } .dl-podio .p1 { background: #E2B84B; color: #1E1A12; border-color: #8A6416; }
+.dl-podio span { min-width: 0; overflow-wrap: anywhere; } .dl-podio .dl-n { text-align: right; font-variant-numeric: tabular-nums; max-width: 150px; }
+.dl-resto li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 2px; border-top: 1px solid var(--md-sys-color-outline-variant); font-size: 14px; font-variant-numeric: tabular-nums; } .dl-resto li span:last-child { white-space: nowrap; } .dl-resto li span:first-child { overflow-wrap: anywhere; }
+.dl-sub { font-weight: 700; font-size: 14px; } .dl-det summary { cursor: pointer; font-weight: 700; min-height: 44px; display: list-item; line-height: 44px; }
+.dl-rol { overflow-x: auto; } .dl-det table { width: 100%; border-collapse: collapse; font-size: 13px; } .dl-det :is(th, td) { text-align: left; vertical-align: top; padding: 8px 8px 8px 0; border-top: 1px solid var(--md-sys-color-outline-variant); min-width: 84px; } .dl-det td small { display: block; font-size: 12px; }
+.ds-zap { display: flex; align-items: center; justify-content: center; text-decoration: none; margin: 6px 0; } .ds-dica { font-size: 13px; }
+.dl-qr { text-align: center; } .dl-qr.hidden { display: none; }
+:root[data-theme="contraste"] .dl-card .dl-aviso { background: #FFF; color: #000; border: 2px solid #000; }
+.dl-card .poe-label { margin: 0; }
+:root[data-theme="contraste"] .dl-podio .p1 { background: #FFF; color: #000; border: 3px solid #000; }
 /* Desafio da Safra */
 .ds-modo { margin-bottom: 12px; }
 .ds-modo button { flex: 1; }
@@ -2259,7 +2281,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
         <span aria-hidden="true" class="inst-link">·</span>
         <button type="button" class="btn-text inst-link" onclick="instalarApp()">Instalar aplicativo</button>
         <span aria-hidden="true">·</span>
-        <button type="button" class="btn-text" onclick="openAboutSheet()">Sobre o SensorLab · versão 1.10.0</button>
+        <button type="button" class="btn-text" onclick="openAboutSheet()">Sobre o SensorLab · versão 1.11.0</button>
       </p>
     </div>
 
@@ -2296,7 +2318,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
           <input id="copia-arq" type="file" accept=".json,application/json" class="hidden" aria-label="Arquivo da cópia de segurança">
         </div>
       </div>
-      <p class="trail-about"><button type="button" class="btn-text" onclick="openAboutSheet()">Sobre o SensorLab · versão 1.10.0</button></p>
+      <p class="trail-about"><button type="button" class="btn-text" onclick="openAboutSheet()">Sobre o SensorLab · versão 1.11.0</button></p>
     </div>
 
     <!-- ===== ABA ESPECTRO ===== -->
@@ -2412,6 +2434,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
 
     <!-- ===== ABA JOGO ===== -->
     <div id="game" class="tab-content">
+      <section id="confronto" class="m3-card dl-card" aria-labelledby="dlTit"></section>
       <h2 class="section-title">🃏 Trunfo dos Satélites</h2>
       <div class="seg-mini ds-modo" id="jogoModo" role="group" aria-label="Modo de jogo">
         <button type="button" data-m="desafio" aria-pressed="true">Desafio da Safra</button>
@@ -3315,7 +3338,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
       <img src="icons/icon-192.png" alt="" width="56" height="56" class="about-logo" onerror="this.style.display='none'">
       <div>
         <h2 id="about-title">SensorLab – UFT</h2>
-        <p class="about-sub">Laboratório digital de Sensoriamento Remoto e SIG · versão 1.10.0 · dezembro de 2026</p>
+        <p class="about-sub">Laboratório digital de Sensoriamento Remoto e SIG · versão 1.11.0 · dezembro de 2026</p>
       </div>
       <button type="button" class="icon-btn about-close" data-close-about aria-label="Fechar">✕</button>
     </div>
@@ -3360,7 +3383,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
 
     <section class="about-sec">
       <h3>Como citar</h3>
-      <p class="about-cite">SANTOS, Jacinto Pereira. <strong>SensorLab – UFT</strong>: laboratório digital de sensoriamento remoto e SIG. Versão 1.10.0. Gurupi: Universidade Federal do Tocantins, 2026. Aplicativo educacional.</p>
+      <p class="about-cite">SANTOS, Jacinto Pereira. <strong>SensorLab – UFT</strong>: laboratório digital de sensoriamento remoto e SIG. Versão 1.11.0. Gurupi: Universidade Federal do Tocantins, 2026. Aplicativo educacional.</p>
       <p><button type="button" class="btn-text about-link" onclick="copyCitation()">Copiar referência</button></p>
     </section>
 
@@ -3435,7 +3458,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
       <label class="theme-opt"><input type="radio" name="tema" value="contraste"><span><strong>Alto contraste</strong><small>Preto sobre branco, bordas reforçadas</small></span><span class="theme-swatch" style="background:linear-gradient(135deg,#FFFFFF 50%,#000000 50%);"></span></label>
     </div>
     <button type="button" class="btn-filled btn-full" style="margin-top:6px;" data-close>Fechar</button>
-    <p style="margin-top:12px;font-size:var(--md-type-body-small);color:var(--md-sys-color-on-surface-variant);text-align:center;">SensorLab versão 1.10.0 · dezembro de 2026</p>
+    <p style="margin-top:12px;font-size:var(--md-type-body-small);color:var(--md-sys-color-on-surface-variant);text-align:center;">SensorLab versão 1.11.0 · dezembro de 2026</p>
   </div>
 </div>
 
@@ -4008,7 +4031,8 @@ function downloadReport(){
 }
 function resetProgress(){
   if (!confirm('Apagar todo o progresso salvo neste aparelho?')) return;
-  PROG = progDefault();
+  PROG = progDefault(); dlMem = null; try { localStorage.removeItem(DL_KEY); } catch(e) {}
+  if (DS && DS.duelo) { DS = null; dsRender(); } dlRender();
   Object.keys(poeView).forEach(k => delete poeView[k]); Object.keys(poeDraft).forEach(k => delete poeDraft[k]);
   slSave(); MODULES.forEach(renderActivity); renderTrail(); snack('Progresso apagado.');
 }
@@ -4839,9 +4863,9 @@ const dsBox = document.getElementById('desafio');
 const dsProg = () => (PROG.game.des = PROG.game.des || { n:0, melhor:0, ult:0, erros:{} });
 const dsPontos = () => DS.log.reduce((s, l) => s + l.total, 0);
 const dsInd = i => DS.imp.i === i && DS.i >= 3 ? DS.imp.crit : null;
-function dsIniciar(cod){
-  DS = Object.assign(dsMontar(cod || dsNovoCodigo()), { i:0, usadas:[], esc:null, mot:null, ouro:null, ouroNesta:false, log:[], fase:'jogo', t0:Date.now() });
-  dsRender(true);
+function dsIniciar(cod, duelo, semTela){
+  DS = Object.assign(dsMontar(cod || dsNovoCodigo()), { i:0, usadas:[], esc:null, mot:null, ouro:null, ouroNesta:false, log:[], fase:'jogo', t0:duelo ? duelo.t0 : Date.now(), duelo:duelo || null });
+  if (!semTela) dsRender(true);
 }
 function dsFicha(c){
   const v = [fmtRes(c.resolucao), c.bandas + (c.bandas === 1 ? ' banda' : ' bandas'), c.revCurta || fmtRev(c.revisit), c.faixaCurta || fmtBR(c.faixa, 1) + ' km'];
@@ -4874,7 +4898,7 @@ function dsRender(foco){
   }
   if (DS.fase === 'fim') return dsFim();
   const m = DS.mis[DS.i], res = DS.fase === 'res' ? DS.log[DS.i] : null;
-  let h = `<div class="felt"><div class="felt-head"><div class="felt-title">Desafio da Safra</div><strong class="ds-pts" aria-live="polite">${dsPontos()} ${dsPontos() === 1 ? 'ponto' : 'pontos'}</strong></div>${dsTrilho()}${dsMissaoHTML(m, DS.i)}`;
+  let h = `<div class="felt"><div class="felt-head"><div class="felt-title">${DS.duelo ? DS.duelo.cod : 'Desafio da Safra'}</div><strong class="ds-pts" aria-live="polite">${dsPontos()} ${dsPontos() === 1 ? 'ponto' : 'pontos'}</strong></div>${dsTrilho()}${dsMissaoHTML(m, DS.i)}`;
   if (!res) {
     const prox = DS.mis.map((q, i) => ({ q, i })).filter(x => x.i > DS.i);
     if (prox.length) h += `<div class="felt-box ds-prox"><strong>Ainda vêm:</strong><ol start="${DS.i + 2}">${prox.map(x => `<li><b>${x.q.titulo}.</b> ${x.q.curto}.${dsInd(x.i) ? ` <span class="ds-imp" style="display:block;"><strong>Imprevisto: ${DS_IMPREVISTOS[DS.imp.k].titulo}</strong> ${DS_IMPREVISTOS[DS.imp.k].texto}</span>` : ''}</li>`).join('')}</ol></div>`;
@@ -4904,19 +4928,24 @@ function dsPronto(){ document.getElementById('dsOk').disabled = DS.esc == null |
 function dsFoco(id){ const el = document.getElementById(id); if (el && document.getElementById('game').classList.contains('active')) { el.focus({ preventScroll:true }); dsBox.scrollIntoView({ behavior:'smooth', block:'start' }); } }
 function dsConfirmar(){
   if (DS.fase !== 'jogo' || DS.esc == null || DS.mot == null) return;
+  if (DS.duelo) { DS.duelo.j.push(`${DS.esc}${DS.mot}${DS.ouro == null && DS.ouroNesta ? 1 : 0}`); if (DS.i === 4) DS.duelo.fim = Date.now(); dlGravar(); }
+  dsRegistrar(); PROG.game.rounds++; slSave(); dsRender();
+  const b = dsBox.querySelector('.felt-banner'); if (b) b.scrollIntoView({ behavior:'smooth', block:'center' });
+}
+function dsRegistrar(){
   const m = DS.mis[DS.i], r = dsAvalia(DS.mao[DS.esc], m, dsInd(DS.i)), mot = DS.ops[DS.i][DS.mot] === m.motivo, ouro = DS.ouro == null && DS.ouroNesta;
   if (ouro) DS.ouro = DS.i;
   DS.log.push({ c:DS.esc, pts:r.pts, mot, ouro, total:(r.pts + (mot ? 1 : 0)) * (ouro ? 2 : 1), itens:r.itens, carta:r.carta });
-  DS.usadas.push(DS.esc); DS.fase = 'res'; PROG.game.rounds++; slSave(); dsRender();
-  const b = dsBox.querySelector('.felt-banner'); if (b) b.scrollIntoView({ behavior:'smooth', block:'center' });
+  DS.usadas.push(DS.esc); DS.fase = 'res'; if (DS.i === 4) DS.seg = Math.max(0, Math.round(((DS.duelo && DS.duelo.fim || Date.now()) - DS.t0) / 1000));
 }
 function dsProxima(){
   if (DS.i === 4) {
-    DS.seg = Math.round((Date.now() - DS.t0) / 1000); DS.plano = dsMelhorPlano(DS.mao, DS.mis, DS.imp); DS.fase = 'fim';
+    DS.plano = dsMelhorPlano(DS.mao, DS.mis, DS.imp); DS.fase = 'fim';
     const d = dsProg(), pct = Math.round(dsPontos() / DS.plano.total * 100);
     d.n++; d.ult = pct; d.melhor = Math.max(d.melhor, pct);
     DS.log.forEach((l, i) => { if (l.pts < 2 || !l.mot) d.erros[DS.mis[i].id] = (d.erros[DS.mis[i].id] || 0) + 1; });
-    slSave(); dsRender(); dsFoco('dsFimTit'); return;
+    if (DS.duelo) dlFechar();
+    slSave(); dsRender(); dlRender(); dsFoco('dsFimTit'); return;
   }
   DS.i++; DS.esc = DS.mot = null; DS.ouroNesta = false; DS.fase = 'jogo'; dsRender(true);
 }
@@ -4929,13 +4958,15 @@ function dsFim(){
   dsBox.innerHTML = `<div class="felt"><h3 class="felt-title" id="dsFimTit" tabindex="-1">Fim da safra</h3>
     <div class="felt-score"><div class="felt-tile"><div><span>Seus pontos</span><strong>${pts} de ${P.total}</strong></div></div><div class="felt-tile"><div><span>Justificativas</span><strong>${mot} de 5</strong></div></div></div>
     <p class="ds-nota">${fala} O máximo considera a melhor distribuição destas sete cartas.</p>
+    ${DS.duelo ? dlFimHTML() : ''}
     <div class="felt-box ds-tab"><table><caption>Sua partida e a melhor distribuição</caption><thead><tr><th scope="col">Missão</th><th scope="col">Você</th><th scope="col">Melhor plano</th></tr></thead><tbody>${DS.log.map((l, i) => `<tr><th scope="row">${DS.mis[i].titulo}</th><td>${DS.mao[l.c].nome} <b>${l.pts}</b></td><td>${P.N[i][P.plano[i]] > l.pts ? `${DS.mao[P.plano[i]].nome} <b>${P.N[i][P.plano[i]]}</b>` : '<span>mesma nota</span>'}</td></tr>`).join('')}</tbody></table>
     <div>${ganho ? `<strong>A troca que mais renderia:</strong> ${DS.mao[P.plano[ganho.i]].nome} em “${DS.mis[ganho.i].titulo}”, no lugar de ${DS.mao[DS.log[ganho.i].c].nome}.` : '<strong>Distribuição perfeita:</strong> cada carta rendeu o máximo possível.'}</div>
     ${DS.ouro == null ? '<div>Você não usou a ficha de ouro. Ela sempre soma pontos: na próxima, aposte na missão de que tiver mais certeza.</div>' : ''}</div>
     ${rever.length ? `<div class="felt-box tip"><strong>Para rever</strong><div class="ds-rever">${rever.map(id => `<button type="button" class="felt-ghost" data-mod="${id}">${nomeMod(id)}</button>`).join('')}</div></div>` : ''}
-    <button type="button" class="felt-cta" id="dsNova">Nova partida</button><button type="button" class="felt-ghost" id="dsRep">Repetir com as mesmas cartas</button></div>`;
+    <button type="button" class="felt-cta" id="dsNova">${DS.duelo ? 'Jogar sozinho' : 'Nova partida'}</button><button type="button" class="felt-ghost" id="dsRep">Repetir com as mesmas cartas</button></div>`;
+  if (DS.duelo) dlFimLigar();
   document.getElementById('dsNova').addEventListener('click', () => dsIniciar());
-  document.getElementById('dsRep').addEventListener('click', () => dsIniciar(DS.cod));
+  document.getElementById('dsRep').addEventListener('click', () => { if (!DS.duelo) return dsIniciar(DS.cod); DL.criada = false; dlEntrar(DS.duelo.cod); dlRender(true); });
   dsBox.querySelectorAll('[data-mod]').forEach(b => b.addEventListener('click', () => { const x = MODULES.find(q => q.id === b.dataset.mod); showPage(x ? x.tab : b.dataset.mod); }));
 }
 function jogoModo(m){
@@ -4943,6 +4974,209 @@ function jogoModo(m){
   document.querySelectorAll('#jogoModo button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
 }
 document.querySelectorAll('#jogoModo button').forEach(b => b.addEventListener('click', () => jogoModo(b.dataset.m)));
+// ================================================================
+//  CONFRONTO — mesma partida para todos, sem servidor
+//  O código (ex.: SOJA-482) é a semente do sorteio. Cada resultado leva as
+//  jogadas, e o pódio recalcula os pontos a partir delas.
+//  Links: #duelo=SOJA-482 (jogar) e #resultado=<dados> (somar ao pódio)
+// ================================================================
+const DL_KEY = 'sensorlab_confronto', DL_PALAVRAS = ['SOJA','MILHO','ARROZ','FAVA','CACAU','CANA','TRIGO','SORGO','CAJU','PEQUI','BURITI','MANGA','COCO','UMBU','ABACAXI','GIRASSOL'];
+const dlBox = document.getElementById('confronto');
+const DL = { tela:'menu', cod:'', ver:'', msg:'' };
+let dlMem = null;
+function dlDados(){
+  if (dlMem) return dlMem;
+  let o = {}; try { o = JSON.parse(localStorage.getItem(DL_KEY)) || {}; } catch(e) {}
+  const ob = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+  return dlMem = { tent:ob(o.tent), res:ob(o.res), eq:typeof o.eq === 'string' ? o.eq.slice(0, 24) : '', jogo:o.jogo && dlCodigo(o.jogo.cod) && Array.isArray(o.jogo.j) ? o.jogo : null };
+}
+function dlGravar(){
+  const k = Object.keys(dlMem.res); if (k.length > 12) k.slice(0, k.length - 12).forEach(c => delete dlMem.res[c]);
+  try { localStorage.setItem(DL_KEY, JSON.stringify(dlMem)); } catch(e) {}
+}
+function dlCodigo(t){
+  const m = String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '').match(/^([A-Z]+)(\d{3})$/);
+  return m && DL_PALAVRAS.includes(m[1]) ? m[1] + '-' + m[2] : '';
+}
+const dlNovoCodigo = () => DL_PALAVRAS[Math.floor(Math.random() * DL_PALAVRAS.length)] + '-' + (100 + Math.floor(Math.random() * 900));
+const dlHash = t => { let h = 2166136261; for (const c of t) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16).padStart(8, '0'); };
+const dlMesas = {};
+function dlMesa(cod){ // a assinatura muda se cartas, missões ou critérios mudarem entre versões do aplicativo
+  if (dlMesas[cod]) return dlMesas[cod];
+  const p = dsMontar(cod), P = dsMelhorPlano(p.mao, p.mis, p.imp);
+  return dlMesas[cod] = { p, P, sig:dlHash(JSON.stringify([p.mis.map(m => m.id), p.mao.map(c => c.id), p.imp.i, p.imp.k, P.N, p.ops])).slice(0, 5) };
+}
+const dlTempo = s => s >= 3600 ? `${Math.floor(s / 3600)} h ${Math.floor(s % 3600 / 60)} min` : s >= 60 ? `${Math.floor(s / 60)} min ${s % 60} s` : `${s} s`;
+const dlLink = (k, v) => (/^file:/.test(location.href) ? 'https://santosjp10.github.io/-SensorLab/' : location.href.split('#')[0].split('?')[0]) + '#' + k + '=' + v;
+const dlPts = n => n + (n === 1 ? ' ponto' : ' pontos');
+
+// ---- Resultado: gerar e ler ----
+function dlGerar(r){ const c = b64uEnc(JSON.stringify([1, r.cod, r.sig, r.nome, r.eq, r.j.join(''), r.seg, r.tent, r.quando])); return c + dlHash(c).slice(0, 6); }
+function dlLerResultado(t){
+  try {
+    const c = t.slice(0, -6); if (dlHash(c).slice(0, 6) !== t.slice(-6)) return { erro:'incompleto' };
+    const v = JSON.parse(b64uDec(c)), cod = dlCodigo(v[1]);
+    if (v[0] !== 1 || !cod || !/^([0-6][0-2][01]){5}$/.test(v[5])) return { erro:'incompleto' };
+    const M = dlMesa(cod); if (M.sig !== v[2]) return { erro:'versao' };
+    const j = v[5].match(/.../g), cartas = j.map(x => x[0]); if (new Set(cartas).size < 5 || j.filter(x => x[2] === '1').length > 1) return { erro:'incompleto' };
+    const mis = j.map((x, i) => { const pts = M.P.N[i][+x[0]], mot = M.p.ops[i][+x[1]] === M.p.mis[i].motivo; return { carta:M.p.mao[+x[0]].nome, pts, mot, ouro:x[2] === '1', total:(pts + (mot ? 1 : 0)) * (x[2] === '1' ? 2 : 1) }; });
+    const n = (x, max) => Math.min(max, Math.max(0, Math.floor(+x || 0)));
+    return { cod, raw:t, nome:String(v[3] || '').slice(0, 40).trim() || 'Sem nome', eq:String(v[4] || '').slice(0, 24).trim(), seg:n(v[6], 999999), tent:Math.max(1, n(v[7], 99)), quando:n(v[8], 1e9), mis, pts:mis.reduce((s, m) => s + m.total, 0), mot:mis.filter(m => m.mot).length, max:M.P.total };
+  } catch(e) { return { erro:'incompleto' }; }
+}
+function dlSomar(texto){ // aceita uma conversa inteira colada
+  const D = dlDados(), R = { novos:0, repetidos:0, incompleto:0, versao:0, cods:[] };
+  (texto.match(/resultado=[A-Za-z0-9_-]+/g) || []).forEach(x => {
+    const r = dlLerResultado(x.slice(10)); if (r.erro) { R[r.erro]++; return; }
+    if (!R.cods.includes(r.cod)) R.cods.push(r.cod);
+    const L = D.res[r.cod] || []; delete D.res[r.cod]; D.res[r.cod] = L; // o mais recente vai para o fim
+    if (L.includes(r.raw)) R.repetidos++; else if (L.length < 200) { L.push(r.raw); R.novos++; }
+  });
+  dlGravar(); return R;
+}
+function dlClassificar(cod){
+  const chave = r => (r.nome + '|' + r.eq).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const todos = (dlDados().res[cod] || []).map(dlLerResultado).filter(r => !r.erro && r.cod === cod).sort((a, b) => a.tent - b.tent || a.quando - b.quando);
+  const val = [], rep = [], vistos = {};
+  todos.forEach(r => { const k = chave(r); if (r.tent > 1 || vistos[k]) rep.push(r); else { vistos[k] = 1; val.push(r); } });
+  val.sort((a, b) => b.pts - a.pts || b.mot - a.mot || a.seg - b.seg);
+  val.forEach((r, i) => { const a = val[i - 1]; r.pos = a && a.pts === r.pts && a.mot === r.mot && a.seg === r.seg ? a.pos : i + 1; });
+  return { val, rep };
+}
+
+// ---- Jogo ----
+function dlEntrar(cod){ DL.cod = cod; DL.tela = 'partida'; DL.msg = ''; dlRender(); }
+function dlComecar(){
+  const D = dlDados(), nome = document.getElementById('dlNome').value.trim().slice(0, 40), eq = document.getElementById('dlEq').value.trim().slice(0, 24);
+  if (!nome) { snack('Escreva seu nome: ele aparece no pódio.'); document.getElementById('dlNome').focus(); return; }
+  if (!poeUnlocked('game')) { snack('Antes, registre a previsão do módulo. O tempo só conta depois que você começar.'); const d = document.querySelector('#act-game details'); if (d) d.open = true; document.getElementById('act-game').scrollIntoView({ behavior:'smooth', block:'start' }); return; }
+  if (D.jogo && D.jogo.cod !== DL.cod && !confirm(`Você deixou a partida ${D.jogo.cod} pela metade. Desistir dela e começar ${DL.cod}?`)) return;
+  if (D.jogo && D.jogo.cod === DL.cod) return dlContinuar();
+  PROG.name = nome; const tn = document.getElementById('trailName'); if (tn) tn.value = nome; slSave();
+  D.eq = eq; D.tent[DL.cod] = Math.min(99, (+D.tent[DL.cod] || 0) + 1);
+  D.jogo = { cod:DL.cod, nome, eq, t0:Date.now(), j:[], tent:D.tent[DL.cod] }; dlGravar();
+  DL.tela = 'menu'; jogoModo('desafio'); dsIniciar(DL.cod, D.jogo); dlRender();
+}
+function dlContinuar(){ // refaz as jogadas já confirmadas (página recarregada ou aplicativo fechado)
+  const J = dlDados().jogo; if (!J) return;
+  if (!poeUnlocked('game')) { snack('Registre a previsão do módulo para continuar.'); return; }
+  DL.tela = 'menu'; jogoModo('desafio'); dsIniciar(J.cod, J, true);
+  J.j.slice(0, 5).forEach(x => { DS.esc = +x[0]; DS.mot = +x[1]; DS.ouroNesta = x[2] === '1'; dsRegistrar(); DS.esc = DS.mot = null; DS.ouroNesta = false; if (DS.i < 4) { DS.i++; DS.fase = 'jogo'; } });
+  if (DS.log.length === 5) dsProxima(); else dsRender(true);
+  dlRender();
+}
+function dlFechar(){ // fim da partida: guarda o resultado uma única vez
+  const D = dlDados(), J = DS.duelo;
+  DS.res = dlGerar({ cod:J.cod, sig:dlMesa(J.cod).sig, nome:J.nome, eq:J.eq, j:J.j, seg:DS.seg, tent:J.tent, quando:Math.round(Date.now() / 60000) });
+  D.jogo = null; dlSomar('resultado=' + DS.res);
+}
+function dlTexto(raw){
+  const r = dlLerResultado(raw);
+  return `SensorLab · Desafio da Safra · partida ${r.cod}\n${r.nome}${r.eq ? ' (' + r.eq + ')' : ''}\n${r.pts} de ${r.max} pontos · ${r.mot} de 5 justificativas · ${dlTempo(r.seg)}${r.tent > 1 ? ` · ${r.tent}ª tentativa` : ''}\n${dlLink('resultado', raw)}`;
+}
+function dlFimHTML(){
+  const r = dlLerResultado(DS.res), zap = 'https://wa.me/?text=' + encodeURIComponent(dlTexto(DS.res));
+  return `<div class="felt-box"><strong>Confronto ${r.cod}</strong><div>${escHtml(r.nome)}${r.eq ? ' · ' + escHtml(r.eq) : ''} · tempo ${dlTempo(r.seg)}</div>
+    ${r.tent > 1 ? `<div>Esta foi a sua ${r.tent}ª tentativa neste aparelho. Ela aparece como repetição, fora do pódio.</div>` : ''}
+    <a class="felt-cta ds-zap" id="dlZap" href="${zap}" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+    <div class="ds-dica">Escolha o contato do professor ou o grupo da turma. Nada é enviado sem o seu toque.</div>
+    <div class="ds-rever"><button type="button" class="felt-ghost" id="dlCop">Copiar resultado</button><button type="button" class="felt-ghost" id="dlQr">Mostrar QR do resultado</button><button type="button" class="felt-ghost" id="dlPod">Ver o pódio</button></div>
+    <div id="dlQrBox" class="dl-qr hidden"><canvas role="img" aria-label="QR code com o seu resultado"></canvas><div>O colega aponta a câmera para somar o seu resultado ao pódio dele.</div></div></div>`;
+}
+function dlFimLigar(){
+  const id = x => document.getElementById(x);
+  id('dlCop').addEventListener('click', () => dlCopiar(dlTexto(DS.res), 'Resultado copiado.'));
+  id('dlQr').addEventListener('click', () => { const b = id('dlQrBox'); if (b.classList.toggle('hidden')) return; dlQR(b.querySelector('canvas'), dlLink('resultado', DS.res)); });
+  id('dlPod').addEventListener('click', () => dlPodio(DS.duelo.cod));
+}
+function dlCopiar(t, ok){ (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => snack(ok)).catch(() => prompt('Copie o texto:', t)); }
+function dlQR(cv, txt){
+  const qr = qrcode(0, 'M'); qr.addData(txt); qr.make();
+  const n = qr.getModuleCount(), q = 4, px = Math.max(3, Math.floor(600 / (n + 2 * q))), x = cv.getContext('2d'); cv.width = cv.height = px * (n + 2 * q);
+  x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, cv.width, cv.height); x.fillStyle = '#000000';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) x.fillRect((c + q) * px, (r + q) * px, px, px);
+}
+function dlPodio(cod){ DL.ver = cod || Object.keys(dlDados().res).pop() || ''; DL.tela = 'podio'; DL.msg = ''; dlRender(true); }
+
+// ---- Painel ----
+function dlRender(foco){
+  const D = dlDados(), jogando = DS && DS.duelo && DS.fase !== 'fim';
+  dlBox.classList.toggle('hidden', !!jogando && DL.tela === 'menu');
+  const volta = '<button type="button" class="btn-text" data-dl="menu">Voltar</button>', tit = t => `<h3 class="m3-card-title" id="dlTit" tabindex="-1">${t}</h3>`;
+  let h = '';
+  if (DL.tela === 'menu') h = `${tit('Confronto entre alunos')}<p class="m3-card-subtitle">Todos jogam o Desafio da Safra com as mesmas cartas e missões. Vence quem fizer mais pontos.</p>
+    ${D.jogo && !jogando ? `<button type="button" class="btn-filled btn-full" data-dl="continuar">Continuar a partida ${D.jogo.cod}</button>` : ''}
+    <div class="dl-acts"><button type="button" class="btn-outlined" data-dl="criar">Criar partida</button><button type="button" class="btn-outlined" data-dl="entrar">Entrar com código</button><button type="button" class="btn-outlined" data-dl="podio">Pódio</button></div>`;
+  if (DL.tela === 'entrar') h = `${tit('Entrar em uma partida')}<label class="poe-label" for="dlCod">Código da partida</label>
+    <input id="dlCod" class="m3-input dl-cod" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ex.: SOJA-482" maxlength="14">
+    <div class="dl-acts"><button type="button" class="btn-filled" data-dl="abrir">Abrir partida</button>${volta}</div>`;
+  if (DL.tela === 'partida') { const t = +D.tent[DL.cod] || 0, meio = D.jogo && D.jogo.cod === DL.cod;
+    h = `${tit('Partida ' + DL.cod)}${meio ? '<p class="m3-card-subtitle">Você já começou esta partida. As jogadas confirmadas estão salvas.</p>' : t ? `<p class="m3-card-subtitle dl-aviso">Esta partida já foi jogada neste aparelho. Uma nova tentativa aparece como repetição, fora do pódio.</p>` : '<p class="m3-card-subtitle">São 5 missões. O tempo começa quando você tocar em Começar e serve só para desempate.</p>'}
+    ${DL.criada ? `<div class="turma-gerada"><canvas id="dlConv" class="dl-conv" role="img" aria-label="QR code da partida ${DL.cod}"></canvas><div class="dl-grande">${DL.cod}</div><p class="m3-card-subtitle">Mostre o QR code ou diga o código. Quem quiser jogar preenche os dados abaixo.</p>
+      <div class="turma-acts"><a class="btn-outlined dl-a" href="https://wa.me/?text=${encodeURIComponent(`Desafio da Safra no SensorLab. Código da partida: ${DL.cod}\n${dlLink('duelo', DL.cod)}`)}" target="_blank" rel="noopener">Convidar pelo WhatsApp</a><button type="button" class="btn-outlined" data-dl="copiarLink">Copiar link</button></div></div>` : ''}
+    <label class="poe-label" for="dlNome">Seu nome</label><input id="dlNome" class="m3-input" autocomplete="name" maxlength="40" value="${escHtml(meio ? D.jogo.nome : PROG.name || '')}" ${meio ? 'disabled' : ''}>
+    <label class="poe-label" for="dlEq">Equipe (opcional)</label><input id="dlEq" class="m3-input" autocomplete="off" maxlength="24" value="${escHtml(meio ? D.jogo.eq : D.eq)}" ${meio ? 'disabled' : ''}>
+    <div class="dl-acts"><button type="button" class="btn-filled" data-dl="comecar">${meio ? 'Continuar' : t ? 'Jogar de novo' : 'Começar'}</button>${volta}</div>`; }
+  if (DL.tela === 'podio') h = tit(DL.ver ? 'Pódio · ' + DL.ver : 'Pódio') + dlPodioHTML(volta);
+  dlBox.innerHTML = h;
+  if (DL.tela === 'partida' && DL.criada) dlQR(document.getElementById('dlConv'), dlLink('duelo', DL.cod));
+  if (foco) { const t = document.getElementById('dlTit'); t.focus({ preventScroll:true }); dlBox.scrollIntoView({ behavior:'smooth', block:'start' }); }
+}
+function dlPodioHTML(volta){
+  const D = dlDados(), { val, rep } = DL.ver ? dlClassificar(DL.ver) : { val:[], rep:[] }, outras = Object.keys(D.res).filter(c => c !== DL.ver && D.res[c].length).reverse();
+  let h = DL.msg ? `<p class="m3-card-subtitle dl-aviso" role="status">${DL.msg}</p>` : '';
+  if (val.length) {
+    h += `<ol class="dl-podio">${val.filter(r => r.pos <= 3).slice(0, 5).map(r => `<li class="p${r.pos}"><b>${r.pos}º</b><span><strong>${escHtml(r.nome)}</strong>${r.eq ? `<small>${escHtml(r.eq)}</small>` : ''}</span><span class="dl-n"><strong>${dlPts(r.pts)}</strong><small>${r.mot} de 5 justificativas · ${dlTempo(r.seg)}</small></span></li>`).join('')}</ol>`;
+    const resto = val.filter(r => r.pos > 3 || val.indexOf(r) >= 5); if (resto.length) h += `<ol class="dl-resto">${resto.map(r => `<li><span>${r.pos}º ${escHtml(r.nome)}${r.eq ? ' · ' + escHtml(r.eq) : ''}</span><span>${r.pts} pts · ${r.mot}/5 · ${dlTempo(r.seg)}</span></li>`).join('')}</ol>`;
+    h += `<p class="m3-card-subtitle">Máximo possível: ${val[0].max} pontos. Desempate: justificativas certas e, depois, menor tempo.</p>`;
+    const eq = {}; val.forEach(r => { if (r.eq) { const k = r.eq.toLowerCase(); (eq[k] = eq[k] || { n:r.eq, p:[] }).p.push(r.pts); } });
+    const E = Object.values(eq).map(e => ({ n:e.n, q:e.p.length, m:e.p.reduce((a, b) => a + b, 0) / e.p.length })).sort((a, b) => b.m - a.m);
+    if (E.length > 1) h += `<div class="dl-sub">Equipes, pela média de pontos</div><ol class="dl-resto">${E.map(e => `<li><span>${escHtml(e.n)} (${e.q})</span><span>${fmtBR(e.m, 1)}</span></li>`).join('')}</ol>`;
+    if (val.length > 1) { const T = val.slice(0, 3), M = dlMesa(DL.ver).p;
+      h += `<details class="dl-det"><summary>Missão por missão</summary><div class="dl-rol" tabindex="0" role="region" aria-label="Comparação por missão"><table><thead><tr><th scope="col">Missão</th>${T.map(r => `<th scope="col">${escHtml(r.nome)}</th>`).join('')}</tr></thead><tbody>${M.mis.map((m, i) => { const top = Math.max(...T.map(r => r.mis[i].total)); return `<tr><th scope="row">${m.titulo}</th>${T.map(r => { const x = r.mis[i]; return `<td>${x.total === top ? '<b>' : ''}${dlPts(x.total)}${x.total === top ? '</b>' : ''}<small>${x.carta}${x.ouro ? ' · ficha de ouro' : ''}</small></td>`; }).join('')}</tr>`; }).join('')}</tbody></table></div></details>`; }
+  } else h += `<p class="m3-card-subtitle">Ainda não há resultados. Cole abaixo as mensagens recebidas ou aponte a câmera para o QR do resultado de um colega.</p>`;
+  if (rep.length) h += `<div class="dl-sub">Repetições, fora do pódio</div><ol class="dl-resto">${rep.map(r => `<li><span>${escHtml(r.nome)}</span><span>${r.pts} pts · ${r.tent > 1 ? r.tent + 'ª tentativa' : 'nome repetido'}</span></li>`).join('')}</ol>`;
+  h += `<label class="poe-label" for="dlCola">Somar resultados</label><textarea id="dlCola" class="m3-input" rows="3" placeholder="Cole uma ou várias mensagens do WhatsApp"></textarea>
+    <div class="dl-acts"><button type="button" class="btn-filled" data-dl="somar">Somar ao pódio</button>${val.length ? '<button type="button" class="btn-outlined" data-dl="copiarPodio">Copiar o pódio</button>' : ''}${volta}</div>`;
+  if (outras.length) h += `<div class="dl-sub">Outras partidas neste aparelho</div><div class="dl-acts">${outras.map(c => `<button type="button" class="btn-text" data-ver="${c}">${c} (${D.res[c].length})</button>`).join('')}</div>`;
+  if (DL.ver) h += `<div class="dl-acts"><button type="button" class="btn-text" data-dl="apagar">Apagar os resultados desta partida</button></div>`;
+  return h;
+}
+dlBox.addEventListener('click', ev => {
+  const b = ev.target.closest('[data-dl],[data-ver]'); if (!b) return;
+  if (b.dataset.ver) return dlPodio(b.dataset.ver);
+  const a = b.dataset.dl;
+  if (a === 'menu') { DL.tela = 'menu'; DL.criada = false; dlRender(true); }
+  if (a === 'criar') { DL.criada = true; dlEntrar(dlNovoCodigo()); document.getElementById('dlTit').focus(); }
+  if (a === 'entrar') { DL.criada = false; DL.tela = 'entrar'; dlRender(); document.getElementById('dlCod').focus(); }
+  if (a === 'abrir') dlAbrir();
+  if (a === 'comecar') dlComecar();
+  if (a === 'continuar') dlContinuar();
+  if (a === 'podio') dlPodio();
+  if (a === 'copiarLink') dlCopiar(dlLink('duelo', DL.cod), 'Link copiado.');
+  if (a === 'somar') { const t = document.getElementById('dlCola').value; if (!t.trim()) { snack('Cole pelo menos uma mensagem de resultado.'); return; } dlAvisar(dlSomar(t)); }
+  if (a === 'copiarPodio') { const { val } = dlClassificar(DL.ver); dlCopiar(`Desafio da Safra · partida ${DL.ver}\n` + val.map(r => `${r.pos}º ${r.nome}${r.eq ? ' (' + r.eq + ')' : ''}: ${dlPts(r.pts)}, ${r.mot}/5 justificativas, ${dlTempo(r.seg)}`).join('\n'), 'Pódio copiado.'); }
+  if (a === 'apagar' && confirm(`Apagar deste aparelho os resultados da partida ${DL.ver}?`)) { delete dlDados().res[DL.ver]; dlGravar(); dlPodio(); }
+});
+dlBox.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'dlCod') { ev.preventDefault(); dlAbrir(); } });
+function dlAbrir(){ const c = dlCodigo(document.getElementById('dlCod').value); if (!c) { snack('Código não reconhecido. Ele tem uma palavra e três números, como SOJA-482.'); return; } dlEntrar(c); document.getElementById('dlTit').focus(); }
+function dlAvisar(R){
+  const p = [], n = (q, um, v) => q ? p.push(q + ' ' + (q === 1 ? um : v)) : 0;
+  n(R.novos, 'resultado somado', 'resultados somados'); n(R.repetidos, 'já estava no pódio', 'já estavam no pódio');
+  n(R.incompleto, 'link incompleto: peça para copiar a mensagem inteira', 'links incompletos: peça para copiar a mensagem inteira');
+  n(R.versao, 'resultado de outra versão do aplicativo, que não pode ser comparado', 'resultados de outra versão do aplicativo, que não podem ser comparados');
+  if (R.cods.length && !R.cods.includes(DL.ver)) DL.ver = R.cods[0];
+  if (R.cods.length > 1) p.push('há resultados de mais de uma partida; veja as outras no fim do quadro');
+  DL.tela = 'podio'; DL.msg = p.length ? p.join('; ') + '.' : 'Nenhum resultado encontrado no texto.'; dlRender(true);
+}
+function dlRota(){ // links abertos: devolve true se tratou o endereço
+  const m = location.hash.match(/^#(duelo|resultado)=([^&]+)/); if (!m) return false;
+  if (m[1] === 'resultado') { DL.ver = ''; dlAvisar(dlSomar('resultado=' + m[2])); return true; }
+  let c = ''; try { c = dlCodigo(decodeURIComponent(m[2])); } catch(e) {}
+  DL.criada = false; if (c) dlEntrar(c); else { DL.tela = 'entrar'; dlRender(); snack('Código de partida inválido.'); }
+  return true;
+}
+window.addEventListener('hashchange', () => { if (dlRota()) { showPage('game', { historico:'replace' }); dlBox.scrollIntoView({ block:'start' }); } });
 dsRender();
 
 
@@ -7417,7 +7651,7 @@ function closeAboutSheet(fromPop){
   if (aboutReturnFocus && aboutReturnFocus.focus) aboutReturnFocus.focus();
 }
 function copyCitation(){
-  const t = 'SANTOS, Jacinto Pereira. SensorLab – UFT: laboratório digital de sensoriamento remoto e SIG. Versão 1.10.0. Gurupi: Universidade Federal do Tocantins, 2026. Aplicativo educacional.';
+  const t = 'SANTOS, Jacinto Pereira. SensorLab – UFT: laboratório digital de sensoriamento remoto e SIG. Versão 1.11.0. Gurupi: Universidade Federal do Tocantins, 2026. Aplicativo educacional.';
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => snack('Referência copiada.')).catch(() => prompt('Copie a referência:', t));
 }
 document.querySelectorAll('[data-close-about]').forEach(el => el.addEventListener('click', () => closeAboutSheet()));
@@ -9082,6 +9316,7 @@ document.getElementById('copia-arq').addEventListener('change', e => { const f =
 })();
 
 mountActivities();
+document.getElementById('act-game').after(dlBox); dlRender(); // fora do bloqueio da previsão: o professor cria partidas e vê o pódio
 renderTrail();
 glLinkAbas();
 (function(){
@@ -9089,6 +9324,7 @@ glLinkAbas();
   const mt = location.hash.match(/^#turma=([A-Za-z0-9_-]+)/);
   let alvo;
   if (mt && turmaEntrar(mt[1], true)) alvo = 'turma';
+  else if (dlRota()) alvo = 'game';
   else alvo = slHashTab() || 'home';
   showPage(alvo, { historico:'replace' });
   renderHome();
