@@ -1384,6 +1384,10 @@ canvas { max-width: 100%; height: auto; border-radius: var(--md-shape-md); }
   scroll-margin-bottom: calc(var(--nav-h) + var(--safe-bottom) + 16px);
 }
 :root[data-theme="contraste"] .felt-cta { background: #000; color: #FFF; box-shadow: none; }
+/* Professor · confrontos */
+.dt-part { border: 0; margin: 14px 0 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 18px; } .dt-part legend { padding: 0; }
+.dt-par { margin: 10px 0; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--md-sys-color-outline); font-size: 14px; } .dt-par div { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.dt-ret { margin: 0 0 12px; padding-left: 20px; font-size: 14px; line-height: 1.5; } .dt-ret li { margin-top: 6px; } .dt-ret span { color: var(--md-sys-color-on-surface-variant); }
 /* Confronto entre alunos */
 .dl-card { display: flex; flex-direction: column; gap: 12px; } .dl-card.hidden { display: none; }
 #confronto { scroll-margin-top: 130px; } #dlTit { margin: 0; } #dlTit:focus { outline: none; }
@@ -2281,7 +2285,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
         <span aria-hidden="true" class="inst-link">·</span>
         <button type="button" class="btn-text inst-link" onclick="instalarApp()">Instalar aplicativo</button>
         <span aria-hidden="true">·</span>
-        <button type="button" class="btn-text" onclick="openAboutSheet()">Sobre o SensorLab · versão 1.11.0</button>
+        <button type="button" class="btn-text" onclick="openAboutSheet()">Sobre o SensorLab · versão 1.12.0</button>
       </p>
     </div>
 
@@ -2318,7 +2322,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
           <input id="copia-arq" type="file" accept=".json,application/json" class="hidden" aria-label="Arquivo da cópia de segurança">
         </div>
       </div>
-      <p class="trail-about"><button type="button" class="btn-text" onclick="openAboutSheet()">Sobre o SensorLab · versão 1.11.0</button></p>
+      <p class="trail-about"><button type="button" class="btn-text" onclick="openAboutSheet()">Sobre o SensorLab · versão 1.12.0</button></p>
     </div>
 
     <!-- ===== ABA ESPECTRO ===== -->
@@ -3290,6 +3294,18 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
           </div>
           <div id="turma-tabela"></div>
         </section>
+        <section class="m3-card" aria-labelledby="dt-t">
+          <div class="m3-card-title" id="dt-t">3. Confrontos do Trunfo</div>
+          <p class="m3-card-subtitle">Reúna os resultados do Desafio da Safra. Cole as mensagens recebidas ou carregue a conversa do WhatsApp exportada sem mídia (.txt, já extraída do .zip). O app aproveita só os links de resultado.</p>
+          <textarea id="dt-colar" class="m3-input turma-colar" rows="4" placeholder="Cole as mensagens aqui" aria-label="Mensagens com resultados das partidas"></textarea>
+          <div class="turma-acts">
+            <label class="btn-outlined" for="dt-arqs">Carregar conversa (.txt)</label>
+            <input id="dt-arqs" type="file" accept=".txt,text/plain" multiple class="sr-only">
+            <button type="button" class="btn-filled" onclick="dtSomar()">Somar resultados</button>
+            <button type="button" class="btn-outlined" onclick="dtNovaPartida()">Criar partida</button>
+          </div>
+          <div id="dt-saida"></div>
+        </section>
         <p class="prof-sair"><button type="button" class="btn-text" onclick="profSair()">Sair do painel do professor</button></p>
       </div>
     </div>
@@ -3338,7 +3354,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
       <img src="icons/icon-192.png" alt="" width="56" height="56" class="about-logo" onerror="this.style.display='none'">
       <div>
         <h2 id="about-title">SensorLab – UFT</h2>
-        <p class="about-sub">Laboratório digital de Sensoriamento Remoto e SIG · versão 1.11.0 · dezembro de 2026</p>
+        <p class="about-sub">Laboratório digital de Sensoriamento Remoto e SIG · versão 1.12.0 · dezembro de 2026</p>
       </div>
       <button type="button" class="icon-btn about-close" data-close-about aria-label="Fechar">✕</button>
     </div>
@@ -3383,7 +3399,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
 
     <section class="about-sec">
       <h3>Como citar</h3>
-      <p class="about-cite">SANTOS, Jacinto Pereira. <strong>SensorLab – UFT</strong>: laboratório digital de sensoriamento remoto e SIG. Versão 1.11.0. Gurupi: Universidade Federal do Tocantins, 2026. Aplicativo educacional.</p>
+      <p class="about-cite">SANTOS, Jacinto Pereira. <strong>SensorLab – UFT</strong>: laboratório digital de sensoriamento remoto e SIG. Versão 1.12.0. Gurupi: Universidade Federal do Tocantins, 2026. Aplicativo educacional.</p>
       <p><button type="button" class="btn-text about-link" onclick="copyCitation()">Copiar referência</button></p>
     </section>
 
@@ -3458,7 +3474,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
       <label class="theme-opt"><input type="radio" name="tema" value="contraste"><span><strong>Alto contraste</strong><small>Preto sobre branco, bordas reforçadas</small></span><span class="theme-swatch" style="background:linear-gradient(135deg,#FFFFFF 50%,#000000 50%);"></span></label>
     </div>
     <button type="button" class="btn-filled btn-full" style="margin-top:6px;" data-close>Fechar</button>
-    <p style="margin-top:12px;font-size:var(--md-type-body-small);color:var(--md-sys-color-on-surface-variant);text-align:center;">SensorLab versão 1.11.0 · dezembro de 2026</p>
+    <p style="margin-top:12px;font-size:var(--md-type-body-small);color:var(--md-sys-color-on-surface-variant);text-align:center;">SensorLab versão 1.12.0 · dezembro de 2026</p>
   </div>
 </div>
 
@@ -4988,10 +5004,10 @@ function dlDados(){
   if (dlMem) return dlMem;
   let o = {}; try { o = JSON.parse(localStorage.getItem(DL_KEY)) || {}; } catch(e) {}
   const ob = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
-  return dlMem = { tent:ob(o.tent), res:ob(o.res), eq:typeof o.eq === 'string' ? o.eq.slice(0, 24) : '', jogo:o.jogo && dlCodigo(o.jogo.cod) && Array.isArray(o.jogo.j) ? o.jogo : null };
+  return dlMem = { tent:ob(o.tent), res:ob(o.res), alias:ob(o.alias), eq:typeof o.eq === 'string' ? o.eq.slice(0, 24) : '', jogo:o.jogo && dlCodigo(o.jogo.cod) && Array.isArray(o.jogo.j) ? o.jogo : null };
 }
 function dlGravar(){
-  const k = Object.keys(dlMem.res); if (k.length > 12) k.slice(0, k.length - 12).forEach(c => delete dlMem.res[c]);
+  const k = Object.keys(dlMem.res); if (k.length > 60) k.slice(0, k.length - 60).forEach(c => delete dlMem.res[c]);
   try { localStorage.setItem(DL_KEY, JSON.stringify(dlMem)); } catch(e) {}
 }
 function dlCodigo(t){
@@ -5019,7 +5035,7 @@ function dlLerResultado(t){
     if (v[0] !== 1 || !cod || !/^([0-6][0-2][01]){5}$/.test(v[5])) return { erro:'incompleto' };
     const M = dlMesa(cod); if (M.sig !== v[2]) return { erro:'versao' };
     const j = v[5].match(/.../g), cartas = j.map(x => x[0]); if (new Set(cartas).size < 5 || j.filter(x => x[2] === '1').length > 1) return { erro:'incompleto' };
-    const mis = j.map((x, i) => { const pts = M.P.N[i][+x[0]], mot = M.p.ops[i][+x[1]] === M.p.mis[i].motivo; return { carta:M.p.mao[+x[0]].nome, pts, mot, ouro:x[2] === '1', total:(pts + (mot ? 1 : 0)) * (x[2] === '1' ? 2 : 1) }; });
+    const mis = j.map((x, i) => { const pts = M.P.N[i][+x[0]], mot = M.p.ops[i][+x[1]] === M.p.mis[i].motivo; return { titulo:M.p.mis[i].titulo, op:M.p.ops[i][+x[1]], carta:M.p.mao[+x[0]].nome, pts, mot, ouro:x[2] === '1', total:(pts + (mot ? 1 : 0)) * (x[2] === '1' ? 2 : 1) }; });
     const n = (x, max) => Math.min(max, Math.max(0, Math.floor(+x || 0)));
     return { cod, raw:t, nome:String(v[3] || '').slice(0, 40).trim() || 'Sem nome', eq:String(v[4] || '').slice(0, 24).trim(), seg:n(v[6], 999999), tent:Math.max(1, n(v[7], 99)), quando:n(v[8], 1e9), mis, pts:mis.reduce((s, m) => s + m.total, 0), mot:mis.filter(m => m.mot).length, max:M.P.total };
   } catch(e) { return { erro:'incompleto' }; }
@@ -5034,8 +5050,8 @@ function dlSomar(texto){ // aceita uma conversa inteira colada
   });
   dlGravar(); return R;
 }
-function dlClassificar(cod){
-  const chave = r => (r.nome + '|' + r.eq).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function dlClassificar(cod, porNome){
+  const chave = porNome || (r => (r.nome + '|' + r.eq).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase());
   const todos = (dlDados().res[cod] || []).map(dlLerResultado).filter(r => !r.erro && r.cod === cod).sort((a, b) => a.tent - b.tent || a.quando - b.quando);
   const val = [], rep = [], vistos = {};
   todos.forEach(r => { const k = chave(r); if (r.tent > 1 || vistos[k]) rep.push(r); else { vistos[k] = 1; val.push(r); } });
@@ -5160,14 +5176,16 @@ dlBox.addEventListener('click', ev => {
 });
 dlBox.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'dlCod') { ev.preventDefault(); dlAbrir(); } });
 function dlAbrir(){ const c = dlCodigo(document.getElementById('dlCod').value); if (!c) { snack('Código não reconhecido. Ele tem uma palavra e três números, como SOJA-482.'); return; } dlEntrar(c); document.getElementById('dlTit').focus(); }
-function dlAvisar(R){
+function dlResumo(R){
   const p = [], n = (q, um, v) => q ? p.push(q + ' ' + (q === 1 ? um : v)) : 0;
   n(R.novos, 'resultado somado', 'resultados somados'); n(R.repetidos, 'já estava no pódio', 'já estavam no pódio');
   n(R.incompleto, 'link incompleto: peça para copiar a mensagem inteira', 'links incompletos: peça para copiar a mensagem inteira');
   n(R.versao, 'resultado de outra versão do aplicativo, que não pode ser comparado', 'resultados de outra versão do aplicativo, que não podem ser comparados');
+  return p.length ? p.join('; ') + '.' : 'Nenhum resultado encontrado no texto.';
+}
+function dlAvisar(R){
   if (R.cods.length && !R.cods.includes(DL.ver)) DL.ver = R.cods[0];
-  if (R.cods.length > 1) p.push('há resultados de mais de uma partida; veja as outras no fim do quadro');
-  DL.tela = 'podio'; DL.msg = p.length ? p.join('; ') + '.' : 'Nenhum resultado encontrado no texto.'; dlRender(true);
+  DL.tela = 'podio'; DL.msg = dlResumo(R) + (R.cods.length > 1 ? ' Há resultados de mais de uma partida; veja as outras no fim do quadro.' : ''); dlRender(true);
 }
 function dlRota(){ // links abertos: devolve true se tratou o endereço
   const m = location.hash.match(/^#(duelo|resultado)=([^&]+)/); if (!m) return false;
@@ -5177,6 +5195,90 @@ function dlRota(){ // links abertos: devolve true se tratou o endereço
   return true;
 }
 window.addEventListener('hashchange', () => { if (dlRota()) { showPage('game', { historico:'replace' }); dlBox.scrollIntoView({ block:'start' }); } });
+
+// ---- Professor: classificação da turma e erros comuns em várias partidas ----
+const DT = { fora:new Set(), zero:false, msg:'' };
+const dtChave = n => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+const dtMedia = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const dtN = (n, um, v) => `${n} ${n === 1 ? um : v}`;
+function dtAlias(k){ const A = dlDados().alias, v = {}; while (typeof A[k] === 'string' && !v[k]) { v[k] = 1; k = A[k]; } return k; }
+function dtCalc(){
+  const D = dlDados(), todas = Object.keys(D.res).filter(c => D.res[c].length), cods = todas.filter(c => !DT.fora.has(c)), al = {}, M = {}, jog = [];
+  cods.forEach(cod => {
+    const { val, rep } = dlClassificar(cod, r => dtAlias(dtChave(r.nome)));
+    val.concat(rep).forEach(r => { const k = dtAlias(dtChave(r.nome)), a = al[k] = al[k] || { k, nome:r.nome, eq:'', P:[], rep:0 };
+      if (dtChave(r.nome) === k) a.nome = r.nome; if (r.eq) a.eq = r.eq; if (r.pos) a.P.push(r); else a.rep++; });
+    const mesa = dlMesa(cod);
+    val.forEach(r => r.mis.forEach((x, i) => { const m = mesa.p.mis[i], q = M[m.id] = M[m.id] || { m, n:0, pts:[], max:[], mot:0, cartas:{}, just:{} };
+      q.n++; q.pts.push(x.pts); q.max.push(mesa.P.N[i][mesa.P.plano[i]]); if (x.mot) q.mot++; else q.just[x.op] = (q.just[x.op] || 0) + 1; if (x.pts < 2) q.cartas[x.carta] = (q.cartas[x.carta] || 0) + 1; }));
+    val.concat(rep).forEach(r => jog.push(r));
+  });
+  const L = Object.values(al).map(a => { const p = a.P.map(r => r.pts / r.max * 100); return Object.assign(a, { n:p.length, media:DT.zero ? p.reduce((x, y) => x + y, 0) / Math.max(1, cods.length) : dtMedia(p), just:dtMedia(a.P.map(r => r.mot / 5 * 100)), vit:a.P.filter(r => r.pos === 1).length }); });
+  const C = L.filter(a => a.n).sort((a, b) => b.media - a.media || b.just - a.just || b.n - a.n || a.nome.localeCompare(b.nome, 'pt-BR'));
+  C.forEach((a, i) => { const b = C[i - 1]; a.pos = b && Math.abs(b.media - a.media) < 1e-9 && b.just === a.just && b.n === a.n ? b.pos : i + 1; });
+  const E = Object.values(M).map(q => Object.assign(q, { mp:dtMedia(q.pts), mm:dtMedia(q.max), jp:q.mot / q.n * 100 })).sort((a, b) => (a.mp / a.mm + a.jp / 100) - (b.mp / b.mm + b.jp / 100));
+  return { todas, cods, C, soRep:L.filter(a => !a.n), E, jog };
+}
+const dtTop = o => { const k = Object.keys(o).sort((a, b) => o[b] - o[a])[0]; return k ? `${k} (${o[k]})` : '—'; };
+function dtParecidos(C){ // "Ana" e "Ana Souza": todas as palavras do nome curto estão no longo, e nunca jogaram a mesma partida
+  const out = []; for (const a of C) for (const b of C) {
+    const pa = a.k.split(' '), pb = b.k.split(' ');
+    if (a !== b && pa.length < pb.length && pa[0] === pb[0] && pa.every(x => pb.includes(x)) && !a.P.some(r => b.P.some(s => s.cod === r.cod))) out.push([a, b]);
+  } return out.slice(0, 6);
+}
+function dtRender(){
+  const box = document.getElementById('dt-saida'); if (!box) return;
+  const R = dtCalc();
+  let h = DT.msg ? `<p class="lrn-note" role="status"><strong>${DT.msg}</strong></p>` : '';
+  if (!R.todas.length) { box.innerHTML = h + '<p class="lrn-note">Ainda não há resultados neste aparelho.</p>'; return; }
+  const tit = t => `<h3 class="lrn-h" style="margin-top:18px;">${t}</h3>`, pc = v => Math.round(v) + '%', num = v => fmtBR(v, 1);
+  h += `<fieldset class="dt-part"><legend class="poe-label">Partidas incluídas</legend>${R.todas.map(c => `<label class="cv-check turma-mod"><input type="checkbox" data-dt-cod="${c}" ${DT.fora.has(c) ? '' : 'checked'}> ${c} (${dlDados().res[c].length})</label>`).join('')}</fieldset>`;
+  if (R.C.length) {
+    const top = R.E.slice(0, 3).filter(q => q.mp / q.mm < .8 || q.jp < 80), mod = id => (MODULES.find(m => m.id === id) || {}).titulo || '';
+    h += `<p class="lrn-note">${dtN(R.C.length, 'estudante', 'estudantes')} em ${dtN(R.cods.length, 'partida', 'partidas')}. Conta só a primeira tentativa de cada um.</p>${tit('Classificação da turma')}
+    <div class="seg-mini" role="group" aria-label="Como calcular o aproveitamento"><button type="button" data-dt="jogadas" aria-pressed="${!DT.zero}">Só partidas jogadas</button><button type="button" data-dt="zero" aria-pressed="${DT.zero}">Falta conta zero</button></div>
+    <p class="lrn-note">Aproveitamento: pontos obtidos sobre o máximo possível em cada partida, em média. Assim, partidas mais fáceis e mais difíceis pesam igual.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Classificação da turma"><table class="lrn-table"><thead><tr><th scope="col">Posição</th><th scope="col">Estudante</th><th scope="col">Equipe</th><th scope="col">Aproveitamento</th><th scope="col">Justificativas</th><th scope="col">Partidas</th><th scope="col">Vitórias</th><th scope="col">Repetições</th></tr></thead>
+    <tbody>${R.C.map(a => `<tr><td>${a.pos}º</td><th scope="row">${escHtml(a.nome)}</th><td>${escHtml(a.eq || '—')}</td><td>${pc(a.media)}</td><td>${pc(a.just)}</td><td>${a.n} de ${R.cods.length}</td><td>${a.vit}</td><td>${a.rep || '—'}</td></tr>`).join('')}</tbody></table></div>`;
+    const par = dtParecidos(R.C); if (par.length) h += `<div class="dt-par"><strong>Podem ser a mesma pessoa</strong>${par.map(([a, b]) => `<div><span>${escHtml(a.nome)} e ${escHtml(b.nome)}</span><button type="button" class="btn-text" data-junta="${escHtml(a.k)}" data-com="${escHtml(b.k)}">Juntar</button></div>`).join('')}</div>`;
+    if (Object.keys(dlDados().alias).length) h += '<button type="button" class="btn-text" data-dt="separar">Desfazer os nomes juntados</button>';
+    h += `${tit('O que retomar com a turma')}${top.length ? `<ul class="dt-ret">${top.map(q => `<li><strong>${q.m.titulo}.</strong> ${q.m.porque} <span>Módulo: ${mod(q.m.tema)}.</span></li>`).join('')}</ul>` : '<p class="lrn-note">Nenhuma missão com dificuldade marcante nestas partidas.</p>'}
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Erros por missão"><table class="lrn-table"><thead><tr><th scope="col">Missão</th><th scope="col">Jogadas</th><th scope="col">Pontos da carta (média)</th><th scope="col">Justificativa certa</th><th scope="col">Carta inadequada mais usada</th><th scope="col">Justificativa errada mais comum</th></tr></thead>
+    <tbody>${R.E.map(q => `<tr><th scope="row">${q.m.titulo}</th><td>${q.n}</td><td>${num(q.mp)} de ${num(q.mm)}</td><td>${pc(q.jp)}</td><td>${dtTop(q.cartas)}</td><td>${dtTop(q.just)}</td></tr>`).join('')}</tbody></table></div>
+    <p class="lrn-note">Da missão mais difícil para a mais fácil. Uma nota baixa pode vir do conceito ou de ter gasto antes a carta certa: compare com a coluna da justificativa.${R.E.some(q => q.n < 5) ? ' Missões com menos de 5 jogadas dizem pouco sobre a turma.' : ''}</p>
+    <div class="turma-acts"><button type="button" class="btn-filled" data-dt="csv">Baixar classificação (.csv)</button><button type="button" class="btn-outlined" data-dt="csvJog">Baixar jogadas (.csv)</button></div>`;
+  } else h += `<p class="lrn-note">${R.cods.length ? 'As partidas escolhidas só têm repetições.' : 'Marque pelo menos uma partida.'}</p>`;
+  if (R.soRep.length && R.C.length) h += `<p class="lrn-note">Só com repetições, fora da classificação: ${R.soRep.map(a => escHtml(a.nome)).join(', ')}.</p>`;
+  box.innerHTML = h + '<button type="button" class="btn-text" data-dt="apagar">Apagar todos os resultados deste aparelho</button>';
+}
+function dtSomar(){
+  const ta = document.getElementById('dt-colar'); if (!ta.value.trim()) { snack('Cole as mensagens ou carregue a conversa exportada.'); return; }
+  const R = dlSomar(ta.value); DT.msg = dlResumo(R); if (R.novos + R.repetidos) ta.value = ''; R.cods.forEach(c => DT.fora.delete(c)); dtRender();
+}
+function dtNovaPartida(){ showPage('game'); DL.criada = true; dlEntrar(dlNovoCodigo()); dlBox.scrollIntoView({ block:'start' }); }
+function dtCsv(){
+  const R = dtCalc(), n = v => String(Math.round(v * 10) / 10).replace('.', ',');
+  csvBaixar([['posicao','estudante','equipe','aproveitamento_%','justificativas_certas_%','partidas_jogadas','partidas_incluidas','vitorias','repeticoes'].concat(R.cods.flatMap(c => [c + '_pontos', c + '_maximo'])).join(';')]
+    .concat(R.C.map(a => [a.pos, a.nome, a.eq, n(a.media), n(a.just), a.n, R.cods.length, a.vit, a.rep].concat(R.cods.flatMap(c => { const r = a.P.find(x => x.cod === c); return r ? [r.pts, r.max] : ['', '']; })).map(csvCel).join(';'))), `sensorlab_confrontos_${slHoje()}.csv`);
+}
+function dtCsvJog(){
+  const L = [['partida','estudante','equipe','tentativa','vale_no_podio','terminou_em','tempo_s','missao_n','missao','carta','pontos_carta','justificativa','justificativa_certa','ficha_de_ouro','pontos_missao'].join(';')];
+  dtCalc().jog.forEach(r => r.mis.forEach((x, i) => L.push([r.cod, r.nome, r.eq, r.tent, r.pos ? 'sim' : 'não', new Date(r.quando * 60000).toLocaleString('pt-BR', { dateStyle:'short', timeStyle:'short' }), r.seg, i + 1, x.titulo, x.carta, x.pts, x.op, x.mot ? 'sim' : 'não', x.ouro ? 'sim' : 'não', x.total].map(csvCel).join(';'))));
+  csvBaixar(L, `sensorlab_jogadas_${slHoje()}.csv`);
+}
+(function(){
+  const s = document.getElementById('dt-saida');
+  s.addEventListener('change', e => { const c = e.target.dataset.dtCod; if (!c) return; e.target.checked ? DT.fora.delete(c) : DT.fora.add(c); DT.msg = ''; dtRender(); const n = s.querySelector(`[data-dt-cod="${c}"]`); if (n) n.focus({ preventScroll:true }); });
+  s.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const a = b.dataset.dt;
+    if (b.dataset.junta) { dlDados().alias[b.dataset.junta] = b.dataset.com; dlGravar(); DT.msg = ''; dtRender(); snack('Nomes juntados.'); }
+    if (a === 'jogadas' || a === 'zero') { DT.zero = a === 'zero'; DT.msg = ''; dtRender(); s.querySelector(`[data-dt="${a}"]`).focus({ preventScroll:true }); }
+    if (a === 'separar') { dlDados().alias = {}; dlGravar(); dtRender(); }
+    if (a === 'csv') dtCsv(); if (a === 'csvJog') dtCsvJog();
+    if (a === 'apagar' && confirm('Apagar deste aparelho os resultados de todas as partidas? Baixe a planilha antes, se precisar dela.')) { const D = dlDados(); D.res = {}; D.alias = {}; DT.fora.clear(); DT.msg = ''; dlGravar(); dtRender(); if (DL.tela === 'podio') { DL.ver = ''; dlRender(); } }
+  });
+  document.getElementById('dt-arqs').addEventListener('change', async e => { const t = await Promise.all([...e.target.files].map(f => f.text())); e.target.value = ''; const ta = document.getElementById('dt-colar'); ta.value = (ta.value ? ta.value + '\n' : '') + t.join('\n'); dtSomar(); });
+})();
 dsRender();
 
 
@@ -7651,7 +7753,7 @@ function closeAboutSheet(fromPop){
   if (aboutReturnFocus && aboutReturnFocus.focus) aboutReturnFocus.focus();
 }
 function copyCitation(){
-  const t = 'SANTOS, Jacinto Pereira. SensorLab – UFT: laboratório digital de sensoriamento remoto e SIG. Versão 1.11.0. Gurupi: Universidade Federal do Tocantins, 2026. Aplicativo educacional.';
+  const t = 'SANTOS, Jacinto Pereira. SensorLab – UFT: laboratório digital de sensoriamento remoto e SIG. Versão 1.12.0. Gurupi: Universidade Federal do Tocantins, 2026. Aplicativo educacional.';
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => snack('Referência copiada.')).catch(() => prompt('Copie a referência:', t));
 }
 document.querySelectorAll('[data-close-about]').forEach(el => el.addEventListener('click', () => closeAboutSheet()));
@@ -8953,7 +9055,7 @@ function profRender(){
     msg.textContent = 'Este navegador não permite verificar a senha aqui. Abra o SensorLab pelo endereço publicado (https).';
     form.classList.add('hidden');
   } else form.classList.remove('hidden');
-  if (ok) turmaRenderProf();
+  if (ok) { turmaRenderProf(); dtRender(); }
   else if (PROF_CFG && document.getElementById('teacher').classList.contains('active')) setTimeout(() => document.getElementById('prof-senha').focus({ preventScroll:true }), 50);
 }
 document.getElementById('prof-form').addEventListener('submit', async e => {
