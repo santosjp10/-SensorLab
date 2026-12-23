@@ -1384,6 +1384,49 @@ canvas { max-width: 100%; height: auto; border-radius: var(--md-shape-md); }
   scroll-margin-bottom: calc(var(--nav-h) + var(--safe-bottom) + 16px);
 }
 :root[data-theme="contraste"] .felt-cta { background: #000; color: #FFF; box-shadow: none; }
+/* Desafio da Safra */
+.ds-modo { margin-bottom: 12px; }
+.ds-modo button { flex: 1; }
+.felt.hidden { display: none; }
+#desafio { scroll-margin-top: 130px; }
+#desafio :is(h3):focus { outline: none; }
+#desafio .felt-title { margin: 0; font-weight: 400; }
+.ds-regras { margin: 8px 0 0; padding-left: 20px; } .ds-regras li { margin-top: 6px; }
+.ds-pts { font-size: 18px; font-variant-numeric: tabular-nums; }
+.ds-nota { font-size: 14px; line-height: 1.5; color: var(--felt-muted); margin: 0; }
+.ds-trilho { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; list-style: none; margin: 0; padding: 0; }
+.ds-trilho li { text-align: center; padding: 5px 0; border-radius: 10px; border: 1.5px solid rgba(226,184,75,0.55); color: var(--felt-ink); font-size: 14px; }
+.ds-trilho .feita { background: rgba(0,0,0,0.4); } .ds-trilho .atual { background: var(--felt-gold); color: #1E1A12; border-color: var(--felt-gold); }
+.ev-card.ds-missao { padding-left: 14px; } .ds-missao .ev-title { font-weight: 400; }
+.ds-imp { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: #8E2B2B; color: #FFF; font-size: 14px; line-height: 1.45; } .ds-imp strong { display: block; }
+.ds-prox ol { margin: 0; padding-left: 22px; } .ds-prox li { margin-top: 3px; } .ds-prox em { font-style: normal; font-weight: 800; }
+.ds-bloco { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.ds-bloco legend { font-size: 15px; font-weight: 800; padding: 0; margin-bottom: 8px; color: var(--felt-ink); }
+.ds-mao { display: grid; gap: 8px; } @media (min-width: 760px) { .ds-mao { grid-template-columns: 1fr 1fr; } }
+.ds-carta, .ds-op { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; box-sizing: border-box; padding: 10px 12px; border-radius: 12px; cursor: pointer; font-size: 14px; line-height: 1.4; }
+.ds-carta { background: var(--card-bg); color: var(--card-ink); border: 2px solid var(--card-line); }
+.ds-carta > span { flex: 1; min-width: 0; } .ds-carta b { font-size: 15px; } .ds-carta small { font-size: 12px; color: #5B5240; }
+.ds-num { display: block; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 2px 0 4px; }
+.ds-carta { color-scheme: light; } .ds-op { color-scheme: dark; } :root[data-theme="contraste"] .ds-op { color-scheme: light; }
+.ds-trilho small { display: block; font-size: 12px; }
+.ds-carta input, .ds-op input { width: 20px; height: 20px; margin: 1px 0 0; flex-shrink: 0; accent-color: #1C7A4E; }
+.ds-carta:has(input:checked) { border-color: var(--felt-gold); box-shadow: 0 0 0 3px rgba(226,184,75,0.6); }
+.ds-carta.usada { background: #CFC9B8; cursor: not-allowed; border-style: dashed; } .ds-carta.usada .ds-num, .ds-carta.usada .sc-tags { display: none; } .ds-carta.usada small { color: #3A2E12; }
+.ds-op { background: rgba(0,0,0,0.28); border: 1.5px solid rgba(226,184,75,0.5); color: var(--felt-ink); }
+.ds-op:has(input:checked) { border-color: var(--felt-gold); background: rgba(0,0,0,0.5); }
+.ds-ouro { border-style: dashed; }
+.ds-carta:focus-within, .ds-op:focus-within { outline: 3px solid var(--felt-gold); outline-offset: 2px; }
+.felt-cta:disabled { opacity: 0.5; cursor: not-allowed; }
+.ds-crit { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; } .ds-crit li { display: flex; gap: 8px; }
+.ds-crit li > span:first-child { font-weight: 800; width: 16px; } .ds-crit small { font-size: 12px; color: var(--felt-muted); white-space: nowrap; } .ds-crit small::before { content: '· '; }
+.ds-tab table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.35; } .ds-tab caption { text-align: left; font-weight: 800; font-size: 14px; padding-bottom: 6px; }
+.ds-tab th, .ds-tab td { text-align: left; vertical-align: top; padding: 6px 6px 6px 0; border-top: 1px solid rgba(226,184,75,0.4); font-weight: 600; } .ds-tab b { color: var(--felt-gold); font-weight: 800; }
+.ds-rever { display: flex; flex-wrap: wrap; gap: 8px; }
+.felt-box summary { cursor: pointer; font-weight: 700; min-height: 32px; display: list-item; }
+:root[data-theme="contraste"] :is(.ds-op, .ds-carta, .ds-trilho li) { background: #FFF; border: 2px solid #000; color: #000; }
+:root[data-theme="contraste"] .ds-trilho .atual { background: #000; color: #FFF; }
+:root[data-theme="contraste"] :is(.ds-op, .ds-carta):has(input:checked) { border-width: 4px; }
+:root[data-theme="contraste"] .ds-carta small { color: #000; }
 /* Trunfo · eventos, selos e carta tripla */
 .ev-card { position: relative; border-radius: 14px; padding: 12px 14px 12px 56px; background: #FBF1D6; color: #2B2108; border: 2px solid var(--felt-gold); box-shadow: 0 6px 14px rgba(0,0,0,0.3); }
 .ev-card svg { position: absolute; left: 12px; top: 12px; }
@@ -2216,7 +2259,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
         <span aria-hidden="true" class="inst-link">·</span>
         <button type="button" class="btn-text inst-link" onclick="instalarApp()">Instalar aplicativo</button>
         <span aria-hidden="true">·</span>
-        <button type="button" class="btn-text" onclick="openAboutSheet()">Sobre o SensorLab · versão 1.9.1</button>
+        <button type="button" class="btn-text" onclick="openAboutSheet()">Sobre o SensorLab · versão 1.10.0</button>
       </p>
     </div>
 
@@ -2253,7 +2296,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
           <input id="copia-arq" type="file" accept=".json,application/json" class="hidden" aria-label="Arquivo da cópia de segurança">
         </div>
       </div>
-      <p class="trail-about"><button type="button" class="btn-text" onclick="openAboutSheet()">Sobre o SensorLab · versão 1.9.1</button></p>
+      <p class="trail-about"><button type="button" class="btn-text" onclick="openAboutSheet()">Sobre o SensorLab · versão 1.10.0</button></p>
     </div>
 
     <!-- ===== ABA ESPECTRO ===== -->
@@ -2370,8 +2413,13 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
     <!-- ===== ABA JOGO ===== -->
     <div id="game" class="tab-content">
       <h2 class="section-title">🃏 Trunfo dos Satélites</h2>
+      <div class="seg-mini ds-modo" id="jogoModo" role="group" aria-label="Modo de jogo">
+        <button type="button" data-m="desafio" aria-pressed="true">Desafio da Safra</button>
+        <button type="button" data-m="classico" aria-pressed="false">Clássico</button>
+      </div>
+      <div id="desafio"></div>
 
-      <div class="felt" id="felt">
+      <div class="felt hidden" id="felt">
         <div class="felt-head">
           <div>
             <div class="felt-title">Trunfo dos Satélites</div>
@@ -2383,7 +2431,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
           Você recebe <strong>três satélites</strong>. Escolha uma carta da sua mão e um atributo; a banca então revela a carta dela.
           Vence o melhor valor: em <strong>resolução</strong> e <strong>revisita</strong>, o menor; em <strong>bandas</strong> e <strong>faixa imageada</strong>, o maior. Cada vitória vale uma ficha.<br><br>
           Em algumas rodadas aparece uma <strong>carta de evento</strong> que muda a regra: ela pode decidir a rodada (por exemplo, só o radar enxerga com nuvens) ou fazer um atributo valer duas fichas.<br><br>
-          Cartas especiais: <strong>lendárias</strong> são satélites históricos já encerrados; o <strong>coringa</strong> é um drone; a <strong>tripla</strong> (Resourcesat-2A) tem três câmeras, e você escolhe qual usar.
+          Cartas especiais: <strong>lendárias</strong> são satélites históricos já encerrados; o <strong>coringa</strong> é um drone; a <strong>tripla</strong> (Resourcesat-2A) tem três câmeras, e você escolhe qual usar.<br><br><span id="emBreve"></span><br><small>Baralho revisado em dezembro de 2026.</small>
         </div>
 
         <div class="felt-score">
@@ -3267,7 +3315,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
       <img src="icons/icon-192.png" alt="" width="56" height="56" class="about-logo" onerror="this.style.display='none'">
       <div>
         <h2 id="about-title">SensorLab – UFT</h2>
-        <p class="about-sub">Laboratório digital de Sensoriamento Remoto e SIG · versão 1.9.1 · dezembro de 2026</p>
+        <p class="about-sub">Laboratório digital de Sensoriamento Remoto e SIG · versão 1.10.0 · dezembro de 2026</p>
       </div>
       <button type="button" class="icon-btn about-close" data-close-about aria-label="Fechar">✕</button>
     </div>
@@ -3312,7 +3360,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
 
     <section class="about-sec">
       <h3>Como citar</h3>
-      <p class="about-cite">SANTOS, Jacinto Pereira. <strong>SensorLab – UFT</strong>: laboratório digital de sensoriamento remoto e SIG. Versão 1.9.1. Gurupi: Universidade Federal do Tocantins, 2026. Aplicativo educacional.</p>
+      <p class="about-cite">SANTOS, Jacinto Pereira. <strong>SensorLab – UFT</strong>: laboratório digital de sensoriamento remoto e SIG. Versão 1.10.0. Gurupi: Universidade Federal do Tocantins, 2026. Aplicativo educacional.</p>
       <p><button type="button" class="btn-text about-link" onclick="copyCitation()">Copiar referência</button></p>
     </section>
 
@@ -3387,7 +3435,7 @@ h1, h2, h3, .m3-card-title, .tab-bar-title, .bar-title, .hero-title, .level-titl
       <label class="theme-opt"><input type="radio" name="tema" value="contraste"><span><strong>Alto contraste</strong><small>Preto sobre branco, bordas reforçadas</small></span><span class="theme-swatch" style="background:linear-gradient(135deg,#FFFFFF 50%,#000000 50%);"></span></label>
     </div>
     <button type="button" class="btn-filled btn-full" style="margin-top:6px;" data-close>Fechar</button>
-    <p style="margin-top:12px;font-size:var(--md-type-body-small);color:var(--md-sys-color-on-surface-variant);text-align:center;">SensorLab versão 1.9.1 · dezembro de 2026</p>
+    <p style="margin-top:12px;font-size:var(--md-type-body-small);color:var(--md-sys-color-on-surface-variant);text-align:center;">SensorLab versão 1.10.0 · dezembro de 2026</p>
   </div>
 </div>
 
@@ -3477,9 +3525,9 @@ const MODULES = [
     obj:'Comparar sensores pelas resoluções espacial, espectral e temporal e escolher o mais adequado para cada aplicação.',
     poe:{ prever:'Para a agricultura, um satélite com pixel menor é sempre a melhor escolha?',
       ops:['Sim, mais detalhe é sempre melhor','Não: há trocas entre detalhe, área coberta, revisita e custo','Só para culturas perenes','Depende apenas do preço da imagem'], esperado:1,
-      observar:'Jogue pelo menos 5 rodadas. Compare WorldView-3 ou PlanetScope com MODIS, VIIRS e Landsat: o que cada um ganha e o que perde? Repare como as cartas de evento mudam qual satélite é o melhor.',
+      observar:'Jogue uma partida do Desafio da Safra (5 missões). Repare por que o mesmo satélite é ótimo numa missão e inútil em outra. Para conhecer as cartas antes, jogue algumas rodadas no modo Clássico.',
       resultado:'Sensores de pixel pequeno costumam cobrir faixas estreitas do terreno e ser comerciais. Sensores de pixel grande, como o MODIS (250 m), revisitam diariamente áreas enormes. A escolha depende da pergunta: detectar falhas de plantio pede pixel de poucos metros; acompanhar a safra de um estado pede revisita frequente e área ampla.' },
-    passos:['Jogue pelo menos 5 rodadas.','Antes de apostar, compare as três cartas da sua mão no atributo que pretende escolher.','Depois de cada rodada, leia a explicação e a dica de estratégia.','Anote um satélite bom para detalhe e outro bom para frequência.'],
+    passos:['Leia as cinco missões antes de escolher a primeira carta.','Escolha a carta e a característica que decide a missão.','Depois de confirmar, veja quais critérios a carta atendeu.','Anote um satélite bom para detalhe e outro bom para frequência.'],
     q:{ texto:'Para acompanhar semanalmente uma lavoura de feijão de ciclo de 90 dias, qual característica do sensor é a mais crítica?',
         ops:['Ano de lançamento','Resolução temporal (revisita)','Número de bandas termais','Tamanho do satélite'], certa:1,
         dica:'O que importa é ter imagens com frequência durante um ciclo curto.',
@@ -3942,7 +3990,7 @@ function buildReport(){
   });
   lines.push('', `Quiz: melhor ${PROG.quiz.best}% · último ${PROG.quiz.last}% · tentativas ${PROG.quiz.attempts}`);
   lines.push(`Classificação: exatidão global ${PROG.classify.oa ?? '—'}% · Kappa ${PROG.classify.kappa ?? '—'}`);
-  lines.push(`Trunfo: ${PROG.game.rounds} rodadas jogadas`);
+  lines.push(`Trunfo: ${PROG.game.rounds} rodadas jogadas${PROG.game.des && PROG.game.des.n ? ` · Desafio da Safra: ${PROG.game.des.n} partida(s), melhor resultado ${PROG.game.des.melhor}%` : ''}`);
   return lines.join('\n');
 }
 function copyReport(){
@@ -4186,17 +4234,17 @@ function snack(msg) {
 // ================================================================
 //  DADOS
 // ================================================================
-// Baralho do Trunfo: gerado da planilha Trunfo_satelites_baralho.xlsx (revisão nov/2026)
+// Baralho do Trunfo: gerado da planilha Trunfo_satelites_baralho.xlsx (revisão dez/2026)
 const cards = [{"id": 1,"nome": "Landsat 9","sensor": "OLI-2 / TIRS-2","sigla": "L9","tipo": "Óptico + termal","cat": "Normal","status": "Em operação","ano": 2021,"resolucao": 30,"bandas": 11,"revisit": 16,"faixa": 185,"redEdge": false,"swir": true,"termal": true,"radar": false,"acesso": "Gratuito","nota": "Mesmo projeto do Landsat 8; juntos revisitam a cada 8 dias."},
   {"id": 2,"nome": "Landsat 8","sensor": "OLI / TIRS","sigla": "L8","tipo": "Óptico + termal","cat": "Normal","status": "Em operação","ano": 2013,"resolucao": 30,"bandas": 11,"revisit": 16,"faixa": 185,"redEdge": false,"swir": true,"termal": true,"radar": false,"acesso": "Gratuito","nota": "Faz par com o Landsat 9: exemplo de constelação de dois satélites."},
   {"id": 3,"nome": "Landsat 5","sensor": "TM","sigla": "L5","tipo": "Óptico + termal","cat": "Lendária","status": "Encerrado (1984–2013)","ano": 1984,"resolucao": 30,"bandas": 7,"revisit": 16,"faixa": 185,"redEdge": false,"swir": true,"termal": true,"radar": false,"acesso": "Gratuito (arquivo)","nota": "Quase 29 anos de imagens: base das séries históricas de expansão agrícola no Cerrado."},
   {"id": 4,"nome": "Sentinel-2","sensor": "MSI (2A, 2B, 2C)","sigla": "S2","tipo": "Óptico","cat": "Normal","status": "Em operação","ano": 2015,"resolucao": 10,"bandas": 13,"revisit": 5,"faixa": 290,"redEdge": true,"swir": true,"termal": false,"radar": false,"acesso": "Gratuito","nota": "Três bandas red edge; padrão para monitoramento agrícola gratuito."},
-  {"id": 5,"nome": "Sentinel-1","sensor": "SAR banda C (1C, 1D)","sigla": "S1","tipo": "Radar","cat": "Normal","status": "Em operação","ano": 2014,"resolucao": 10,"bandas": 1,"revisit": 6,"faixa": 250,"redEdge": false,"swir": false,"termal": false,"radar": true,"acesso": "Gratuito","nota": "Fonte própria de energia: imageia com nuvens e à noite. 1D operacional desde maio/2026."},
-  {"id": 6,"nome": "NISAR","sensor": "SAR bandas L e S","sigla": "NIS","tipo": "Radar","cat": "Normal","status": "Em operação","ano": 2025,"resolucao": 10,"bandas": 2,"revisit": 12,"faixa": 242,"redEdge": false,"swir": false,"termal": false,"radar": true,"acesso": "Gratuito","nota": "A banda L penetra no dossel: estima biomassa e umidade do solo."},
-  {"id": 7,"nome": "MODIS","sensor": "Terra / Aqua","sigla": "MOD","tipo": "Óptico + termal","cat": "Normal","status": "Em encerramento (fim previsto 2026–2027)","ano": 1999,"resolucao": 250,"bandas": 36,"revisit": 1,"faixa": 2330,"redEdge": false,"swir": true,"termal": true,"radar": false,"acesso": "Gratuito","nota": "Mais de 25 anos de NDVI diário; os produtos migram para o VIIRS."},
-  {"id": 8,"nome": "VIIRS","sensor": "Suomi NPP / NOAA-20 / NOAA-21","sigla": "VII","tipo": "Óptico + termal","cat": "Normal","status": "Em operação","ano": 2011,"resolucao": 375,"bandas": 22,"revisit": 0.5,"faixa": 3040,"redEdge": false,"swir": true,"termal": true,"radar": false,"acesso": "Gratuito","nota": "Sucessor do MODIS e base dos focos de queimadas."},
+  {"id": 5,"nome": "Sentinel-1","sensor": "SAR banda C (1C, 1D)","sigla": "S1","tipo": "Radar","cat": "Normal","status": "Em operação","ano": 2014,"resolucao": 10,"bandas": 1,"revisit": 6,"faixa": 250,"redEdge": false,"swir": false,"termal": false,"radar": true,"acesso": "Gratuito","nota": "Fonte própria de energia: imageia com nuvens e à noite. 1D operacional desde maio/2026.","bandaSar": "C"},
+  {"id": 6,"nome": "NISAR","sensor": "SAR bandas L e S","sigla": "NIS","tipo": "Radar","cat": "Normal","status": "Em operação","ano": 2025,"resolucao": 10,"bandas": 2,"revisit": 12,"faixa": 242,"redEdge": false,"swir": false,"termal": false,"radar": true,"acesso": "Gratuito","nota": "A banda L penetra no dossel: estima biomassa e umidade do solo.","bandaSar": "L"},
+  {"id": 7,"nome": "MODIS","sensor": "Aqua","sigla": "MOD","tipo": "Óptico + termal","cat": "Normal","status": "Em operação só no Aqua (fim previsto para 2027)","ano": 2002,"resolucao": 250,"bandas": 36,"revisit": 2,"faixa": 2330,"redEdge": false,"swir": true,"termal": true,"radar": false,"acesso": "Gratuito","nota": "O satélite Terra, seu par, encerrou a coleta em 1º/12/2026. O NDVI desde 2000 continua no VIIRS.","revCurta": "1–2 d"},
+  {"id": 8,"nome": "VIIRS","sensor": "NOAA-20 / NOAA-21","sigla": "VII","tipo": "Óptico + termal","cat": "Normal","status": "Em operação","ano": 2017,"resolucao": 375,"bandas": 22,"revisit": 0.5,"faixa": 3040,"redEdge": false,"swir": true,"termal": true,"radar": false,"acesso": "Gratuito","nota": "Sucessor do MODIS e base dos focos de queimadas. O Suomi NPP, primeiro com VIIRS, parou em nov/2026."},
   {"id": 9,"nome": "GOES-Leste","sensor": "ABI (série GOES-R)","sigla": "GOE","tipo": "Geoestacionário","cat": "Normal","status": "Em operação","ano": 2016,"resolucao": 500,"bandas": 16,"revisit": 0.007,"faixa": 12000,"redEdge": false,"swir": true,"termal": true,"radar": false,"acesso": "Gratuito","nota": "Fica parado sobre o Equador: revisita imbatível, detalhe mínimo.","faixaCurta": "disco"},
-  {"id": 10,"nome": "Sentinel-3","sensor": "OLCI","sigla": "S3","tipo": "Óptico","cat": "Normal","status": "Em operação","ano": 2016,"resolucao": 300,"bandas": 21,"revisit": 2,"faixa": 1270,"redEdge": true,"swir": false,"termal": false,"radar": false,"acesso": "Gratuito","nota": "Muitas bandas estreitas com pixel grande: troca espectral × espacial."},
+  {"id": 10,"nome": "Sentinel-3","sensor": "OLCI","sigla": "S3","tipo": "Óptico","cat": "Normal","status": "Em operação","ano": 2016,"resolucao": 300,"bandas": 21,"revisit": 2,"faixa": 1270,"redEdge": true,"swir": false,"termal": false,"radar": false,"acesso": "Gratuito","nota": "Muitas bandas estreitas com pixel grande: troca espectral × espacial. O Sentinel-3C, lançado em set/2026, está em testes."},
   {"id": 11,"nome": "PlanetScope","sensor": "SuperDove (PSB.SD)","sigla": "PS","tipo": "Óptico","cat": "Normal","status": "Em operação","ano": 2019,"resolucao": 3,"bandas": 8,"revisit": 1,"faixa": 32.5,"redEdge": true,"swir": false,"termal": false,"radar": false,"acesso": "Comercial","nota": "Centenas de CubeSats do tamanho de um pão de forma: revisita pela quantidade."},
   {"id": 12,"nome": "Dove Classic","sensor": "PS2","sigla": "DC","tipo": "Óptico","cat": "Lendária","status": "Aposentada","ano": 2013,"resolucao": 3,"bandas": 4,"revisit": 1,"faixa": 24,"redEdge": false,"swir": false,"termal": false,"radar": false,"acesso": "Comercial (arquivo)","nota": "Primeira geração Dove: compare com a SuperDove para ver a evolução espectral."},
   {"id": 13,"nome": "RapidEye","sensor": "REIS (5 satélites)","sigla": "RE","tipo": "Óptico","cat": "Lendária","status": "Encerrado (2008–2020)","ano": 2008,"resolucao": 5,"bandas": 5,"revisit": 1,"faixa": 77,"redEdge": true,"swir": false,"termal": false,"radar": false,"acesso": "Comercial (arquivo)","nota": "Primeira constelação comercial com banda red edge."},
@@ -4210,9 +4258,11 @@ const cards = [{"id": 1,"nome": "Landsat 9","sensor": "OLI-2 / TIRS-2","sigla": 
   {"cam": "LISS-3","resolucao": 23.5,"bandas": 4,"revisit": 24,"faixa": 141,"swir": true,"acesso": "Gratuito"},
   {"cam": "AWiFS","resolucao": 56,"bandas": 4,"revisit": 5,"faixa": 740,"swir": true,"acesso": "Gratuito"}]},
   {"id": 21,"nome": "IRS-1A","sensor": "LISS-I","sigla": "IRS","tipo": "Óptico","cat": "Lendária","status": "Encerrado (1988–1996)","ano": 1988,"resolucao": 72.5,"bandas": 4,"revisit": 22,"faixa": 148,"redEdge": false,"swir": false,"termal": false,"radar": false,"acesso": "Arquivo histórico","nota": "Primeiro satélite da série indiana IRS."},
-  {"id": 22,"nome": "PRISMA","sensor": "Hiperespectral + pan","sigla": "PRI","tipo": "Hiperespectral","cat": "Normal","status": "Em operação","ano": 2019,"resolucao": 30,"bandas": 240,"revisit": 29,"faixa": 30,"redEdge": false,"swir": true,"termal": false,"radar": false,"acesso": "Gratuito (pesquisa, com cadastro)","nota": "Espectro quase contínuo: identifica minerais do solo e pigmentos."},
+  {"id": 22,"nome": "PRISMA","sensor": "Hiperespectral + pan","sigla": "PRI","tipo": "Hiperespectral","cat": "Normal","status": "Em operação","ano": 2019,"resolucao": 30,"bandas": 240,"revisit": 29,"faixa": 30,"redEdge": false,"swir": true,"termal": false,"radar": false,"acesso": "Gratuito (pesquisa, com cadastro)","nota": "Espectro quase contínuo: identifica minerais do solo e pigmentos. Já passou da vida prevista; verifique se ainda há imagens novas."},
   {"id": 23,"nome": "EnMAP","sensor": "HSI","sigla": "ENM","tipo": "Hiperespectral","cat": "Normal","status": "Em operação","ano": 2022,"resolucao": 30,"bandas": 224,"revisit": 27,"faixa": 30,"redEdge": false,"swir": true,"termal": false,"radar": false,"acesso": "Gratuito (pesquisa, com cadastro)","nota": "Concorre com o PRISMA; ambos têm faixa de só 30 km."},
-  {"id": 24,"nome": "Drone multiespectral","sensor": "Câmera 5 bandas (RPA)","sigla": "RPA","tipo": "Drone","cat": "Coringa","status": "Sob demanda","ano": null,"resolucao": 0.05,"bandas": 5,"revisit": 1,"faixa": 1,"redEdge": true,"swir": false,"termal": false,"radar": false,"acesso": "Próprio / serviço","nota": "Não é satélite: detalhe máximo, área mínima. É a escala da agricultura de precisão.","revCurta": "sob dem.","faixaCurta": "~1 km"}];
+  {"id": 24,"nome": "Drone multiespectral","sensor": "Câmera 5 bandas (RPA)","sigla": "RPA","tipo": "Drone","cat": "Coringa","status": "Sob demanda","ano": null,"resolucao": 0.05,"bandas": 5,"revisit": 1,"faixa": 1,"redEdge": true,"swir": false,"termal": false,"radar": false,"acesso": "Próprio / serviço","nota": "Não é satélite: detalhe máximo, área mínima. É a escala da agricultura de precisão.","revCurta": "livre","faixaCurta": "~1 km"},
+  {"id": 25,"nome": "Biomass","sensor": "SAR banda P","sigla": "BIO","tipo": "Radar","cat": "Normal","status": "Em operação","ano": 2025,"resolucao": 200,"bandas": 1,"revisit": 273,"faixa": 50,"redEdge": false,"swir": false,"termal": false,"radar": true,"acesso": "Gratuito","nota": "Primeiro radar de banda P em órbita: atravessa a copa e responde aos troncos. Mapas de 200 m.","revCurta": "9 meses","bandaSar": "P"}];
+const SAT_EM_BREVE = '<strong>Em breve no baralho:</strong> FLEX (lançado em set/2026, em testes; mede a fluorescência da fotossíntese), Amazonia-1B (previsto para 2027) e CBERS-6 (radar, previsto para 2028).';
 const GAME_EVENTS = [{"id": "chuva", "titulo": "Safra chuvosa", "tipo": "forca", "flag": "radar", "texto": "Nuvens cobrem a lavoura quase todo dia. Se só uma carta for radar, ela vence em qualquer atributo.", "porque": "Micro-ondas atravessam nuvens; sensores ópticos dependem de céu limpo."}, {"id": "nutri", "titulo": "Diagnóstico nutricional", "tipo": "forca", "flag": "redEdge", "texto": "A cooperativa quer detectar falta de nitrogênio. Se só uma carta tiver red edge, ela vence.", "porque": "A transição red edge se desloca sob estresse nutricional, antes de o sintoma aparecer."}, {"id": "hidrico", "titulo": "Estresse hídrico na soja", "tipo": "forca", "flag": "swir_termal", "texto": "Veranico em janeiro. Se só uma carta tiver SWIR ou termal, ela vence.", "porque": "O SWIR responde à água na folha; o termal, à temperatura do dossel."}, {"id": "orcamento", "titulo": "Orçamento zero", "tipo": "forca", "flag": "gratuito", "texto": "O projeto não tem verba para imagens. Se só uma carta for gratuita, ela vence.", "porque": "Dados abertos (Landsat, Sentinel, CBERS, Amazonia) viabilizam pesquisa e extensão rural."}, {"id": "queimadas", "titulo": "Temporada de queimadas", "tipo": "dobro", "attr": "revisit", "texto": "Agosto e setembro no Tocantins. Vitória em revisita vale 2 fichas.", "porque": "Focos de fogo duram horas: só a revisita frequente os detecta a tempo."}, {"id": "falha", "titulo": "Falha de plantio no talhão", "tipo": "dobro", "attr": "resolucao", "texto": "Linhas falhadas de 1 a 2 m. Vitória em resolução vale 2 fichas.", "porque": "Só pixels menores que a falha a revelam; num pixel grande ela se mistura."}, {"id": "estado", "titulo": "Estimativa da safra estadual", "tipo": "dobro", "attr": "faixa", "texto": "Mapear a soja de todo o Tocantins. Vitória em faixa imageada vale 2 fichas.", "porque": "Faixas largas cobrem o estado em poucas passagens."}, {"id": "solo", "titulo": "Mapeamento de solos", "tipo": "dobro", "attr": "bandas", "texto": "Identificar minerais e matéria orgânica. Vitória em bandas vale 2 fichas.", "porque": "Bandas estreitas e contínuas revelam feições de absorção de minerais."}];
 
 const quantities = [
@@ -4456,7 +4506,7 @@ const GAME_AGRO = {
         : `Na lavoura: um pixel de ${fmtRes(v)} cobre ${fmtBR(v * v / 10000, 4)} ha; tudo o que estiver dentro dele vira um único valor.`,
     bandas:    v => v >= 100 ? 'Na lavoura: com centenas de bandas, dá para identificar minerais do solo e pigmentos das folhas.'
                             : 'Na lavoura: com mais bandas, fica mais fácil separar soja de pastagem ou detectar deficiência nutricional antes dos sintomas visíveis.',
-    revisit:   v => `Na lavoura: com revisita de ${fmtRev(v)}, um ciclo de 90 dias rende no máximo ${fmtBR(Math.floor(90 / v), 0)} passagens, antes de descontar as nuvens.`,
+    revisit:   v => v > 90 ? 'Na lavoura: a imagem demora mais que um ciclo de 90 dias; serve para inventários, não para acompanhar a cultura.' : `Na lavoura: com revisita de ${fmtRev(v)}, um ciclo de 90 dias rende no máximo ${fmtBR(Math.floor(90 / v), 0)} passagens, antes de descontar as nuvens.`,
     faixa:     v => `Na lavoura: o Tocantins tem cerca de 550 km de leste a oeste; com faixa de ${fmtBR(v, 1)} km, são precisas pelo menos ${fmtBR(Math.ceil(550 / v), 0)} passagem(ns) lado a lado.`
 };
 const CAT_LABEL = { 'Lendária':'Lendária', 'Coringa':'Coringa', 'Tripla':'Tripla' };
@@ -4601,7 +4651,7 @@ function resultHTML(){
 
     return `<div class="felt-banner ${res}" role="status">${chip}<div><strong>${titulo}</strong><span>${linha}</span></div></div>
       ${evTxt}
-      <div class="felt-box"><div>${GAME_EXPLAIN[a.key]}</div><div style="color:var(--felt-muted);">${GAME_AGRO[a.key](me[a.key])}</div></div>
+      <div class="felt-box"><div>${GAME_AGRO[a.key](me[a.key])}</div><details><summary>Entenda o atributo</summary><div>${GAME_EXPLAIN[a.key]}</div></details></div>
       <div class="felt-box tip"><div>${tip}</div><div>${troca}</div><div style="color:var(--felt-muted);"><strong>Carta da banca:</strong> ${bk.nome} (${bk.status.toLowerCase()}). ${bk.nota}</div></div>`;
 }
 
@@ -4652,6 +4702,249 @@ window.resetScore = resetScore;
 window.toggleGameRules = toggleGameRules;
 newGameBtn.addEventListener('click', newGame);
 newGame();
+document.getElementById('emBreve').innerHTML = SAT_EM_BREVE;
+
+// ================================================================
+//  DESAFIO DA SAFRA — 7 cartas, 5 missões, cada carta só uma vez.
+//  Tudo sai do código da partida: o mesmo código gera a mesma mesa.
+//  Critério: e:2 indispensável (sem ele, 0 ponto) · e:1 essencial · e:0 desejável
+// ================================================================
+const dsAtivo = c => /^(Em operação|Sob demanda)/.test(c.status), dsGratis = c => /^Gratuito/.test(c.acesso);
+const DS_ATIVO = { t:'Está em operação e gera imagens novas', f:dsAtivo, e:2 };
+const DS_LIVRE = { t:'Imagem gratuita', f:dsGratis, e:0 };
+const DS_MISSOES = [
+  { id:'nuvens', tema:'lab', titulo:'Soja debaixo de nuvens', curto:'Acompanhar a soja em janeiro, com céu fechado',
+    texto:'Janeiro no Tocantins: chove quase todo dia. A cooperativa quer acompanhar o crescimento da soja em talhões de 50 ha, sem esperar o céu abrir.',
+    crit:[DS_ATIVO, { t:'É radar: atravessa nuvens', f:c => c.radar, e:2 }, { t:'Pixel de até 30 m, para enxergar talhões', f:c => c.resolucao <= 30, e:1 }, { t:'Revisita de até 12 dias', f:c => c.revisit <= 12, e:0 }, DS_LIVRE],
+    motivo:'Enxergar através das nuvens', falsos:['Ter muitas bandas estreitas','Ter o menor pixel possível'], porque:'As micro-ondas do radar atravessam nuvens. Um sensor óptico, por melhor que seja, só registraria o topo delas.', imp:['prazo'] },
+  { id:'nitro', tema:'signatures', titulo:'Nitrogênio no milho', curto:'Achar manchas com falta de nitrogênio em 40 ha',
+    texto:'O produtor quer aplicar nitrogênio em taxa variável num talhão de 40 ha. É preciso localizar as manchas deficientes antes de o amarelecimento ficar visível.',
+    crit:[DS_ATIVO, { t:'Tem banda red edge', f:c => c.redEdge, e:1 }, { t:'Pixel de até 10 m, para separar manchas do talhão', f:c => c.resolucao <= 10, e:1 }, { t:'Revisita de até 5 dias', f:c => c.revisit <= 5, e:0 }, DS_LIVRE],
+    motivo:'Ter banda red edge e pixel pequeno', falsos:['Cobrir uma faixa muito larga','Medir a temperatura da superfície'], porque:'A transição red edge muda com o teor de clorofila, ligado ao nitrogênio, e o pixel pequeno mostra onde estão as manchas.', imp:['detalhe','verba'] },
+  { id:'falha', tema:'resolutions', titulo:'Falhas de plantio', curto:'Localizar falhas de cerca de 2 m na linha',
+    texto:'Dez dias após a emergência, o agrônomo precisa localizar falhas de cerca de 2 m para decidir se replanta uma área de 100 ha.',
+    crit:[DS_ATIVO, { t:'Pixel de até 1,5 m, menor que a falha', f:c => c.resolucao <= 1.5, e:1 }, { t:'Pode ser obtida em até 2 dias', f:c => c.revisit <= 2, e:1 }, { t:'Tem red edge ou mais de 4 bandas, para separar planta de solo', f:c => c.redEdge || c.bandas > 4, e:0 }],
+    motivo:'Ter pixel menor que a falha', falsos:['Ter arquivo de imagens antigas','Atravessar nuvens'], porque:'Uma falha menor que o pixel se mistura às plantas vizinhas e desaparece na imagem.', imp:[] },
+  { id:'estado', tema:'resolutions', titulo:'Safra do estado inteiro', curto:'Mapear a soja de todo o Tocantins, sem verba',
+    texto:'A secretaria de agricultura vai estimar a área de soja de todo o Tocantins. As lavouras têm, em geral, mais de 50 ha, e o orçamento é apertado.',
+    crit:[DS_ATIVO, { t:'Faixa de pelo menos 140 km, para cobrir o estado em poucas passagens', f:c => c.faixa >= 140, e:1 }, { t:'Pixel de até 64 m, para reconhecer lavouras', f:c => c.resolucao <= 64, e:1 }, { t:'Revisita de até 5 dias', f:c => c.revisit <= 5, e:0 }, DS_LIVRE],
+    motivo:'Unir faixa larga e pixel que ainda mostre a lavoura', falsos:['Ter pixel menor que 1 m','Ter centenas de bandas'], porque:'Sem faixa larga, o mapa vira um mosaico de muitas datas; com pixel grande demais, as lavouras somem.', imp:['verba','nublado'] },
+  { id:'fogo', tema:'spectrum', titulo:'Focos de queimada', curto:'Detectar fogo ativo em agosto e setembro',
+    texto:'Agosto e setembro: a brigada precisa saber, no mesmo dia, onde o fogo começou em qualquer ponto do estado.',
+    crit:[DS_ATIVO, { t:'Tem banda termal, que registra o calor do fogo', f:c => c.termal, e:2 }, { t:'Revisita de até 2 dias', f:c => c.revisit <= 2, e:1 }, { t:'Mais de uma observação por dia', f:c => c.revisit <= 0.5, e:0 }, DS_LIVRE],
+    motivo:'Medir calor e passar várias vezes', falsos:['Ter pixel menor que 5 m','Ter banda red edge'], porque:'O fogo emite muito no infravermelho e pode durar poucas horas: calor e frequência importam mais que detalhe.', imp:[] },
+  { id:'seca', tema:'indices', titulo:'Veranico na soja', curto:'Detectar falta de água nas plantas',
+    texto:'Quinze dias sem chuva no enchimento de grãos e céu limpo. A assistência técnica quer saber quais talhões já sofrem com a falta de água.',
+    crit:[DS_ATIVO, { t:'Tem SWIR ou termal, sensíveis à água na planta', f:c => c.swir || c.termal, e:2 }, { t:'Pixel de até 30 m, para separar talhões', f:c => c.resolucao <= 30, e:1 }, { t:'Revisita de até 5 dias', f:c => c.revisit <= 5, e:0 }, DS_LIVRE],
+    motivo:'Ter banda SWIR ou termal', falsos:['Ter a faixa mais larga','Ter só bandas do visível'], porque:'O SWIR responde à água na folha. O termal percebe o dossel mais quente quando a planta fecha os estômatos.', imp:['verba','prazo'] },
+  { id:'historia', tema:'mudanca', titulo:'O Cerrado em 1990', curto:'Mostrar como era a área antes da lavoura',
+    texto:'Um estudo de uso do solo precisa mostrar como era a vegetação de uma fazenda em 1990, antes da abertura da área.',
+    crit:[{ t:'Já estava em órbita em 1990', f:c => c.ano && c.ano <= 1990, e:2 }, { t:'Pixel de até 80 m', f:c => c.resolucao <= 80, e:1 }, { t:'Tem SWIR, que ajuda a separar mata, pasto e solo', f:c => c.swir, e:0 }, { t:'Arquivo gratuito', f:dsGratis, e:0 }],
+    motivo:'Ter imagens de arquivo daquela época', falsos:['Ter a menor revisita hoje','Ser o satélite mais novo'], porque:'Nenhum satélite atual volta no tempo: só serve quem já imageava em 1990.', imp:[] },
+  { id:'minerais', tema:'signatures', titulo:'Argila e óxidos de ferro', curto:'Identificar minerais no solo exposto',
+    texto:'Na entressafra, com o solo exposto, a pesquisa quer identificar argilominerais e óxidos de ferro para apoiar o mapa de solos.',
+    crit:[DS_ATIVO, { t:'Tem SWIR, onde as argilas absorvem', f:c => c.swir, e:2 }, { t:'É hiperespectral, com 100 bandas ou mais', f:c => c.bandas >= 100, e:1 }, { t:'Pixel de até 30 m', f:c => c.resolucao <= 30, e:1 }, DS_LIVRE],
+    motivo:'Ter muitas bandas estreitas, inclusive no SWIR', falsos:['Passar todos os dias','Atravessar nuvens'], porque:'Cada mineral absorve em faixas muito estreitas. Bandas largas misturam essas feições.', imp:[] },
+  { id:'car', tema:'camadas', titulo:'Mata ciliar no CAR', curto:'Conferir faixas de mata de 30 m, de graça',
+    texto:'Um técnico vai conferir faixas de mata ciliar de 30 m para o Cadastro Ambiental Rural de pequenas propriedades. Não há verba para imagens.',
+    crit:[DS_ATIVO, { t:'Imagem gratuita', f:dsGratis, e:2 }, { t:'É óptica, fácil de interpretar a olho', f:c => !c.radar, e:1 }, { t:'Pixel de até 10 m: pelo menos três na largura da mata', f:c => c.resolucao <= 10, e:1 }, { t:'Pixel de até 8 m', f:c => c.resolucao <= 8, e:0 }],
+    motivo:'Ser gratuita e mostrar uma faixa de 30 m', falsos:['Medir a temperatura da mata','Cobrir o país em um dia'], porque:'Com pixel de 30 m, a mata ciliar vira uma linha de pixels misturados com pasto e água.', imp:[] },
+  { id:'umidade', tema:'spectrum', titulo:'Umidade sob o dossel', curto:'Estimar a umidade do solo com a soja fechada',
+    texto:'A soja já fechou as entrelinhas. O projeto de irrigação quer estimar a umidade do solo embaixo das folhas.',
+    crit:[DS_ATIVO, { t:'É radar', f:c => c.radar, e:2 }, { t:'Usa banda longa (L ou P), que passa pelo dossel', f:c => c.bandaSar === 'L' || c.bandaSar === 'P', e:1 }, { t:'Pixel de até 100 m', f:c => c.resolucao <= 100, e:1 }, { t:'Revisita de até 12 dias', f:c => c.revisit <= 12, e:0 }],
+    motivo:'Usar micro-ondas de comprimento longo', falsos:['Ter mais bandas no visível','Ter arquivo desde 1984'], porque:'Quanto maior o comprimento de onda, mais o sinal atravessa folhas e chega ao solo.', imp:[] },
+  { id:'carbono', tema:'spectrum', titulo:'Carbono da floresta', curto:'Estimar a biomassa de uma grande reserva',
+    texto:'Uma reserva florestal extensa, no norte do estado, vai estimar a biomassa das árvores para um projeto de carbono.',
+    crit:[DS_ATIVO, { t:'É radar: responde à estrutura das árvores', f:c => c.radar, e:2 }, { t:'Usa banda longa (L ou P), que alcança galhos e troncos', f:c => c.bandaSar === 'L' || c.bandaSar === 'P', e:1 }, { t:'Usa a banda P, que penetra mais', f:c => c.bandaSar === 'P', e:0 }, DS_LIVRE],
+    motivo:'Penetrar na copa e alcançar os troncos', falsos:['Ter pixel de poucos centímetros','Passar a cada 10 minutos'], porque:'A maior parte da biomassa está em troncos e galhos grossos, que as bandas L e P alcançam.', imp:[] },
+  { id:'regional', tema:'indices', titulo:'Vigor no MATOPIBA', curto:'Comparar o vigor das lavouras em quatro estados',
+    texto:'Um boletim semanal vai comparar o vigor das lavouras e pastagens em todo o MATOPIBA, região que reúne partes de quatro estados.',
+    crit:[DS_ATIVO, { t:'Faixa de pelo menos 1 000 km', f:c => c.faixa >= 1000, e:1 }, { t:'Revisita de até 2 dias, para formar composições sem nuvem', f:c => c.revisit <= 2, e:1 }, { t:'Pixel de até 300 m', f:c => c.resolucao <= 300, e:0 }, DS_LIVRE],
+    motivo:'Cobrir uma área enorme quase todo dia', falsos:['Mostrar cada linha de plantio','Ter banda P'], porque:'Para comparar regiões, vale mais ter a mesma data em toda a área do que ver cada talhão.', imp:[] },
+  { id:'horta', tema:'resolutions', titulo:'Hortas na cidade', curto:'Acompanhar canteiros de 5 m toda semana',
+    texto:'Um programa de agricultura urbana quer acompanhar, toda semana, hortas comunitárias com canteiros de cerca de 5 m de largura.',
+    crit:[DS_ATIVO, { t:'Pixel de até 5 m, do tamanho do canteiro', f:c => c.resolucao <= 5, e:1 }, { t:'Revisita de até 7 dias', f:c => c.revisit <= 7, e:1 }, { t:'Tem red edge, para avaliar o vigor', f:c => c.redEdge, e:0 }],
+    motivo:'Unir pixel pequeno e passagem semanal', falsos:['Cobrir uma faixa de 2 000 km','Atravessar o dossel'], porque:'O ciclo das hortaliças é curto e o canteiro é estreito: sem detalhe e frequência, a horta não aparece.', imp:['detalhe2'] },
+  { id:'termal', tema:'spectrum', titulo:'Calor no pomar irrigado', curto:'Medir a temperatura do dossel por talhão',
+    texto:'Para calcular a evapotranspiração de um perímetro irrigado, é preciso medir a temperatura da superfície talhão por talhão.',
+    crit:[DS_ATIVO, { t:'Tem banda termal', f:c => c.termal, e:2 }, { t:'Mostra talhões: imagem de até 100 m', f:c => c.resolucao <= 100, e:1 }, DS_LIVRE],
+    motivo:'Ter banda termal com detalhe de talhão', falsos:['Ter red edge','Ter faixa maior que 2 000 km'], porque:'A temperatura vem do termal. Sensores termais diários existem, mas o pixel deles mistura muitos talhões.', imp:[] }
+];
+const DS_IMPREVISTOS = {
+  verba:    { titulo:'Corte de verba', texto:'O recurso para comprar imagens foi suspenso. Nesta missão, só valem imagens gratuitas.', crit:{ t:'Imagem gratuita (corte de verba)', f:dsGratis, e:2 } },
+  nublado:  { titulo:'Céu fechado no estado', texto:'A estação chuvosa se estendeu e não há previsão de céu limpo. Nesta missão, só vale radar, que atravessa nuvens.', crit:{ t:'É radar (céu fechado)', f:c => c.radar, e:2 } },
+  prazo:    { titulo:'Decisão adiantada', texto:'A decisão precisa sair nesta semana. Agora a revisita de até 6 dias passa a ser essencial.', crit:{ t:'Revisita de até 6 dias (decisão adiantada)', f:c => c.revisit <= 6, e:1 } },
+  detalhe:  { titulo:'Manchas menores que o previsto', texto:'A vistoria mostrou manchas de poucos metros. Agora o pixel de até 5 m passa a ser essencial.', crit:{ t:'Pixel de até 5 m (manchas menores)', f:c => c.resolucao <= 5, e:1 } },
+  detalhe2: { titulo:'Canteiros menores que o previsto', texto:'Os canteiros têm só 2 m de largura. Agora o pixel de até 2 m passa a ser essencial.', crit:{ t:'Pixel de até 2 m (canteiros menores)', f:c => c.resolucao <= 2, e:1 } }
+};
+const DS_NOTA = ['Não atende', 'Atende pouco', 'Atende bem', 'Escolha ideal'];
+const DS_NIVEL = ['desejável', 'essencial', 'indispensável'];
+
+function dsRng(cod){ // gerador com semente (FNV-1a + mulberry32): igual em todos os aparelhos
+  let h = 2166136261; for (const ch of cod) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+  return () => { h = (h + 0x6D2B79F5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const dsMistura = (a, rnd) => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+const DS_LETRAS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const dsNovoCodigo = () => Array.from({ length:5 }, () => DS_LETRAS[Math.floor(Math.random() * DS_LETRAS.length)]).join('');
+
+// Nota de uma carta numa missão. Na carta tripla, vale a melhor câmera.
+function dsAvalia(carta, m, extra){
+  const crit = extra ? m.crit.filter(k => !(k.f === extra.f)).concat(extra) : m.crit;
+  const ver = c => {
+    const itens = crit.map(k => ({ t:k.t, e:k.e, ok:!!k.f(c) })), falta = e => itens.filter(i => i.e === e && !i.ok).length;
+    const pts = falta(2) || falta(1) > 1 ? 0 : falta(1) ? 1 : falta(0) ? 2 : 3;
+    return { pts, itens, carta:c };
+  };
+  return (carta.modos ? carta.modos.map((_, i) => ver(eff(Object.assign({}, carta, { modo:i })))) : [ver(carta)]).reduce((a, b) => b.pts > a.pts ? b : a);
+}
+// Melhor distribuição possível das cartas (cada uma uma vez)
+function dsMelhorPlano(mao, mis, imp){
+  const N = mis.map((m, i) => mao.map(c => dsAvalia(c, m, imp && imp.i === i ? imp.crit : null).pts));
+  let best = { soma:-1, max:-1, plano:[] };
+  (function vai(i, usadas, soma, max, plano){
+    if (i === mis.length) { if (soma + max > best.soma + best.max) best = { soma, max, plano:[...plano] }; return; }
+    for (let c = 0; c < mao.length; c++) if (!(usadas & (1 << c))) { plano.push(c); vai(i + 1, usadas | (1 << c), soma + N[i][c], Math.max(max, N[i][c]), plano); plano.pop(); }
+  })(0, 0, 0, 0, []);
+  return Object.assign(best, { N, total: best.soma + mis.length + best.max + 1 }); // + justificativas + dobra da ficha de ouro
+}
+function dsMontar(cod){
+  const rnd = dsRng(cod), baralho = cards;
+  for (let t = 0; t < 4000; t++) {
+    const mis = dsMistura(DS_MISSOES, rnd).slice(0, 5), mao = [];
+    for (const m of mis) {
+      const boas = dsMistura(baralho.filter(c => !mao.includes(c) && dsAvalia(c, m).pts >= 2), rnd);
+      if (!boas.length) break; mao.push(boas[0]);
+    }
+    if (mao.length < 5) continue;
+    const resto = dsMistura(baralho.filter(c => !mao.includes(c)), rnd); mao.push(resto[0], resto[1]);
+    const N = mis.map(m => mao.map(c => dsAvalia(c, m).pts));
+    // Precisa haver disputa: pelo menos duas cartas úteis em mais de uma missão
+    if (mao.filter((_, c) => N.filter(l => l[c] >= 2).length > 1).length < 2) continue;
+    // Imprevisto numa das duas últimas missões, que mude a nota de alguma carta útil e ainda deixe boa saída
+    const op = []; [3, 4].forEach(i => mis[i].imp.forEach(k => op.push({ i, k, crit:DS_IMPREVISTOS[k].crit })));
+    const imp = dsMistura(op, rnd).find(o => mao.some((c, j) => N[o.i][j] >= 2 && dsAvalia(c, mis[o.i], o.crit).pts < N[o.i][j]) && mao.some(c => dsAvalia(c, mis[o.i], o.crit).pts >= 2));
+    if (!imp) continue;
+    const mesa = dsMistura(mao, rnd), P = dsMelhorPlano(mesa, mis, imp);
+    // Gastar sempre a melhor carta do momento precisa custar pontos: é o que torna útil ler as cinco missões
+    const guloso = ordem => { const u = []; return mis.reduce((soma, m, i) => { let b = -1; ordem.forEach(j => { if (!u.includes(j) && (b < 0 || P.N[i][j] > P.N[i][b])) b = j; }); u.push(b); return soma + P.N[i][b]; }, 0); };
+    const od = mesa.map((_, j) => j); if (P.soma < 13 || Math.min(guloso(od), guloso([...od].reverse())) >= P.soma) continue;
+    return { cod, mis, mao:mesa, imp, ops:mis.map(m => dsMistura([m.motivo, ...m.falsos], rnd)) };
+  }
+  return null;
+}
+
+let DS = null;
+const dsBox = document.getElementById('desafio');
+const dsProg = () => (PROG.game.des = PROG.game.des || { n:0, melhor:0, ult:0, erros:{} });
+const dsPontos = () => DS.log.reduce((s, l) => s + l.total, 0);
+const dsInd = i => DS.imp.i === i && DS.i >= 3 ? DS.imp.crit : null;
+function dsIniciar(cod){
+  DS = Object.assign(dsMontar(cod || dsNovoCodigo()), { i:0, usadas:[], esc:null, mot:null, ouro:null, ouroNesta:false, log:[], fase:'jogo', t0:Date.now() });
+  dsRender(true);
+}
+function dsFicha(c){
+  const v = [fmtRes(c.resolucao), c.bandas + (c.bandas === 1 ? ' banda' : ' bandas'), c.revCurta || fmtRev(c.revisit), c.faixaCurta || fmtBR(c.faixa, 1) + ' km'];
+  return v.join(' · ');
+}
+function dsSelos(c){
+  const t = []; if (c.radar) t.push('radar ' + (c.bandaSar || '')); if (c.redEdge) t.push('red edge'); if (c.swir) t.push('SWIR'); if (c.termal) t.push('termal'); if (dsGratis(c)) t.push('grátis');
+  if (!dsAtivo(c)) t.push('encerrado'); return t.map(x => `<span class="sc-tag">${x.trim()}</span>`).join('');
+}
+function dsTrilho(){
+  return `<ol class="ds-trilho">${DS.mis.map((m, i) => { const l = DS.log[i]; return `<li class="${l ? 'feita' : i === DS.i ? 'atual' : ''}"><span aria-hidden="true"><b>${i + 1}ª</b><small>${l ? l.total + (l.total === 1 ? ' pt' : ' pts') : i === DS.i ? 'agora' : '–'}</small></span><span class="sr-only">${l ? `missão ${i + 1}: ${l.total} pontos` : `missão ${i + 1}${i === DS.i ? ', atual' : ''}`}</span></li>`; }).join('')}</ol>`;
+}
+function dsMissaoHTML(m, i){
+  const imp = dsInd(i) ? DS_IMPREVISTOS[DS.imp.k] : null;
+  return `<div class="ev-card ds-missao"><div class="ev-kicker">Missão ${i + 1} de 5</div><h3 class="ev-title" id="dsTit" tabindex="-1">${m.titulo}</h3><div class="ev-text">${m.texto}</div>
+    ${imp ? `<div class="ds-imp" role="note"><strong>Imprevisto: ${imp.titulo}</strong> ${imp.texto}</div>` : ''}</div>`;
+}
+function dsRender(foco){
+  if (!DS) {
+    const d = dsProg();
+    dsBox.innerHTML = `<div class="felt"><div class="felt-title">Desafio da Safra</div>
+      <div class="felt-rules"><p>Você recebe <strong>7 satélites</strong> e <strong>5 missões</strong> no campo. Escolha o sensor que resolve cada problema.</p>
+      <ul class="ds-regras"><li><strong>Cada carta só pode ser usada uma vez.</strong> Leia as cinco missões antes de gastar as melhores.</li>
+      <li><strong>0 a 3 pontos</strong> conforme a carta atende à missão, e <strong>+1</strong> se você souber qual característica decide.</li>
+      <li><strong>Ficha de ouro:</strong> dobra os pontos de uma única missão. Use quando tiver certeza.</li>
+      <li><strong>Imprevisto:</strong> depois da terceira missão, uma das que faltam muda.</li></ul></div>
+      ${d.n ? `<p class="ds-nota">Partidas: ${d.n} · seu melhor resultado: ${d.melhor}% do máximo</p>` : ''}
+      <button type="button" class="felt-cta" id="dsGo">Começar</button></div>`;
+    document.getElementById('dsGo').addEventListener('click', () => dsIniciar()); return;
+  }
+  if (DS.fase === 'fim') return dsFim();
+  const m = DS.mis[DS.i], res = DS.fase === 'res' ? DS.log[DS.i] : null;
+  let h = `<div class="felt"><div class="felt-head"><div class="felt-title">Desafio da Safra</div><strong class="ds-pts" aria-live="polite">${dsPontos()} ${dsPontos() === 1 ? 'ponto' : 'pontos'}</strong></div>${dsTrilho()}${dsMissaoHTML(m, DS.i)}`;
+  if (!res) {
+    const prox = DS.mis.map((q, i) => ({ q, i })).filter(x => x.i > DS.i);
+    if (prox.length) h += `<div class="felt-box ds-prox"><strong>Ainda vêm:</strong><ol start="${DS.i + 2}">${prox.map(x => `<li><b>${x.q.titulo}.</b> ${x.q.curto}.${dsInd(x.i) ? ` <span class="ds-imp" style="display:block;"><strong>Imprevisto: ${DS_IMPREVISTOS[DS.imp.k].titulo}</strong> ${DS_IMPREVISTOS[DS.imp.k].texto}</span>` : ''}</li>`).join('')}</ol></div>`;
+    h += `<fieldset class="ds-bloco"><legend>1. Escolha a carta</legend><div class="ds-mao">${DS.mao.map((c, i) => { const u = DS.usadas.indexOf(i); return `<label class="ds-carta${u >= 0 ? ' usada' : ''}"><input type="radio" name="dsCarta" value="${i}" ${u >= 0 ? 'disabled' : ''} ${DS.esc === i ? 'checked' : ''}><span><b>${c.nome}</b> <small>${u >= 0 ? 'usada na missão ' + (u + 1) : c.modos ? 'três câmeras' : c.tipo + (c.ano ? ' · ' + c.ano : '')}</small><span class="ds-num">${c.modos ? c.modos.map(k => `${k.cam}: ${dsFicha(Object.assign({}, c, k))}`).join('<br>') : dsFicha(c)}</span><span class="sc-tags">${dsSelos(c)}</span></span></label>`; }).join('')}</div></fieldset>`;
+    h += `<fieldset class="ds-bloco"><legend>2. Que característica decide esta missão?</legend>${DS.ops[DS.i].map((o, i) => `<label class="ds-op"><input type="radio" name="dsMot" value="${i}" ${DS.mot === i ? 'checked' : ''}><span>${o}</span></label>`).join('')}</fieldset>`;
+    h += DS.ouro == null ? `<label class="ds-op ds-ouro"><input type="checkbox" id="dsOuro" ${DS.ouroNesta ? 'checked' : ''}><span><b>Usar a ficha de ouro aqui</b> · dobra os pontos desta missão</span></label>` : `<p class="ds-nota">Ficha de ouro usada na missão ${DS.ouro + 1}.</p>`;
+    h += `<button type="button" class="felt-cta" id="dsOk" ${DS.esc == null || DS.mot == null ? 'disabled' : ''}>Confirmar</button>`;
+  } else {
+    const livres = DS.mao.map((c, i) => i).filter(i => !DS.usadas.slice(0, DS.i).includes(i)), nota = i => dsAvalia(DS.mao[i], m, dsInd(DS.i));
+    const top = Math.max(...livres.map(i => nota(i).pts)), ideais = livres.filter(i => nota(i).pts === top).map(i => nomeC(nota(i).carta));
+    const cls = res.pts === 3 ? 'win' : res.pts ? 'tie' : 'lose';
+    h += `<div class="felt-banner ${cls}" role="status"><div><strong>${DS_NOTA[res.pts]}: ${nomeC(res.carta)}</strong><span>${res.pts} da carta + ${res.mot ? 1 : 0} da justificativa${res.ouro ? ', em dobro' : ''} = ${res.total} ${res.total === 1 ? 'ponto' : 'pontos'}</span></div></div>
+      <div class="felt-box"><strong>O que a missão pedia</strong><ul class="ds-crit">${res.itens.map(k => `<li class="${k.ok ? 'ok' : 'nao'}"><span aria-hidden="true">${k.ok ? '✓' : '✗'}</span><span><span class="sr-only">${k.ok ? 'Atende: ' : 'Não atende: '}</span>${k.t} <small>${DS_NIVEL[k.e]}</small></span></li>`).join('')}</ul></div>
+      <div class="felt-box tip"><div><strong>${res.mot ? 'Justificativa certa.' : `O que decidia: ${m.motivo.toLowerCase()}.`}</strong> ${m.porque}</div>
+      <div>${res.pts === top ? 'Você usou uma das melhores cartas que tinha para esta missão.' : `Das cartas que você ainda tinha, ${ideais.length > 1 ? 'as melhores eram' : 'a melhor era'} <strong>${juntar(ideais)}</strong>.`}</div></div>
+      <button type="button" class="felt-cta" id="dsProx">${DS.i === 4 ? 'Ver resultado' : 'Próxima missão'}</button>`;
+  }
+  dsBox.innerHTML = h + '</div>';
+  dsBox.querySelectorAll('[name=dsCarta]').forEach(el => el.addEventListener('change', () => { DS.esc = +el.value; dsPronto(); }));
+  dsBox.querySelectorAll('[name=dsMot]').forEach(el => el.addEventListener('change', () => { DS.mot = +el.value; dsPronto(); }));
+  const o = document.getElementById('dsOuro'); if (o) o.addEventListener('change', () => { DS.ouroNesta = o.checked; });
+  const ok = document.getElementById('dsOk'); if (ok) ok.addEventListener('click', dsConfirmar);
+  const px = document.getElementById('dsProx'); if (px) px.addEventListener('click', dsProxima);
+  if (foco) dsFoco('dsTit');
+}
+function dsPronto(){ document.getElementById('dsOk').disabled = DS.esc == null || DS.mot == null; }
+function dsFoco(id){ const el = document.getElementById(id); if (el && document.getElementById('game').classList.contains('active')) { el.focus({ preventScroll:true }); dsBox.scrollIntoView({ behavior:'smooth', block:'start' }); } }
+function dsConfirmar(){
+  if (DS.fase !== 'jogo' || DS.esc == null || DS.mot == null) return;
+  const m = DS.mis[DS.i], r = dsAvalia(DS.mao[DS.esc], m, dsInd(DS.i)), mot = DS.ops[DS.i][DS.mot] === m.motivo, ouro = DS.ouro == null && DS.ouroNesta;
+  if (ouro) DS.ouro = DS.i;
+  DS.log.push({ c:DS.esc, pts:r.pts, mot, ouro, total:(r.pts + (mot ? 1 : 0)) * (ouro ? 2 : 1), itens:r.itens, carta:r.carta });
+  DS.usadas.push(DS.esc); DS.fase = 'res'; PROG.game.rounds++; slSave(); dsRender();
+  const b = dsBox.querySelector('.felt-banner'); if (b) b.scrollIntoView({ behavior:'smooth', block:'center' });
+}
+function dsProxima(){
+  if (DS.i === 4) {
+    DS.seg = Math.round((Date.now() - DS.t0) / 1000); DS.plano = dsMelhorPlano(DS.mao, DS.mis, DS.imp); DS.fase = 'fim';
+    const d = dsProg(), pct = Math.round(dsPontos() / DS.plano.total * 100);
+    d.n++; d.ult = pct; d.melhor = Math.max(d.melhor, pct);
+    DS.log.forEach((l, i) => { if (l.pts < 2 || !l.mot) d.erros[DS.mis[i].id] = (d.erros[DS.mis[i].id] || 0) + 1; });
+    slSave(); dsRender(); dsFoco('dsFimTit'); return;
+  }
+  DS.i++; DS.esc = DS.mot = null; DS.ouroNesta = false; DS.fase = 'jogo'; dsRender(true);
+}
+function dsFim(){
+  const pts = dsPontos(), P = DS.plano, pct = Math.round(pts / P.total * 100), mot = DS.log.filter(l => l.mot).length;
+  const fala = pct >= 85 ? 'Safra garantida! Você escolheu como um especialista.' : pct >= 60 ? 'Boa safra. Alguns sensores ficariam melhor em outras missões.' : 'Safra difícil. Reveja abaixo onde os sensores trocariam de lugar.';
+  const ganho = DS.log.map((l, i) => ({ i, d:P.N[i][P.plano[i]] - l.pts })).filter(x => x.d > 0).sort((a, b) => b.d - a.d)[0];
+  const rever = [...new Set(DS.log.map((l, i) => l.pts < 2 || !l.mot ? DS.mis[i].tema : null).filter(Boolean))].slice(0, 3);
+  const nomeMod = id => (MODULES.find(x => x.id === id) || {}).titulo || id;
+  dsBox.innerHTML = `<div class="felt"><h3 class="felt-title" id="dsFimTit" tabindex="-1">Fim da safra</h3>
+    <div class="felt-score"><div class="felt-tile"><div><span>Seus pontos</span><strong>${pts} de ${P.total}</strong></div></div><div class="felt-tile"><div><span>Justificativas</span><strong>${mot} de 5</strong></div></div></div>
+    <p class="ds-nota">${fala} O máximo considera a melhor distribuição destas sete cartas.</p>
+    <div class="felt-box ds-tab"><table><caption>Sua partida e a melhor distribuição</caption><thead><tr><th scope="col">Missão</th><th scope="col">Você</th><th scope="col">Melhor plano</th></tr></thead><tbody>${DS.log.map((l, i) => `<tr><th scope="row">${DS.mis[i].titulo}</th><td>${DS.mao[l.c].nome} <b>${l.pts}</b></td><td>${P.N[i][P.plano[i]] > l.pts ? `${DS.mao[P.plano[i]].nome} <b>${P.N[i][P.plano[i]]}</b>` : '<span>mesma nota</span>'}</td></tr>`).join('')}</tbody></table>
+    <div>${ganho ? `<strong>A troca que mais renderia:</strong> ${DS.mao[P.plano[ganho.i]].nome} em “${DS.mis[ganho.i].titulo}”, no lugar de ${DS.mao[DS.log[ganho.i].c].nome}.` : '<strong>Distribuição perfeita:</strong> cada carta rendeu o máximo possível.'}</div>
+    ${DS.ouro == null ? '<div>Você não usou a ficha de ouro. Ela sempre soma pontos: na próxima, aposte na missão de que tiver mais certeza.</div>' : ''}</div>
+    ${rever.length ? `<div class="felt-box tip"><strong>Para rever</strong><div class="ds-rever">${rever.map(id => `<button type="button" class="felt-ghost" data-mod="${id}">${nomeMod(id)}</button>`).join('')}</div></div>` : ''}
+    <button type="button" class="felt-cta" id="dsNova">Nova partida</button><button type="button" class="felt-ghost" id="dsRep">Repetir com as mesmas cartas</button></div>`;
+  document.getElementById('dsNova').addEventListener('click', () => dsIniciar());
+  document.getElementById('dsRep').addEventListener('click', () => dsIniciar(DS.cod));
+  dsBox.querySelectorAll('[data-mod]').forEach(b => b.addEventListener('click', () => { const x = MODULES.find(q => q.id === b.dataset.mod); showPage(x ? x.tab : b.dataset.mod); }));
+}
+function jogoModo(m){
+  dsBox.classList.toggle('hidden', m !== 'desafio'); document.getElementById('felt').classList.toggle('hidden', m !== 'classico');
+  document.querySelectorAll('#jogoModo button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+}
+document.querySelectorAll('#jogoModo button').forEach(b => b.addEventListener('click', () => jogoModo(b.dataset.m)));
+dsRender();
+
 
 // ================================================================
 //  QUIZ
@@ -7124,7 +7417,7 @@ function closeAboutSheet(fromPop){
   if (aboutReturnFocus && aboutReturnFocus.focus) aboutReturnFocus.focus();
 }
 function copyCitation(){
-  const t = 'SANTOS, Jacinto Pereira. SensorLab – UFT: laboratório digital de sensoriamento remoto e SIG. Versão 1.9.1. Gurupi: Universidade Federal do Tocantins, 2026. Aplicativo educacional.';
+  const t = 'SANTOS, Jacinto Pereira. SensorLab – UFT: laboratório digital de sensoriamento remoto e SIG. Versão 1.10.0. Gurupi: Universidade Federal do Tocantins, 2026. Aplicativo educacional.';
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => snack('Referência copiada.')).catch(() => prompt('Copie a referência:', t));
 }
 document.querySelectorAll('[data-close-about]').forEach(el => el.addEventListener('click', () => closeAboutSheet()));
@@ -8748,6 +9041,9 @@ function copiaValidar(o){
   P.classify.oa = num(c.oa, 0, 100, null); P.classify.kappa = num(c.kappa, -1, 1, null);
   if (Array.isArray(c.worst) && c.worst.length === 2 && c.worst.every(x => idx(x, CLASS_NAMES.length) != null)) P.classify.worst = c.worst;
   P.game.rounds = int(obj(e.game).rounds, 0, 99999, 0);
+  const gd = obj(obj(e.game).des), ge = {};
+  Object.entries(obj(gd.erros)).forEach(([k, v]) => { if (DS_MISSOES.some(m => m.id === k)) ge[k] = int(v, 0, 9999, 0); });
+  P.game.des = { n:int(gd.n, 0, 99999, 0), melhor:int(gd.melhor, 0, 100, 0), ult:int(gd.ult, 0, 100, 0), erros:ge };
   const a = obj(e.turma);
   if (Number.isInteger(a.mask) && a.mask > 0) P.turma = { t:txt(a.t, 60), mask:a.mask, prazo:dia(a.prazo) || '', c:txt(a.c, 8).replace(/[^A-Z0-9]/gi, '') };
   const pontos = (Array.isArray(o.pontos) ? o.pontos : []).slice(0, 2000).filter(p => p && /^P\d{2,6}$/.test(p.id) && idx(p.ci, PT_CLASSES.length) != null && /^\d{1,2}[A-Z]$/.test(p.fuso) &&
