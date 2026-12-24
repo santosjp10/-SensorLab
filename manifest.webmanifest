@@ -3,7 +3,7 @@
   "short_name": "SensorLab",
   "description": "Laboratório digital de Sensoriamento Remoto e SIG para o curso de Agronomia.",
   "lang": "pt-BR",
-  "id": "./",
+  "id": "/-SensorLab/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
